@@ -813,6 +813,9 @@ def run(plan, state, kis):
             continue
         # 실제 주문 가능 현금을 넘는 매수는 하지 않는다 (미수 방지)
         cash_ok = kis_cash(kis)
+        if cash_ok is None and plan.get("mode") == "real":
+            log(f"{name} 매수 보류 · 주문 가능 현금을 확인하지 못해 실전 매수를 하지 않음 (미수 방지)")
+            continue
         if cash_ok is not None and cost > cash_ok:
             qty = int(cash_ok // px)
             if qty < 1:
