@@ -3,8 +3,8 @@
   "paused": false,
   "take_profit_pct": 5,
   "stop_loss_pct": -5,
-  "hold_days": 14,
-  "max_total_krw": 10000000,
+  "hold_days": 10,
+  "max_total_krw": 2000000,
   "review_every": "2주",
   "stocks": [],
   "monitor_all_holdings": true,
@@ -25,7 +25,7 @@
   "attack_ratio": 0.3333,
   "attack_rules": {
     "stop_loss_pct": -8,
-    "take_profit_pct": 8,
+    "take_profit_pct": 10,
     "trail_pct": 4,
     "tp_mode": "trail"
   },
@@ -34,5 +34,14 @@
   "core_picks": 2,
   "attack_picks": 1,
   "proposal": null,
-  "regime": "auto"
+  "regime": "up",
+  "reset_demo": true,
+  "exit_by": "2026-12-07",
+  "exit_time": "14:30",
+  "lead_rules": {
+    "stop_loss_pct": -5,
+    "take_profit_pct": 8,
+    "trail_pct": 3,
+    "tp_mode": "trail"
+  }
 }

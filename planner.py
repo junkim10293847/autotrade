@@ -237,7 +237,9 @@ def make(plan, state, kis):
     # 최근 7일 안에 미체결로 정리한 종목은 다시 제안하지 않는다
     week_ago = (bot.now().date() - timedelta(days=7)).isoformat()
     busy |= {c for c, d in (state.get("dropped") or {}).items() if str(d.get("date", "")) >= week_ago}
-    mode, minfo = regime(kis) if plan.get("regime", "auto") == "auto" else (plan["regime"], {})
+    mode, minfo = regime(kis)
+    if plan.get("regime", "auto") != "auto":
+        mode = plan["regime"]  # 방식 고정 (예: 'up' = 주도주로만)
     cands = []
     for code, name in universe.items():
         if code in busy:
