@@ -385,6 +385,23 @@ def make(plan, state, kis):
 
 
 def main():
+    if "--eval" in sys.argv:  # 점검용: 보유 종목이 지금 기준에 맞는지 + 지금 새로 고르면 무엇인지 (주문 없음)
+        plan = bot.load(bot.PLAN, {})
+        k = bot.KIS("real", plan.get("accounts"))
+        mode, minfo = regime(k)
+        print("시장", mode, minfo)
+        for st in plan.get("stocks", []):
+            c = daily(k, st["code"])
+            day = (c[0] / c[1] - 1) * 100
+            print("보유", st["name"], st.get("style"), f"오늘 {day:+.1f}%", "종가", c[0],
+                  "| 주도주", (lead_score(c, minfo.get("m20", 0)) or {}).get("detail"),
+                  "| 기본", {x: y for x, y in (score(c) or {}).items() if x in ("tier", "score", "dd", "above60")})
+            time.sleep(0.2)
+        fresh = dict(plan, stocks=[], proposal=None)
+        p = make(fresh, {}, k)
+        print("지금 새로 고르면:", None if not p else [(x["name"], x["style"], x["why"], x["budget_krw"]) for x in p["stocks"]],
+              p and p.get("note"))
+        return
     if "--scan" in sys.argv:  # 점검용: 넓게 보기 후보만 출력 (계획·주문 없음)
         k = bot.KIS("real", bot.load(bot.PLAN, {}).get("accounts"))
         r = ranked(k)

@@ -15,4 +15,4 @@ jobs:
           KIS_APP_KEY_REAL: ${{ secrets.KIS_APP_KEY_REAL }}
           KIS_APP_SECRET_REAL: ${{ secrets.KIS_APP_SECRET_REAL }}
           KIS_ACCOUNT_REAL: ${{ secrets.KIS_ACCOUNT_REAL }}
-        run: python planner.py --scan
+        run: python planner.py --eval
