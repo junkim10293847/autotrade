@@ -53,7 +53,8 @@
         "stop_loss_pct": -8,
         "take_profit_pct": 10,
         "trail_pct": 4,
-        "tp_mode": "trail"
+        "tp_mode": "trail",
+        "half_at": 8
       }
     },
     {
@@ -100,7 +101,8 @@
         "stop_loss_pct": -5,
         "take_profit_pct": 8,
         "trail_pct": 3,
-        "tp_mode": "trail"
+        "tp_mode": "trail",
+        "half_at": 5
       }
     },
     {
@@ -147,7 +149,8 @@
         "stop_loss_pct": -5,
         "take_profit_pct": 8,
         "trail_pct": 3,
-        "tp_mode": "trail"
+        "tp_mode": "trail",
+        "half_at": 5
       }
     }
   ],
@@ -166,25 +169,27 @@
   "trail_pct": 2,
   "unfilled_days": 1,
   "topup": true,
-  "attack_ratio": 0.3333,
+  "attack_ratio": 0.6667,
   "attack_rules": {
     "stop_loss_pct": -8,
-    "take_profit_pct": 10,
+    "take_profit_pct": 12,
     "trail_pct": 4,
-    "tp_mode": "trail"
+    "tp_mode": "trail",
+    "half_at": 8
   },
   "auto_confirm": true,
-  "auto_idle_ratio": 0.15,
-  "core_picks": 2,
-  "attack_picks": 1,
-  "regime": "up",
+  "auto_idle_ratio": 0.25,
+  "core_picks": 1,
+  "attack_picks": 2,
+  "regime": "auto",
   "exit_by": "2026-12-30",
   "exit_time": "14:30",
   "lead_rules": {
     "stop_loss_pct": -5,
     "take_profit_pct": 8,
     "trail_pct": 3,
-    "tp_mode": "trail"
+    "tp_mode": "trail",
+    "half_at": 5
   },
   "trim_sells": [
     {
@@ -223,5 +228,13 @@
       "why": "모의 새 출발 정리"
     }
   ],
-  "proposal": null
+  "proposal": null,
+  "market_filter": true,
+  "universe_mode": "wide",
+  "no_chase": true,
+  "challenge": {
+    "start": "2026-11-30",
+    "goal_pct": 50,
+    "note": "12월 공격 모의 · 목표 +50% (도전 목표)"
+  }
 }

@@ -456,7 +456,7 @@ def reconcile_fills(kis, state):
                 log(f"실제 매도 체결 {order.get('name')} {delta_qty}주 @ {won(delta_price)} · 실현손익 {won(pnl)}")
                 notify(f"매도 체결 {order.get('name')}", f"{delta_qty}주 · 실현손익 {won(pnl)}")
                 # 교체 매도가 아니면(익절·손절·기간 정리) 한도가 생겼으므로 같은 실행 끝에 새 계획을 자동으로 만든다
-                if order.get("reason") != "교체" and not str(order.get("reason", "")).startswith("청산"):
+                if order.get("reason") != "교체" and not str(order.get("reason", "")).startswith(("청산", "절반")):
                     need = state.setdefault("need_plan", {"since": now().isoformat(timespec="minutes"), "sold": []})
                     need["sold"].append(order.get("name"))
             else:
@@ -580,12 +580,18 @@ def run(plan, state, kis):
     for c in list(peaks):  # 팔린 종목의 추적 기록 정리
         if c not in held:
             peaks.pop(c, None)
+    for c in list(state.get("half_done", {})):
+        if c not in held:
+            state["half_done"].pop(c, None)
     # 모든 계좌 보유 종목을 감시한다. 과거 매수일이 저장되지 않은 종목은 14일 조건만 적용하지 않는다.
     #  - 익절: 증권사에 +익절가 지정가 매도 주문을 미리 걸어 둔다 (닿는 순간 체결)
     #  - 손절·기간 정리: 봇이 확인할 때 걸어 둔 익절 주문을 취소하고 시장가로 판다
     for code, h in held.items():
         rule = rules_by_code.get(code) or {}  # 공격 슬롯 종목은 따로 정한 손절·익절 폭
         sl_c = float(rule.get("stop_loss_pct", sl))
+        half_done = state.setdefault("half_done", {})
+        if code in half_done:
+            sl_c = max(sl_c, -1.0)  # 절반 익절 뒤 남은 절반은 본전 근처(-1%)에서 지킨다
         tp_c = float(rule.get("take_profit_pct", tp))
         trail_c = float(rule.get("trail_pct", trail))
         trail_mode_c = rule.get("tp_mode", plan.get("tp_mode")) == "trail"
@@ -636,6 +642,22 @@ def run(plan, state, kis):
                     o["status"] = "canceled"
                 log(f"{h['name']} 익절 없음 설정 · 익절 예약 취소 → {'완료' if ok else '실패: ' + msg}")
             continue
+        half_at = rule.get("half_at", plan.get("half_at"))
+        if half_at is not None and code not in half_done and h["rate"] >= float(half_at) and h["qty"] >= 2 \
+                and not open_sells:
+            # 절반 익절: +half_at% 에 절반을 먼저 팔아 수익을 확정, 나머지는 추적 익절로 끝까지 따라간다
+            q2 = min(h["qty"] // 2, h["sellable"])
+            if q2 > 0:
+                why = f"절반 익절 {h['rate']:+.1f}%"
+                result = kis.order("sell", code, q2)
+                ok, msg = result["ok"], result["msg"]
+                log(f"**매도** {h['name']} {q2}주 시장가 ({why}) → {'접수' if ok else '실패: ' + msg} · 나머지는 본전 지키며 추적")
+                notify(f"매도 {h['name']}", f"{q2}주 · {why}" + ("" if ok else " · 실패: " + msg))
+                if ok:
+                    half_done[code] = now().date().isoformat()
+                    track_order(state, result, "sell", code, h["name"], q2, None,
+                                reason=why, unit_cost=h["avg"], days=days, rate=h["rate"])
+                continue
         if trail_mode_c:
             # 추적 익절(C): 증권사 익절 예약 대신 봇이 최고가를 기억했다가, 최고가에서 trail_c% 빠지면 시장가 매도
             for k, o in tp_open:  # 예약 방식에서 바꿨다면 남아 있는 익절 예약 주문 취소
@@ -783,6 +805,8 @@ def run(plan, state, kis):
 
     for item in eligible:
         code, name = item["code"], item.get("name", item["code"])
+        if code in state.get("half_done", {}):
+            continue  # 절반 익절한 종목은 다시 채워 사지 않는다
         price = kis.price(code)
         if not price:
             log(f"{name} 시세 조회 실패, 다음 회차에 재시도")
@@ -896,7 +920,7 @@ def top_up(plan, state, kis, held_now, available, cap, plan_key):
     for item in plan.get("stocks", []):
         code = item["code"]
         h = held_now.get(code)
-        if not h or code in peaks or done.get(code) == today or today_orders(state, code, "buy"):
+        if not h or code in peaks or code in state.get("half_done", {}) or done.get(code) == today or today_orders(state, code, "buy"):
             continue
         lim = round_down_tick(float(item["max_buy_price"]))
         if h["now"] > lim or h["rate"] <= sl / 2:

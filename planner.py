@@ -124,6 +124,38 @@ def lead_score(closes, mkt_m20):
                        "max_move": round(max(moves), 1), "run_up": 0}}
 
 
+def ranked(kis, n=30):
+    """거래대금 상위 종목 (코스피·코스닥 각각). ETF·ETN·스팩·우선주·리츠 제외. 실패하면 빈 목록"""
+    out = {}
+    bad = ("KODEX", "TIGER", "KBSTAR", "RISE", "ACE", "SOL", "HANARO", "KOSEF", "ARIRANG", "PLUS", "ETN", "스팩", "리츠")
+    for iscd in ("0001", "1001"):
+        try:
+            r = kis.get_read(f"{kis.base}/uapi/domestic-stock/v1/quotations/volume-rank", timeout=15,
+                             headers=kis._h("FHPST01710000"),
+                             params={"FID_COND_MRKT_DIV_CODE": "J", "FID_COND_SCR_DIV_CODE": "20171",
+                                     "FID_INPUT_ISCD": iscd, "FID_DIV_CLS_CODE": "1", "FID_BLNG_CLS_CODE": "3",
+                                     "FID_TRGT_CLS_CODE": "111111111", "FID_TRGT_EXLS_CLS_CODE": "0000000000",
+                                     "FID_INPUT_PRICE_1": "2000", "FID_INPUT_PRICE_2": "", "FID_VOL_CNT": "",
+                                     "FID_INPUT_DATE_1": ""})
+            rows = r.json().get("output") or []
+        except Exception as e:
+            print("거래대금 순위 조회 실패", iscd, e)
+            continue
+        k = 0
+        for x in rows:
+            code, name = str(x.get("mksc_shrn_iscd", "")).strip(), str(x.get("hts_kor_isnm", "")).strip()
+            if len(code) != 6 or not code.isdigit() or not code.endswith("0") or not name:
+                continue  # 끝자리가 0이 아니면 우선주 등
+            if any(b in name.upper() for b in bad) or name.endswith("우") or "호" in name[-2:]:
+                continue
+            out[code] = name
+            k += 1
+            if k >= n:
+                break
+        time.sleep(0.2)
+    return out
+
+
 def daily(kis, code):
     end = bot.now().date()
     start = end - timedelta(days=160)
@@ -230,7 +262,16 @@ def news(kis, code, n=5):
 
 
 def make(plan, state, kis):
-    universe = plan.get("universe") or UNIVERSE
+    universe = dict(plan.get("universe") or UNIVERSE)
+    if plan.get("universe_mode") == "wide":
+        # 넓게 보기: 우량주 목록 + 오늘 코스피·코스닥 거래대금 상위 종목 (조회는 실전 키, 주문 없음)
+        try:
+            rk = bot.KIS("real", plan.get("accounts"))
+        except Exception:
+            rk = kis
+        extra = {c: n for c, n in ranked(rk).items() if c not in universe}
+        universe.update(extra)
+        print("넓게 보기 · 추가 후보", len(extra), list(extra.values())[:15])
     # 기존 보유 종목도 조건을 충족하면 추가 매수 후보로 제안한다.
     # 이미 확정 대기 목록에 들어 있는 종목만 중복 제안에서 제외한다.
     busy = {s["code"] for s in plan.get("stocks", [])}
@@ -240,6 +281,10 @@ def make(plan, state, kis):
     mode, minfo = regime(kis)
     if plan.get("regime", "auto") != "auto":
         mode = plan["regime"]  # 방식 고정 (예: 'up' = 주도주로만)
+    if plan.get("market_filter") and minfo and minfo.get("vs20", 0) < 0:
+        # 시장 필터: 코스피(KODEX 200)가 20일 평균선 아래면 새로 사지 않고 현금으로 쉰다
+        bot.log(f"시장 필터 · 코스피가 20일선 아래({minfo['vs20']:+.1f}%)라 새 매수 쉬어감")
+        return None
     cands = []
     for code, name in universe.items():
         if code in busy:
@@ -249,6 +294,8 @@ def make(plan, state, kis):
         except Exception as e:
             print(name, "조회 실패", e)
             continue
+        if plan.get("no_chase", True) and len(closes) > 1 and closes[0] / closes[1] - 1 > 0.07:
+            continue  # 추격 금지: 오늘 +7% 넘게 오른 종목은 고점에 살 위험이 커서 제외
         s = score(closes)
         if mode == "up":
             # 상승장: 안정 후보는 주도주에서, 공격 후보(변동성 큰 종목)는 그대로
@@ -331,13 +378,18 @@ def make(plan, state, kis):
         stocks.append(item)
     return {
         "created": bot.now().isoformat(timespec="minutes"),
-        "note": f"{'상승장 · 주도주 위주' if mode == 'up' else '조정장 · 눌림목 위주'} · 우량주 {len(universe)}개 중 안정 {len(core)} · 공격 {len(att)}종목 (공격 비중 {round(ratio * 100)}%)",
+        "note": f"{'상승장 · 주도주 위주' if mode == 'up' else '조정장 · 눌림목 위주'} · {'우량주+거래대금 상위' if plan.get('universe_mode') == 'wide' else '우량주'} {len(universe)}개 중 안정 {len(core)} · 공격 {len(att)}종목 (공격 비중 {round(ratio * 100)}%)",
         "regime": mode, "regime_info": minfo,
         "stocks": stocks,
     }
 
 
 def main():
+    if "--scan" in sys.argv:  # 점검용: 넓게 보기 후보만 출력 (계획·주문 없음)
+        k = bot.KIS("real", bot.load(bot.PLAN, {}).get("accounts"))
+        r = ranked(k)
+        print("거래대금 상위", len(r), r)
+        return
     plan = bot.load(bot.PLAN, {})
     state = bot.load(bot.STATE, {})
     mode = plan.get("mode", "demo")
