@@ -1,7 +1,106 @@
 {
   "mode": "demo",
-  "buys": {},
-  "trades": [],
+  "buys": {
+    "028050": {
+      "date": "2026-11-30T13:47+09:00",
+      "qty": 0,
+      "krw": 0,
+      "pending": true,
+      "requested_qty": 10,
+      "requested_krw": 615000.0,
+      "last_order_date": "2026-11-30T13:47+09:00"
+    },
+    "302440": {
+      "date": "2026-11-30T13:47+09:00",
+      "qty": 0,
+      "krw": 0,
+      "pending": true,
+      "requested_qty": 16,
+      "requested_krw": 648000.0,
+      "last_order_date": "2026-11-30T13:47+09:00"
+    },
+    "323410": {
+      "date": "2026-11-30T13:47+09:00",
+      "qty": 0,
+      "krw": 0,
+      "pending": true,
+      "requested_qty": 28,
+      "requested_krw": 656600.0,
+      "last_order_date": "2026-11-30T13:47+09:00"
+    }
+  },
+  "trades": [
+    {
+      "code": "069960",
+      "name": "현대백화점",
+      "date": "2026-11-30T13:47+09:00",
+      "side": "sell",
+      "qty": 19,
+      "price": 85478.9474,
+      "pnl": -96500,
+      "days": null,
+      "reason": "손절 -5.6%",
+      "estimated": false,
+      "order_no": "0000024739",
+      "style": "기타"
+    },
+    {
+      "code": "271560",
+      "name": "오리온",
+      "date": "2026-11-30T13:47+09:00",
+      "side": "sell",
+      "qty": 23,
+      "price": 112908.6957,
+      "pnl": -143600,
+      "days": null,
+      "reason": "손절 -5.2%",
+      "estimated": false,
+      "order_no": "0000024744",
+      "style": "기타"
+    },
+    {
+      "code": "028050",
+      "name": "삼성E&A",
+      "date": "2026-11-30T13:47+09:00",
+      "side": "sell",
+      "qty": 28,
+      "price": 60985.7143,
+      "pnl": 38400,
+      "days": null,
+      "reason": "모의 새 출발 정리",
+      "estimated": false,
+      "order_no": "0000024752",
+      "style": "공격"
+    },
+    {
+      "code": "128940",
+      "name": "한미약품",
+      "date": "2026-11-30T13:47+09:00",
+      "side": "sell",
+      "qty": 3,
+      "price": 500000.0,
+      "pnl": 96000,
+      "days": null,
+      "reason": "모의 새 출발 정리",
+      "estimated": false,
+      "order_no": "0000024757",
+      "style": "기타"
+    },
+    {
+      "code": "326030",
+      "name": "SK바이오팜",
+      "date": "2026-11-30T13:47+09:00",
+      "side": "sell",
+      "qty": 28,
+      "price": 97885.7143,
+      "pnl": 327600,
+      "days": null,
+      "reason": "모의 새 출발 정리",
+      "estimated": false,
+      "order_no": "0000024762",
+      "style": "기타"
+    }
+  ],
   "orders": {
     "20261130:0000024739": {
       "order_no": "0000024739",
@@ -11,16 +110,16 @@
       "name": "현대백화점",
       "ordered_qty": 19,
       "limit_price": 0.0,
-      "filled_qty": 0,
-      "filled_amount": 0,
-      "remaining_qty": 19,
+      "filled_qty": 19,
+      "filled_amount": 1624100.0,
+      "remaining_qty": 0,
       "created": "2026-11-30T13:40+09:00",
       "reason": "손절 -5.6%",
       "unit_cost": 90557.894,
       "days": null,
       "order_rate": -5.59,
-      "status": "accepted",
-      "last_seen": null
+      "status": "filled",
+      "last_seen": "2026-11-30T13:47+09:00"
     },
     "20261130:0000024744": {
       "order_no": "0000024744",
@@ -30,16 +129,16 @@
       "name": "오리온",
       "ordered_qty": 23,
       "limit_price": 0.0,
-      "filled_qty": 0,
-      "filled_amount": 0,
-      "remaining_qty": 23,
+      "filled_qty": 23,
+      "filled_amount": 2596900.0,
+      "remaining_qty": 0,
       "created": "2026-11-30T13:40+09:00",
       "reason": "손절 -5.2%",
       "unit_cost": 119152.173,
       "days": null,
       "order_rate": -5.25,
-      "status": "accepted",
-      "last_seen": null
+      "status": "filled",
+      "last_seen": "2026-11-30T13:47+09:00"
     },
     "20261130:0000024752": {
       "order_no": "0000024752",
@@ -49,16 +148,16 @@
       "name": "삼성E&A",
       "ordered_qty": 28,
       "limit_price": 0.0,
-      "filled_qty": 0,
-      "filled_amount": 0,
-      "remaining_qty": 28,
+      "filled_qty": 28,
+      "filled_amount": 1707600.0,
+      "remaining_qty": 0,
       "created": "2026-11-30T13:40+09:00",
       "reason": "모의 새 출발 정리",
       "unit_cost": 59614.285,
       "days": null,
       "order_rate": 2.32,
-      "status": "accepted",
-      "last_seen": null
+      "status": "filled",
+      "last_seen": "2026-11-30T13:47+09:00"
     },
     "20261130:0000024757": {
       "order_no": "0000024757",
@@ -68,16 +167,16 @@
       "name": "한미약품",
       "ordered_qty": 3,
       "limit_price": 0.0,
-      "filled_qty": 0,
-      "filled_amount": 0,
-      "remaining_qty": 3,
+      "filled_qty": 3,
+      "filled_amount": 1500000.0,
+      "remaining_qty": 0,
       "created": "2026-11-30T13:40+09:00",
       "reason": "모의 새 출발 정리",
       "unit_cost": 468000.0,
       "days": null,
       "order_rate": 6.84,
-      "status": "accepted",
-      "last_seen": null
+      "status": "filled",
+      "last_seen": "2026-11-30T13:47+09:00"
     },
     "20261130:0000024762": {
       "order_no": "0000024762",
@@ -87,31 +186,93 @@
       "name": "SK바이오팜",
       "ordered_qty": 28,
       "limit_price": 0.0,
-      "filled_qty": 0,
-      "filled_amount": 0,
-      "remaining_qty": 28,
+      "filled_qty": 28,
+      "filled_amount": 2740800.0,
+      "remaining_qty": 0,
       "created": "2026-11-30T13:40+09:00",
       "reason": "모의 새 출발 정리",
       "unit_cost": 86185.714,
       "days": null,
       "order_rate": 13.48,
+      "status": "filled",
+      "last_seen": "2026-11-30T13:47+09:00"
+    },
+    "20261130:0000025095": {
+      "order_no": "0000025095",
+      "branch": "00950",
+      "side": "buy",
+      "code": "028050",
+      "name": "삼성E&A",
+      "ordered_qty": 10,
+      "limit_price": 61500.0,
+      "filled_qty": 0,
+      "filled_amount": 0,
+      "remaining_qty": 10,
+      "created": "2026-11-30T13:47+09:00",
+      "reason": null,
+      "unit_cost": 0.0,
+      "days": null,
+      "order_rate": null,
+      "status": "accepted",
+      "last_seen": null
+    },
+    "20261130:0000025100": {
+      "order_no": "0000025100",
+      "branch": "00950",
+      "side": "buy",
+      "code": "302440",
+      "name": "SK바이오사이언스",
+      "ordered_qty": 16,
+      "limit_price": 40500.0,
+      "filled_qty": 0,
+      "filled_amount": 0,
+      "remaining_qty": 16,
+      "created": "2026-11-30T13:47+09:00",
+      "reason": null,
+      "unit_cost": 0.0,
+      "days": null,
+      "order_rate": null,
+      "status": "accepted",
+      "last_seen": null
+    },
+    "20261130:0000025106": {
+      "order_no": "0000025106",
+      "branch": "00950",
+      "side": "buy",
+      "code": "323410",
+      "name": "카카오뱅크",
+      "ordered_qty": 28,
+      "limit_price": 23450.0,
+      "filled_qty": 0,
+      "filled_amount": 0,
+      "remaining_qty": 28,
+      "created": "2026-11-30T13:47+09:00",
+      "reason": null,
+      "unit_cost": 0.0,
+      "days": null,
+      "order_rate": null,
       "status": "accepted",
       "last_seen": null
     }
   },
-  "watch": {},
-  "peaks": {
-    "128940": {
-      "start": "2026-11-30T13:40+09:00",
-      "peak": 499500.0,
-      "line": 489510
+  "watch": {
+    "028050": {
+      "price": 60800,
+      "checked": "2026-11-30T13:47+09:00",
+      "state": "ordered"
     },
-    "326030": {
-      "start": "2026-11-30T13:40+09:00",
-      "peak": 97800.0,
-      "line": 95844
+    "302440": {
+      "price": 40050,
+      "checked": "2026-11-30T13:47+09:00",
+      "state": "ordered"
+    },
+    "323410": {
+      "price": 23100,
+      "checked": "2026-11-30T13:47+09:00",
+      "state": "ordered"
     }
   },
+  "peaks": {},
   "manual_done": {},
   "trim_done": {
     "reset-20261130-028050": "접수",
@@ -121,6 +282,28 @@
     "reset-20261130-326030": "접수"
   },
   "auto_plan_day": "2026-11-30",
-  "plan_buy_attempts": {},
-  "style_of": {}
+  "plan_buy_attempts": {
+    "2026-11-30T04:47:32.809419Z:028050": {
+      "date": "2026-11-30T13:47+09:00",
+      "order_no": "0000025095",
+      "qty": 10
+    },
+    "2026-11-30T04:47:32.809419Z:302440": {
+      "date": "2026-11-30T13:47+09:00",
+      "order_no": "0000025100",
+      "qty": 16
+    },
+    "2026-11-30T04:47:32.809419Z:323410": {
+      "date": "2026-11-30T13:47+09:00",
+      "order_no": "0000025106",
+      "qty": 28
+    }
+  },
+  "style_of": {
+    "028050": "공격",
+    "302440": "주도주",
+    "323410": "주도주"
+  },
+  "sell_orders": {},
+  "topups": {}
 }

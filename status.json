@@ -1,60 +1,242 @@
 {
-  "updated": "2026-11-30T13:40+09:00",
+  "updated": "2026-11-30T13:48+09:00",
   "mode": "demo",
   "manual_done": {},
   "api": {
     "ok": true,
     "message": "계좌 잔고 조회 정상",
-    "checked": "2026-11-30T13:40:43+09:00",
+    "checked": "2026-11-30T13:48:02+09:00",
     "mode": "demo"
   },
-  "positions": [],
+  "positions": [
+    {
+      "code": "028050",
+      "name": "삼성E&A",
+      "qty": 10,
+      "avg": 60800.0,
+      "now": 60800.0,
+      "rate": 0.0,
+      "days": 0,
+      "cost": 608000,
+      "value": 608000,
+      "pnl": 0,
+      "tracked": true,
+      "buy_date": "2026-11-30"
+    },
+    {
+      "code": "302440",
+      "name": "SK바이오사이언스",
+      "qty": 1,
+      "avg": 40100.0,
+      "now": 40100.0,
+      "rate": 0.0,
+      "days": 0,
+      "cost": 40100,
+      "value": 40100,
+      "pnl": 0,
+      "tracked": true,
+      "buy_date": "2026-11-30"
+    },
+    {
+      "code": "323410",
+      "name": "카카오뱅크",
+      "qty": 28,
+      "avg": 23100.0,
+      "now": 23050.0,
+      "rate": -0.22,
+      "days": 0,
+      "cost": 646800,
+      "value": 645400,
+      "pnl": -1400,
+      "tracked": true,
+      "buy_date": "2026-11-30"
+    }
+  ],
   "total": {
-    "cost": 0,
-    "value": 0,
-    "pnl": 0,
-    "rate": 0,
+    "cost": 1294900,
+    "value": 1293500,
+    "pnl": -1400,
+    "rate": -0.11,
     "cash": -95092,
-    "assets": 10052552,
+    "assets": 10050982,
     "limit": 2000000,
-    "invested": 0,
-    "reserved": 0,
-    "remaining": 2000000
+    "invested": 1294900,
+    "reserved": 1919600,
+    "remaining": 0
   },
-  "history": [],
-  "watch": {},
+  "history": [
+    {
+      "code": "326030",
+      "name": "SK바이오팜",
+      "sell_date": "2026-11-30",
+      "buy_date": null,
+      "days": null,
+      "qty": 28,
+      "price": 97885.7143,
+      "pnl": 327600,
+      "reason": "모의 새 출발 정리"
+    },
+    {
+      "code": "128940",
+      "name": "한미약품",
+      "sell_date": "2026-11-30",
+      "buy_date": null,
+      "days": null,
+      "qty": 3,
+      "price": 500000.0,
+      "pnl": 96000,
+      "reason": "모의 새 출발 정리"
+    },
+    {
+      "code": "028050",
+      "name": "삼성E&A",
+      "sell_date": "2026-11-30",
+      "buy_date": null,
+      "days": null,
+      "qty": 28,
+      "price": 60985.7143,
+      "pnl": 38400,
+      "reason": "모의 새 출발 정리"
+    },
+    {
+      "code": "271560",
+      "name": "오리온",
+      "sell_date": "2026-11-30",
+      "buy_date": null,
+      "days": null,
+      "qty": 23,
+      "price": 112908.6957,
+      "pnl": -143600,
+      "reason": "손절 -5.2%"
+    },
+    {
+      "code": "069960",
+      "name": "현대백화점",
+      "sell_date": "2026-11-30",
+      "buy_date": null,
+      "days": null,
+      "qty": 19,
+      "price": 85478.9474,
+      "pnl": -96500,
+      "reason": "손절 -5.6%"
+    }
+  ],
+  "watch": {
+    "028050": {
+      "price": 60800,
+      "checked": "2026-11-30T13:47+09:00",
+      "state": "ordered"
+    },
+    "302440": {
+      "price": 40050,
+      "checked": "2026-11-30T13:47+09:00",
+      "state": "ordered"
+    },
+    "323410": {
+      "price": 23100,
+      "checked": "2026-11-30T13:47+09:00",
+      "state": "ordered"
+    }
+  },
   "trail": {
     "mode": "trail",
     "pct": 2.0,
     "peaks": {}
   },
   "record": {
-    "by_tier": {},
-    "trades": 0,
-    "wins": 0,
-    "win_rate": null,
-    "realized_year": 0,
-    "realized_total": 0,
+    "by_tier": {
+      "기타": {
+        "trades": 4,
+        "wins": 2,
+        "pnl": 183500,
+        "win_rate": 50
+      },
+      "공격": {
+        "trades": 1,
+        "wins": 1,
+        "pnl": 38400,
+        "win_rate": 100
+      }
+    },
+    "trades": 5,
+    "wins": 3,
+    "win_rate": 60.0,
+    "realized_year": 221900,
+    "realized_total": 221900,
     "estimated_legacy_count": 0
   },
   "orders": [
+    {
+      "order_no": "0000025095",
+      "side": "buy",
+      "code": "028050",
+      "name": "삼성E&A",
+      "ordered_qty": 10,
+      "filled_qty": 0,
+      "filled_amount": 0,
+      "avg_fill_price": 0,
+      "remaining_qty": 10,
+      "status": "accepted",
+      "reason": null,
+      "balance_qty": 10,
+      "balance_avg": 60800.0,
+      "limit_price": 61500.0,
+      "created": "2026-11-30T13:47+09:00",
+      "last_seen": null
+    },
+    {
+      "order_no": "0000025100",
+      "side": "buy",
+      "code": "302440",
+      "name": "SK바이오사이언스",
+      "ordered_qty": 16,
+      "filled_qty": 0,
+      "filled_amount": 0,
+      "avg_fill_price": 0,
+      "remaining_qty": 16,
+      "status": "accepted",
+      "reason": null,
+      "balance_qty": 1,
+      "balance_avg": 40100.0,
+      "limit_price": 40500.0,
+      "created": "2026-11-30T13:47+09:00",
+      "last_seen": null
+    },
+    {
+      "order_no": "0000025106",
+      "side": "buy",
+      "code": "323410",
+      "name": "카카오뱅크",
+      "ordered_qty": 28,
+      "filled_qty": 0,
+      "filled_amount": 0,
+      "avg_fill_price": 0,
+      "remaining_qty": 28,
+      "status": "accepted",
+      "reason": null,
+      "balance_qty": 28,
+      "balance_avg": 23100.0,
+      "limit_price": 23450.0,
+      "created": "2026-11-30T13:47+09:00",
+      "last_seen": null
+    },
     {
       "order_no": "0000024739",
       "side": "sell",
       "code": "069960",
       "name": "현대백화점",
       "ordered_qty": 19,
-      "filled_qty": 0,
-      "filled_amount": 0,
-      "avg_fill_price": 0,
-      "remaining_qty": 19,
-      "status": "accepted",
+      "filled_qty": 19,
+      "filled_amount": 1624100,
+      "avg_fill_price": 85478.95,
+      "remaining_qty": 0,
+      "status": "filled",
       "reason": "손절 -5.6%",
       "balance_qty": 0,
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-11-30T13:40+09:00",
-      "last_seen": null
+      "last_seen": "2026-11-30T13:47+09:00"
     },
     {
       "order_no": "0000024744",
@@ -62,17 +244,17 @@
       "code": "271560",
       "name": "오리온",
       "ordered_qty": 23,
-      "filled_qty": 0,
-      "filled_amount": 0,
-      "avg_fill_price": 0,
-      "remaining_qty": 23,
-      "status": "accepted",
+      "filled_qty": 23,
+      "filled_amount": 2596900,
+      "avg_fill_price": 112908.7,
+      "remaining_qty": 0,
+      "status": "filled",
       "reason": "손절 -5.2%",
       "balance_qty": 0,
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-11-30T13:40+09:00",
-      "last_seen": null
+      "last_seen": "2026-11-30T13:47+09:00"
     },
     {
       "order_no": "0000024752",
@@ -80,17 +262,17 @@
       "code": "028050",
       "name": "삼성E&A",
       "ordered_qty": 28,
-      "filled_qty": 0,
-      "filled_amount": 0,
-      "avg_fill_price": 0,
-      "remaining_qty": 28,
-      "status": "accepted",
+      "filled_qty": 28,
+      "filled_amount": 1707600,
+      "avg_fill_price": 60985.71,
+      "remaining_qty": 0,
+      "status": "filled",
       "reason": "모의 새 출발 정리",
-      "balance_qty": 0,
-      "balance_avg": 0.0,
+      "balance_qty": 10,
+      "balance_avg": 60800.0,
       "limit_price": 0.0,
       "created": "2026-11-30T13:40+09:00",
-      "last_seen": null
+      "last_seen": "2026-11-30T13:47+09:00"
     },
     {
       "order_no": "0000024757",
@@ -98,17 +280,17 @@
       "code": "128940",
       "name": "한미약품",
       "ordered_qty": 3,
-      "filled_qty": 0,
-      "filled_amount": 0,
-      "avg_fill_price": 0,
-      "remaining_qty": 3,
-      "status": "accepted",
+      "filled_qty": 3,
+      "filled_amount": 1500000,
+      "avg_fill_price": 500000.0,
+      "remaining_qty": 0,
+      "status": "filled",
       "reason": "모의 새 출발 정리",
       "balance_qty": 0,
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-11-30T13:40+09:00",
-      "last_seen": null
+      "last_seen": "2026-11-30T13:47+09:00"
     },
     {
       "order_no": "0000024762",
@@ -116,17 +298,17 @@
       "code": "326030",
       "name": "SK바이오팜",
       "ordered_qty": 28,
-      "filled_qty": 0,
-      "filled_amount": 0,
-      "avg_fill_price": 0,
-      "remaining_qty": 28,
-      "status": "accepted",
+      "filled_qty": 28,
+      "filled_amount": 2740800,
+      "avg_fill_price": 97885.71,
+      "remaining_qty": 0,
+      "status": "filled",
       "reason": "모의 새 출발 정리",
       "balance_qty": 0,
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-11-30T13:40+09:00",
-      "last_seen": null
+      "last_seen": "2026-11-30T13:47+09:00"
     }
   ]
 }

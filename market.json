@@ -1,69 +1,111 @@
 {
-  "updated": "2026-11-30T13:45+09:00",
+  "updated": "2026-11-30T13:48+09:00",
   "date": "2026-11-30",
   "src": "real",
   "kospi": {
-    "now": 5149.34,
-    "chg": 233.66,
-    "rate": 4.75,
+    "now": 5154.8,
+    "chg": 239.12,
+    "rate": 4.86,
     "open": 5012.87,
     "high": 5158.18,
     "low": 5012.87,
     "low_rate": 1.98,
     "high_rate": 4.93,
-    "up": 641,
-    "down": 233,
-    "flat": 34,
+    "up": 631,
+    "down": 232,
+    "flat": 45,
     "limit_up": 4,
     "limit_down": 0,
-    "amount_eok": 113108,
+    "amount_eok": 114038,
     "prev_amount_eok": 135110,
     "year_high": 9385.59,
-    "from_year_high": 45.14
+    "from_year_high": 45.08
   },
   "kosdaq": {
-    "now": 733.99,
-    "chg": 25.0,
-    "rate": 3.53,
+    "now": 734.71,
+    "chg": 25.72,
+    "rate": 3.63,
     "open": 721.9,
     "high": 735.33,
     "low": 716.02,
     "low_rate": 0.99,
     "high_rate": 3.72,
-    "up": 1375,
-    "down": 316,
-    "flat": 58,
+    "up": 1369,
+    "down": 326,
+    "flat": 54,
     "limit_up": 14,
     "limit_down": 0,
-    "amount_eok": 52862,
+    "amount_eok": 53153,
     "prev_amount_eok": 67947,
     "year_high": 1229.42,
-    "from_year_high": 40.3
+    "from_year_high": 40.24
   },
   "flows": {
     "kospi": {
-      "foreign": -985,
-      "inst": 620,
-      "person": 417
+      "foreign": -796,
+      "inst": 446,
+      "person": 404
     },
     "kosdaq": null
   },
-  "quotes": {},
+  "quotes": {
+    "028050": {
+      "name": "삼성E&A",
+      "held": true,
+      "now": 60900.0,
+      "chg": 2300.0,
+      "rate": 3.92,
+      "prev": 58600.0,
+      "open": 58800.0,
+      "high": 61300.0,
+      "low": 58800.0,
+      "high_rate": 4.61,
+      "low_rate": 0.34,
+      "w52_high": 70300.0,
+      "w52_low": 23150.0,
+      "vol": 864691,
+      "vol_ratio": 58.73
+    },
+    "302440": {
+      "name": "SK바이오사이언스",
+      "held": true,
+      "now": 40050.0,
+      "chg": -550.0,
+      "rate": -1.35,
+      "prev": 40600.0,
+      "open": 40000.0,
+      "high": 41100.0,
+      "low": 39600.0,
+      "high_rate": 1.23,
+      "low_rate": -2.46,
+      "w52_high": 55600.0,
+      "w52_low": 31500.0,
+      "vol": 50882,
+      "vol_ratio": 51.03
+    },
+    "323410": {
+      "name": "카카오뱅크",
+      "held": true,
+      "now": 23050.0,
+      "chg": 550.0,
+      "rate": 2.44,
+      "prev": 22500.0,
+      "open": 22350.0,
+      "high": 23400.0,
+      "low": 22250.0,
+      "high_rate": 4.0,
+      "low_rate": -1.11,
+      "w52_high": 29500.0,
+      "w52_low": 19020.0,
+      "vol": 773917,
+      "vol_ratio": 115.29
+    }
+  },
   "news": [
     {
-      "time": "13:43",
-      "title": "코스피, 4% 급등…매수 사이드카 발동",
-      "src": "컨슈머타임스"
-    },
-    {
-      "time": "13:41",
-      "title": "중국인은 부천·안산, 미국인은 강남·서초…국적별로 갈린 외국인 주택 보유 지도",
-      "src": "매일경제"
-    },
-    {
-      "time": "13:40",
-      "title": "“하청·외국인 저임금 문제”… 美, 韓 조선업에 통상 칼날",
-      "src": "매일경제"
+      "time": "13:46",
+      "title": "잘나가는 K-반도체에 ‘위기 경고’…HBM·첨단 파운드리 골든타임은 내년",
+      "src": "이투데이"
     }
   ],
   "intraday": [
@@ -211,9 +253,33 @@
       "t": "13:45",
       "kospi": 4.75,
       "kosdaq": 3.53
+    },
+    {
+      "t": "13:48",
+      "kospi": 4.86,
+      "kosdaq": 3.63
     }
   ],
-  "trails": {},
+  "trails": {
+    "028050": [
+      {
+        "t": "13:48",
+        "p": 60900.0
+      }
+    ],
+    "302440": [
+      {
+        "t": "13:48",
+        "p": 40050.0
+      }
+    ],
+    "323410": [
+      {
+        "t": "13:48",
+        "p": 23050.0
+      }
+    ]
+  },
   "days": [
     {
       "date": "2026-11-06",
@@ -329,26 +395,26 @@
     },
     {
       "date": "2026-11-30",
-      "kospi": 5149.34,
-      "kospi_rate": 4.75,
-      "kosdaq": 733.99,
-      "kosdaq_rate": 3.53
+      "kospi": 5154.8,
+      "kospi_rate": 4.86,
+      "kosdaq": 734.71,
+      "kosdaq_rate": 3.63
     }
   ],
   "strong": {
     "checked": 106,
-    "beat": 22,
+    "beat": 23,
     "top": [
       {
         "code": "011070",
         "name": "LG이노텍",
-        "now": 311000.0,
-        "rate": 12.89,
-        "rel": 8.14,
-        "vol_ratio": 97,
+        "now": 311500.0,
+        "rate": 13.07,
+        "rel": 8.21,
+        "vol_ratio": 98,
         "low_rate": 2.54,
         "high_rate": 13.25,
-        "score": 8.04,
+        "score": 8.16,
         "hot": true
       },
       {
@@ -356,11 +422,11 @@
         "name": "SK스퀘어",
         "now": 767000.0,
         "rate": 11.64,
-        "rel": 6.89,
-        "vol_ratio": 96,
+        "rel": 6.78,
+        "vol_ratio": 97,
         "low_rate": 1.31,
-        "high_rate": 11.64,
-        "score": 6.77,
+        "high_rate": 11.79,
+        "score": 6.69,
         "hot": true
       },
       {
@@ -368,11 +434,11 @@
         "name": "삼성생명",
         "now": 259500.0,
         "rate": 10.19,
-        "rel": 5.44,
-        "vol_ratio": 154,
+        "rel": 5.33,
+        "vol_ratio": 155,
         "low_rate": 1.91,
         "high_rate": 10.4,
-        "score": 6.68,
+        "score": 6.59,
         "hot": true
       },
       {
@@ -380,31 +446,31 @@
         "name": "키움증권",
         "now": 257500.0,
         "rate": 10.52,
-        "rel": 5.77,
-        "vol_ratio": 118,
+        "rel": 5.66,
+        "vol_ratio": 119,
         "low_rate": 2.15,
         "high_rate": 12.66,
-        "score": 6.25,
+        "score": 6.16,
         "hot": true
       },
       {
-        "code": "000150",
-        "name": "두산",
-        "now": 626000.0,
-        "rate": 10.41,
-        "rel": 5.66,
-        "vol_ratio": 95,
-        "low_rate": 2.29,
-        "high_rate": 10.58,
-        "score": 5.51,
+        "code": "009150",
+        "name": "삼성전기",
+        "now": 910000.0,
+        "rate": 10.84,
+        "rel": 5.98,
+        "vol_ratio": 80,
+        "low_rate": 1.1,
+        "high_rate": 10.84,
+        "score": 5.35,
         "hot": true
       }
     ]
   },
   "summary": [
-    "급등장 · 코스피 +4.75%, 코스닥 +3.53%",
-    "장중 저점 +2.0%에서 2.8%p 회복한 상태",
-    "코스피 908종목 중 상승 641 · 하락 233 (상한가 4)",
-    "수급: 외국인 -985억 · 기관 +620억 · 개인 +417억 → 외국인 매도 주도"
+    "급등장 · 코스피 +4.86%, 코스닥 +3.63%",
+    "장중 저점 +2.0%에서 2.9%p 회복한 상태",
+    "코스피 908종목 중 상승 631 · 하락 232 (상한가 4)",
+    "수급: 외국인 -796억 · 기관 +446억 · 개인 +404억 → 외국인 매도 주도"
   ]
 }
