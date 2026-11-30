@@ -1,50 +1,50 @@
 {
-  "updated": "2026-11-30T11:20+09:00",
+  "updated": "2026-11-30T11:30+09:00",
   "date": "2026-11-30",
   "src": "real",
   "kospi": {
-    "now": 5077.91,
-    "chg": 162.23,
-    "rate": 3.3,
+    "now": 5085.35,
+    "chg": 169.67,
+    "rate": 3.45,
     "open": 5012.87,
     "high": 5122.92,
     "low": 5012.87,
     "low_rate": 1.98,
     "high_rate": 4.22,
-    "up": 631,
-    "down": 248,
-    "flat": 29,
+    "up": 624,
+    "down": 249,
+    "flat": 35,
     "limit_up": 4,
     "limit_down": 0,
-    "amount_eok": 73909,
+    "amount_eok": 76120,
     "prev_amount_eok": 135110,
     "year_high": 9385.59,
-    "from_year_high": 45.9
+    "from_year_high": 45.82
   },
   "kosdaq": {
-    "now": 730.51,
-    "chg": 21.52,
-    "rate": 3.04,
+    "now": 729.5,
+    "chg": 20.51,
+    "rate": 2.89,
     "open": 721.9,
     "high": 731.34,
     "low": 716.02,
     "low_rate": 0.99,
     "high_rate": 3.15,
-    "up": 1359,
-    "down": 325,
-    "flat": 65,
+    "up": 1361,
+    "down": 336,
+    "flat": 52,
     "limit_up": 15,
     "limit_down": 0,
-    "amount_eok": 38735,
+    "amount_eok": 39691,
     "prev_amount_eok": 67947,
     "year_high": 1229.42,
-    "from_year_high": 40.58
+    "from_year_high": 40.66
   },
   "flows": {
     "kospi": {
-      "foreign": -1137,
-      "inst": 931,
-      "person": 276
+      "foreign": -1118,
+      "inst": 953,
+      "person": 240
     },
     "kosdaq": null
   },
@@ -52,9 +52,9 @@
     "028050": {
       "name": "삼성E&A",
       "held": true,
-      "now": 60100.0,
-      "chg": 1500.0,
-      "rate": 2.56,
+      "now": 60400.0,
+      "chg": 1800.0,
+      "rate": 3.07,
       "prev": 58600.0,
       "open": 58800.0,
       "high": 60900.0,
@@ -63,15 +63,15 @@
       "low_rate": 0.34,
       "w52_high": 70300.0,
       "w52_low": 23150.0,
-      "vol": 561100,
-      "vol_ratio": 38.11
+      "vol": 573720,
+      "vol_ratio": 38.97
     },
     "032640": {
       "name": "LG유플러스",
       "held": true,
-      "now": 14660.0,
-      "chg": 20.0,
-      "rate": 0.14,
+      "now": 14630.0,
+      "chg": -10.0,
+      "rate": -0.07,
       "prev": 14640.0,
       "open": 14610.0,
       "high": 14740.0,
@@ -80,8 +80,8 @@
       "low_rate": -0.75,
       "w52_high": 18800.0,
       "w52_low": 13640.0,
-      "vol": 268289,
-      "vol_ratio": 36.67
+      "vol": 286510,
+      "vol_ratio": 39.16
     },
     "271560": {
       "name": "오리온",
@@ -97,20 +97,15 @@
       "low_rate": -2.35,
       "w52_high": 150100.0,
       "w52_low": 100500.0,
-      "vol": 34318,
-      "vol_ratio": 39.0
+      "vol": 35512,
+      "vol_ratio": 40.36
     }
   },
   "news": [
     {
-      "time": "11:19",
-      "title": "오전장 특징주★(코스닥)",
-      "src": "인포스탁"
-    },
-    {
-      "time": "11:19",
-      "title": "오전장 특징주★(코스피)",
-      "src": "인포스탁"
+      "time": "11:26",
+      "title": "코스피, 증안펀드 기대감에 3%대 강세…3거래일 연속 상승",
+      "src": "연합뉴스"
     }
   ],
   "intraday": [
@@ -188,6 +183,11 @@
       "t": "11:20",
       "kospi": 3.3,
       "kosdaq": 3.04
+    },
+    {
+      "t": "11:30",
+      "kospi": 3.45,
+      "kosdaq": 2.89
     }
   ],
   "trails": {
@@ -251,6 +251,10 @@
       {
         "t": "11:20",
         "p": 60100.0
+      },
+      {
+        "t": "11:30",
+        "p": 60400.0
       }
     ],
     "032640": [
@@ -313,6 +317,10 @@
       {
         "t": "11:20",
         "p": 14660.0
+      },
+      {
+        "t": "11:30",
+        "p": 14630.0
       }
     ],
     "271560": [
@@ -374,6 +382,10 @@
       },
       {
         "t": "11:20",
+        "p": 112500.0
+      },
+      {
+        "t": "11:30",
         "p": 112500.0
       }
     ]
@@ -493,81 +505,81 @@
     },
     {
       "date": "2026-11-30",
-      "kospi": 5077.91,
-      "kospi_rate": 3.3,
-      "kosdaq": 730.51,
-      "kosdaq_rate": 3.04
+      "kospi": 5085.35,
+      "kospi_rate": 3.45,
+      "kosdaq": 729.5,
+      "kosdaq_rate": 2.89
     }
   ],
   "strong": {
     "checked": 106,
-    "beat": 26,
+    "beat": 25,
     "top": [
       {
         "code": "039490",
         "name": "키움증권",
-        "now": 260000.0,
-        "rate": 11.59,
-        "rel": 8.29,
-        "vol_ratio": 72,
+        "now": 259000.0,
+        "rate": 11.16,
+        "rel": 7.71,
+        "vol_ratio": 76,
         "low_rate": 2.15,
         "high_rate": 12.66,
-        "score": 7.36,
+        "score": 6.92,
         "hot": true
+      },
+      {
+        "code": "011070",
+        "name": "LG이노텍",
+        "now": 303000.0,
+        "rate": 9.98,
+        "rel": 6.53,
+        "vol_ratio": 69,
+        "low_rate": 2.54,
+        "high_rate": 11.07,
+        "score": 5.46,
+        "hot": false
       },
       {
         "code": "016360",
         "name": "삼성증권",
         "now": 81400.0,
         "rate": 8.97,
-        "rel": 5.67,
-        "vol_ratio": 94,
+        "rel": 5.52,
+        "vol_ratio": 96,
         "low_rate": 2.41,
         "high_rate": 10.58,
-        "score": 5.48,
-        "hot": false
-      },
-      {
-        "code": "011070",
-        "name": "LG이노텍",
-        "now": 302500.0,
-        "rate": 9.8,
-        "rel": 6.5,
-        "vol_ratio": 67,
-        "low_rate": 2.54,
-        "high_rate": 11.07,
-        "score": 5.33,
+        "score": 5.4,
         "hot": false
       },
       {
         "code": "032830",
         "name": "삼성생명",
-        "now": 253000.0,
-        "rate": 7.43,
-        "rel": 4.13,
-        "vol_ratio": 103,
+        "now": 254000.0,
+        "rate": 7.86,
+        "rel": 4.41,
+        "vol_ratio": 106,
         "low_rate": 1.91,
         "high_rate": 9.55,
-        "score": 4.21,
+        "score": 4.59,
         "hot": false
       },
       {
-        "code": "006800",
-        "name": "미래에셋증권",
-        "now": 25050.0,
-        "rate": 8.21,
-        "rel": 4.91,
-        "vol_ratio": 69,
-        "low_rate": 3.46,
-        "high_rate": 10.8,
-        "score": 3.82,
+        "code": "034730",
+        "name": "SK",
+        "now": 515000.0,
+        "rate": 7.97,
+        "rel": 4.52,
+        "vol_ratio": 75,
+        "low_rate": 2.52,
+        "high_rate": 9.01,
+        "score": 3.68,
         "hot": false
       }
     ]
   },
   "summary": [
-    "급등장 · 코스피 +3.30%, 코스닥 +3.04%",
-    "코스피 908종목 중 상승 631 · 하락 248 (상한가 4)",
-    "수급: 외국인 -1,137억 · 기관 +931억 · 개인 +276억 → 외국인 매도 주도"
+    "급등장 · 코스피 +3.45%, 코스닥 +2.89%",
+    "코스피 908종목 중 상승 624 · 하락 249 (상한가 4)",
+    "수급: 외국인 -1,118억 · 기관 +953억 · 개인 +240억 → 외국인 매도 주도"
   ]
 }
