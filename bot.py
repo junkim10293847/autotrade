@@ -962,6 +962,26 @@ def kis_cash(kis):
     return _CASH[0]
 
 
+def by_tier(plan, state, actual_trades):
+    """종목 선택 방식별 성적 (주도주·눌림목·조정 초입·공격). 매도 기록에 산 당시 방식을 붙여 둔다"""
+    so = state.setdefault("style_of", {})
+    for s in plan.get("stocks", []):
+        lab = str(s.get("why", "")).split(" · ")[0].strip()
+        if lab:
+            so[s["code"]] = lab
+    out = {}
+    for t in actual_trades:
+        if "style" not in t:
+            t["style"] = so.get(t.get("code"), "기타")
+        o = out.setdefault(t["style"], {"trades": 0, "wins": 0, "pnl": 0})
+        o["trades"] += 1
+        o["wins"] += 1 if float(t.get("pnl", 0)) > 0 else 0
+        o["pnl"] += round(float(t.get("pnl", 0)))
+    for o in out.values():
+        o["win_rate"] = round(o["wins"] / o["trades"] * 100) if o["trades"] else None
+    return out
+
+
 def auto_pilot(plan, state, kis, cap):
     """자동 운용: 추천 계획을 자동으로 컨펌하고, 놀고 있는 돈이 있으면 하루 한 번 새 추천을 요청한다.
     모의는 기본 켜짐, 실전은 앱에서 '자동 운용'을 켠 경우만."""
@@ -1187,7 +1207,7 @@ def write_status(plan, state, held, kis):
                   if c in {st["code"] for st in plan.get("stocks", [])}},
         "trail": {"mode": plan.get("tp_mode", "limit"), "pct": float(plan.get("trail_pct", 2)),
                   "peaks": {c: v for c, v in state.get("peaks", {}).items() if c in held}},
-        "record": {"trades": len(actual_trades), "wins": wins,
+        "record": {"by_tier": by_tier(plan, state, actual_trades), "trades": len(actual_trades), "wins": wins,
                    "win_rate": round(wins / len(actual_trades) * 100, 1) if actual_trades else None,
                    "realized_year": sum(t.get("pnl", 0) for t in actual_trades if str(t.get("date", "")).startswith(year)),
                    "realized_total": round(realized), "estimated_legacy_count": sum(1 for t in trades if t.get("estimated"))},

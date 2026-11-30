@@ -322,6 +322,10 @@ def make(plan, state, kis):
                 "reasons": reasons(p), "news": p.get("news")}
         if a:
             item["rules"] = ar
+        elif p["tier"] == "lead":
+            # 주도주: 이미 오른 종목이라 꺾이면 빨리 나오고(손절 -4%), 오를 땐 일찍부터 따라감(+4%부터 최고가 대비 -2.5%)
+            item["rules"] = {"stop_loss_pct": -4, "take_profit_pct": 4, "trail_pct": 2.5, "tp_mode": "trail",
+                             **(plan.get("lead_rules") or {})}
         stocks.append(item)
     return {
         "created": bot.now().isoformat(timespec="minutes"),
