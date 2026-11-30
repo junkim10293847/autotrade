@@ -54,6 +54,75 @@ UNIVERSE = {
 }
 PICKS = 3
 
+# 같은 업종 중복을 피하기 위한 대략적인 업종 묶음 (없으면 종목 자체가 하나의 업종)
+SECTORS = {
+    "반도체": ["005930", "000660", "042700", "009150", "011070", "402340"],
+    "2차전지": ["373220", "006400", "003670", "051910", "096770", "011790", "010130"],
+    "자동차": ["005380", "000270", "012330", "161390", "086280"],
+    "금융": ["105560", "055550", "086790", "316140", "138040", "024110", "071050", "029780"],
+    "보험": ["032830", "000810", "005830", "088350", "001450"],
+    "증권": ["006800", "016360", "039490", "005940"],
+    "조선": ["009540", "010140", "042660", "329180", "010620", "267250"],
+    "방산·항공": ["012450", "064350", "047810", "079550", "272210", "003490"],
+    "전력기기": ["267260", "010120", "006260", "034020"],
+    "바이오": ["207940", "068270", "128940", "000100", "302440", "326030"],
+    "인터넷·게임": ["035420", "035720", "323410", "259960", "036570", "352820"],
+    "통신": ["017670", "030200", "032640"],
+    "음식료": ["097950", "271560", "004370", "007310", "033780", "001040"],
+    "유통·소비": ["090430", "051900", "021240", "282330", "139480", "023530", "069960", "008770", "035250", "004990"],
+    "건설": ["000720", "028050", "002380"],
+    "화학·정유": ["011170", "009830", "010950", "078930", "011780"],
+    "철강·소재": ["005490", "004020", "047050"],
+}
+SECTOR_OF = {c: k for k, v in SECTORS.items() for c in v}
+INDEX_PROXY = "069500"  # KODEX 200 (코스피200 추종 ETF)로 시장 흐름 판단
+
+
+def regime(kis):
+    """시장 상태: up(상승장) / down(하락·조정장). KODEX 200 종가 기준
+    상승장 = 20일선 위 + 최근 5일 상승 + 20일선이 60일선 위"""
+    try:
+        c = daily(kis, INDEX_PROXY)
+    except Exception as e:
+        print("시장 흐름 조회 실패", e)
+        return "down", {}
+    if len(c) < 60:
+        return "down", {}
+    ma20, ma60 = sum(c[:20]) / 20, sum(c[:60]) / 60
+    wk = (c[0] / c[5] - 1) * 100
+    m20 = (c[0] / c[20] - 1) * 100
+    info = {"vs20": round((c[0] / ma20 - 1) * 100, 1), "wk5": round(wk, 1), "m20": round(m20, 1),
+            "ma20_over_60": ma20 > ma60}
+    up = c[0] > ma20 and wk > 0 and ma20 > ma60
+    return ("up" if up else "down"), info
+
+
+def lead_score(closes, mkt_m20):
+    """주도주 점수 (상승장용): 고점 근처에서 시장보다 강하게 오르는 우량주
+    조건: 60일 고점 대비 -7% 이내, 종가 > 20일선 > 60일선, 20일 수익률 +5~+35%,
+          20일선 대비 +12% 이하(너무 과열된 것 제외), 최근 5일 -5% 이상(꺾이는 중 아님), 하루 ±10% 급변 없음"""
+    if len(closes) < 60:
+        return None
+    c = closes[0]
+    ma20, ma60 = sum(closes[:20]) / 20, sum(closes[:60]) / 60
+    high = max(closes[:60])
+    dd = (c / high - 1) * 100
+    m20 = (c / closes[20] - 1) * 100
+    wk = (c / closes[5] - 1) * 100
+    vs20 = (c / ma20 - 1) * 100
+    moves = [abs(closes[i] / closes[i + 1] - 1) * 100 for i in range(20)]
+    if not (dd >= -7 and c > ma20 > ma60 and 5 <= m20 <= 35 and vs20 <= 12 and wk >= -5 and max(moves) < 10):
+        return None
+    rel = m20 - mkt_m20
+    if rel <= 0:
+        return None
+    return {"dd": round(dd, 1), "above60": round((c / ma60 - 1) * 100, 1), "close": c, "tier": "lead",
+            "score": rel + 0.5 * wk - abs(vs20 - 5) * 0.3,
+            "detail": {"close": round(c), "high60": round(high), "ma20": round(ma20), "ma60": round(ma60),
+                       "dd": round(dd, 1), "vs20": round(vs20, 1), "vs60": round((c / ma60 - 1) * 100, 1),
+                       "wk5": round(wk, 1), "m20": round(m20, 1), "rel": round(rel, 1),
+                       "max_move": round(max(moves), 1), "run_up": 0}}
+
 
 def daily(kis, code):
     end = bot.now().date()
@@ -112,6 +181,13 @@ def reasons(p):
     d = p["detail"]
     won = lambda v: f"{v:,}원"
     r = []
+    if p["tier"] == "lead":
+        r.append(f"주도주(상승장): 최근 20일 {d['m20']:+.1f}%로 코스피200보다 {d['rel']:.1f}%p 강하게 오르고, "
+                 f"60일 고점({d['high60']:,}원) 대비 {d['dd']}%로 고점 근처입니다.")
+        r.append(f"종가가 20일 평균({d['ma20']:,}원)보다 {d['vs20']:+.1f}%, 60일 평균보다 {d['vs60']:+.1f}% 위 — 상승 추세가 이어지는 중입니다.")
+        r.append(f"최근 5거래일 {d['wk5']:+.1f}% · 하루 최대 변동 {d['max_move']}%로 과열·급변은 아닌 것으로 봤습니다.")
+        r.append("주의: 이미 오른 종목을 사는 방식이라 꺾일 때 손절이 빨리 나올 수 있습니다.")
+        return r
     if p["tier"] == "attack":
         r.append(f"공격 슬롯: 최근 20일 하루 최대 {d['max_move']}% 움직이거나 {d['run_up']}% 급등한 변동성 큰 종목입니다. "
                  "크게 오를 수 있지만 크게 빠질 수도 있어 손절·익절 폭을 넓게 따로 적용합니다.")
@@ -161,16 +237,25 @@ def make(plan, state, kis):
     # 최근 7일 안에 미체결로 정리한 종목은 다시 제안하지 않는다
     week_ago = (bot.now().date() - timedelta(days=7)).isoformat()
     busy |= {c for c, d in (state.get("dropped") or {}).items() if str(d.get("date", "")) >= week_ago}
+    mode, minfo = regime(kis) if plan.get("regime", "auto") == "auto" else (plan["regime"], {})
     cands = []
     for code, name in universe.items():
         if code in busy:
             continue
         try:
-            s = score(daily(kis, code))
+            closes = daily(kis, code)
         except Exception as e:
             print(name, "조회 실패", e)
             continue
-        if s:
+        s = score(closes)
+        if mode == "up":
+            # 상승장: 안정 후보는 주도주에서, 공격 후보(변동성 큰 종목)는 그대로
+            ld = lead_score(closes, minfo.get("m20", 0))
+            if s and s["tier"] == "attack":
+                cands.append({"code": code, "name": name, **s})
+            elif ld:
+                cands.append({"code": code, "name": name, **ld})
+        elif s:
             cands.append({"code": code, "name": name, **s})
         time.sleep(0.12)  # 조회 속도 제한
     cands.sort(key=lambda x: -x["score"])
@@ -185,11 +270,27 @@ def make(plan, state, kis):
     core = [c for c in cands if c["tier"] != "attack"]
     att = [c for c in cands if c["tier"] == "attack"] if ratio > 0 else []
     if not att:  # 공격 후보가 없으면 안정 종목으로 채움
-        core, att, ratio = core[:n_core + n_att], [], 0.0
+        core, att, ratio = core, [], 0.0
     elif not core:
-        core, att, ratio = [], att[:n_core + n_att], 1.0
+        core, att, ratio = [], att, 1.0
     else:
-        core, att = core[:n_core], att[:n_att]
+        core, att = core, att
+    # 같은 업종은 한 종목만 (공격·안정 합쳐서)
+    used = set()
+
+    def pick(lst, n):
+        out = []
+        for c in lst:
+            sec = SECTOR_OF.get(c["code"], c["code"])
+            if sec in used:
+                continue
+            used.add(sec)
+            out.append(c)
+            if len(out) >= n:
+                break
+        return out
+    att = pick(att, n_att if core else n_core + n_att)
+    core = pick(core, n_core if att else n_core + n_att)
     picks = att + core
     if not picks:
         return None
@@ -211,7 +312,7 @@ def make(plan, state, kis):
     if max(each_att, each_core) < 50000:
         return None
     ar = {"stop_loss_pct": -8, "take_profit_pct": 8, "trail_pct": 4, "tp_mode": "trail", **(plan.get("attack_rules") or {})}
-    label = {1: "눌림목", 2: "조정 초입", "attack": "공격"}
+    label = {1: "눌림목", 2: "조정 초입", "attack": "공격", "lead": "주도주"}
     stocks = []
     for p in picks:
         a = p["tier"] == "attack"
@@ -224,7 +325,8 @@ def make(plan, state, kis):
         stocks.append(item)
     return {
         "created": bot.now().isoformat(timespec="minutes"),
-        "note": f"우량주 {len(universe)}개 중 안정 {len(core)} · 공격 {len(att)}종목 (공격 비중 {round(ratio * 100)}%)",
+        "note": f"{'상승장 · 주도주 위주' if mode == 'up' else '조정장 · 눌림목 위주'} · 우량주 {len(universe)}개 중 안정 {len(core)} · 공격 {len(att)}종목 (공격 비중 {round(ratio * 100)}%)",
+        "regime": mode, "regime_info": minfo,
         "stocks": stocks,
     }
 
