@@ -178,7 +178,7 @@
   "core_picks": 2,
   "attack_picks": 1,
   "regime": "up",
-  "exit_by": "2026-12-07",
+  "exit_by": "2026-12-30",
   "exit_time": "14:30",
   "lead_rules": {
     "stop_loss_pct": -5,
