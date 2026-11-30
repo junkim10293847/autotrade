@@ -682,7 +682,6 @@ def run(plan, state, kis):
             time.sleep(0.3)
 
     manual_buys(plan, state, kis, cap)
-    trim_sells(plan, state, kis)
     auto_pilot(plan, state, kis, cap)
     weekly_summary(plan, state, kis)
 
@@ -1017,35 +1016,6 @@ def weekly_summary(plan, state, kis):
             + (f" ({unreal / cost * 100:+.1f}%)" if cost else ""))
     log(f"주간 요약({mode}) · {body}")
     notify(f"이번 주 자동 운용 ({mode})", body)
-
-
-def trim_sells(plan, state, kis):
-    """앱·존박 요청으로 정한 수량만 시장가 매도 (예: 미수 정리). plan.trim_sells = [{id, code, name, qty}]"""
-    done = state.setdefault("trim_done", {})
-    reqs = [r for r in plan.get("trim_sells", []) if r.get("id") and r["id"] not in done]
-    if not reqs:
-        return
-    held = kis.holdings()
-    for r in reqs:
-        code, name = r["code"], r.get("name", r["code"])
-        h = held.get(code)
-        qty = min(int(r.get("qty", 0)), int((h or {}).get("sellable", (h or {}).get("qty", 0)) or 0))
-        if not h or qty < 1:
-            done[r["id"]] = "보유 없음"
-            log(f"{name} 정리 매도 요청 · 매도 가능 수량이 없어 생략")
-            continue
-        for _, o in today_orders(state, code, "sell"):  # 익절 예약 등 걸린 매도 주문은 먼저 취소
-            ok, msg = kis.cancel(o.get("order_no"), o.get("branch"))
-            if ok:
-                o["status"] = "canceled"
-        result = kis.order("sell", code, qty)
-        ok = result["ok"]
-        log(f"**정리 매도** {name} {qty}주 시장가 ({r.get('why', '요청')}) → {'접수' if ok else '실패: ' + result['msg']}")
-        if ok:
-            done[r["id"]] = "접수"
-            track_order(state, result, "sell", code, name, qty, None, reason=r.get("why", "정리 매도"),
-                        unit_cost=h["avg"], rate=h["rate"])
-            notify(f"정리 매도 {name}", f"{qty}주 시장가 · {r.get('why', '')}")
 
 
 def manual_buys(plan, state, kis, cap):
