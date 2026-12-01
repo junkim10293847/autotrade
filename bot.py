@@ -857,12 +857,10 @@ def run(plan, state, kis):
                 watch[code] = {**watch.get(code, {}), "state": "no_budget", "room": round(cash_ok)}
                 continue
             cost = qty * px
-        result = kis.order("buy", code, qty, px)
+        result = safe_buy(kis, plan, code, qty, px, name)
+        if result.get("blocked"):
+            continue
         ok, msg = result["ok"], result["msg"]
-        if ok:
-            _BROKER_BUYS.add(code)
-            if _CASH[0] is not None:
-                _CASH[0] -= cost
         log(f"**매수 주문 걸기** {name} {qty}주 @ {won(px)} 지정가 (현재가 {won(price)}, 예산 {won(budget)}) → {'접수' if ok else '실패: ' + msg}")
         if not ok:
             notify(f"매수 주문 실패 {name}", msg)
@@ -932,7 +930,10 @@ def top_up(plan, state, kis, held_now, available, cap, plan_key):
         qty = int(min(available, room) // lim)
         if qty < 1:
             continue
-        result = kis.order("buy", code, qty, lim)
+        result = safe_buy(kis, plan, code, qty, lim, name)
+        if result.get("blocked"):
+            done[code] = today
+            continue
         ok, msg = result["ok"], result["msg"]
         log(f"**잔돈 채우기** {name} {qty}주 @ {won(lim)} 지정가 (남은 돈 {won(available)}) → {'접수' if ok else '실패: ' + msg}")
         done[code] = today
@@ -972,18 +973,69 @@ _BROKER_LOADED = [False]
 _CASH = [None]
 
 
+_BROKER_OK = [False]
+_BROKER_AMT = [0.0]
+
+
+def _load_broker(kis):
+    if _BROKER_LOADED[0]:
+        return
+    _BROKER_LOADED[0] = True
+    try:
+        for r in kis.daily_fills():
+            if str(r.get("sll_buy_dvsn_cd")) == "02" and r.get("cncl_yn") != "Y" and int(_num(r, "ord_qty")) > 0 \
+                    and not str(r.get("orgn_odno") or "").strip("0 "):
+                _BROKER_BUYS.add(str(r.get("pdno")))
+                _BROKER_AMT[0] += max(_num(r, "tot_ccld_amt"), _num(r, "ord_qty") * _num(r, "ord_unpr"))
+        _BROKER_OK[0] = True
+    except Exception as e:
+        log(f"당일 주문 조회 실패: {type(e).__name__}: {e}")
+
+
 def broker_bought_today(kis, state, code):
-    """증권사 당일 주문 내역 기준, 이 종목에 오늘 낸 매수 주문(취소 제외)이 있는지"""
-    if not _BROKER_LOADED[0]:
-        _BROKER_LOADED[0] = True
-        try:
-            for r in kis.daily_fills():
-                if str(r.get("sll_buy_dvsn_cd")) == "02" and r.get("cncl_yn") != "Y" and int(_num(r, "ord_qty")) > 0 \
-                        and not str(r.get("orgn_odno") or "").strip("0 "):
-                    _BROKER_BUYS.add(str(r.get("pdno")))
-        except Exception as e:
-            log(f"당일 주문 조회 실패 · 중복 확인 생략: {type(e).__name__}: {e}")
+    """증권사 당일 주문 내역 기준, 이 종목에 오늘 낸 매수 주문(취소 제외)이 있는지.
+    실전에서 증권사 내역을 못 읽으면 '있다'로 보고 사지 않는다 (모르면 안 산다)"""
+    _load_broker(kis)
+    if not _BROKER_OK[0]:
+        return getattr(kis, "mode", "") == "real"
     return code in _BROKER_BUYS
+
+
+def safe_buy(kis, plan, code, qty, px, name="", manual=False):
+    """모든 매수의 마지막 관문 (실전 중복·초과 매수 방지).
+    1) 실전: 증권사 당일 주문 내역을 못 읽으면 사지 않는다
+    2) 같은 종목에 오늘 이미 매수 주문이 있으면 사지 않는다 (직접 추가 매수는 예외)
+    3) 오늘 증권사에 낸 매수 총액 + 이번 주문이 투자 한도를 넘으면 사지 않는다
+    4) 미수 없이 살 수 있는 현금을 넘으면 사지 않는다 (실전에서 현금을 못 읽으면 사지 않는다)"""
+    real = plan.get("mode") == "real"
+    cost = qty * float(px or 0)
+    cap = float(plan.get("max_total_krw") or 0)
+    _load_broker(kis)
+    why = None
+    if real and not _BROKER_OK[0]:
+        why = "증권사 주문 내역 확인 실패"
+    elif not manual and code in _BROKER_BUYS:
+        why = "오늘 이미 같은 종목 매수 주문 있음"
+    elif cap and _BROKER_AMT[0] + cost > cap * 1.02:
+        why = f"오늘 매수 합계 {won(_BROKER_AMT[0] + cost)}가 한도 {won(cap)} 초과"
+    else:
+        cash = kis_cash(kis)
+        if cash is None and real:
+            why = "주문 가능 현금 확인 실패"
+        elif cash is not None and cost > cash:
+            why = f"주문 가능 현금 {won(cash)} 부족"
+    if why:
+        log(f"**매수 차단** {name or code} {qty}주 · {why}")
+        if real:
+            notify(f"매수 차단 {name or code}", why)
+        return {"ok": False, "msg": "매수 차단: " + why, "blocked": True}
+    result = kis.order("buy", code, qty, px)
+    if result.get("ok"):
+        _BROKER_BUYS.add(code)
+        _BROKER_AMT[0] += cost
+        if _CASH[0] is not None:
+            _CASH[0] -= cost
+    return result
 
 
 def kis_cash(kis):
@@ -1132,7 +1184,9 @@ def manual_buys(plan, state, kis, cap):
             log(f"{name} 추가 매수 {qty}주 × {won(px)} = {won(qty * px)} · 남은 한도 {won(room)}보다 커서 취소")
             notify(f"추가 매수 취소 {name}", f"남은 한도 {won(room)} 부족")
             continue
-        result = kis.order("buy", code, qty, px)
+        result = safe_buy(kis, plan, code, qty, px, name, manual=True)
+        if result.get("blocked"):
+            continue
         ok = result["ok"]
         log(f"**추가 매수** {name} {qty}주 @ {won(px)} 지정가 (앱에서 직접 요청) → {'접수' if ok else '실패: ' + result['msg']}")
         done[r["id"]] = "접수" if ok else "실패"

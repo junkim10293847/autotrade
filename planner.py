@@ -165,7 +165,16 @@ def daily(kis, code):
                              "FID_INPUT_DATE_1": start.strftime("%Y%m%d"), "FID_INPUT_DATE_2": end.strftime("%Y%m%d"),
                              "FID_PERIOD_DIV_CODE": "D", "FID_ORG_ADJ_PRC": "0"})
     rows = [x for x in r.json().get("output2", []) or [] if x.get("stck_clpr")]
+    VALUES[code] = [float(x.get("acml_tr_pbmn") or 0) for x in rows]  # 하루 거래대금(원), 최신이 앞
     return [float(x["stck_clpr"]) for x in rows]  # 최신이 앞
+
+
+VALUES = {}
+
+
+def avg_value(code, n=20):
+    v = [x for x in VALUES.get(code, [])[:n] if x > 0]
+    return sum(v) / len(v) if v else 0
 
 
 def score(closes):
@@ -281,6 +290,10 @@ def make(plan, state, kis):
     mode, minfo = regime(kis)
     if plan.get("regime", "auto") != "auto":
         mode = plan["regime"]  # 방식 고정 (예: 'up' = 주도주로만)
+    if mode == "down" and minfo and minfo.get("vs20", 0) > 0 and minfo.get("wk5", 0) >= 3 \
+            and plan.get("regime", "auto") == "auto":
+        mode = "up"  # 반등장: 조정장이어도 20일선 위 + 5일 +3% 이상이면 주도주 방식으로 고른다
+        print("반등장 인식 · 주도주 방식", minfo)
     if plan.get("market_filter") and minfo and minfo.get("vs20", 0) < 0:
         # 시장 필터: 코스피(KODEX 200)가 20일 평균선 아래면 새로 사지 않고 현금으로 쉰다
         bot.log(f"시장 필터 · 코스피가 20일선 아래({minfo['vs20']:+.1f}%)라 새 매수 쉬어감")
@@ -296,6 +309,10 @@ def make(plan, state, kis):
             continue
         if plan.get("no_chase", True) and len(closes) > 1 and closes[0] / closes[1] - 1 > 0.07:
             continue  # 추격 금지: 오늘 +7% 넘게 오른 종목은 고점에 살 위험이 커서 제외
+        if len(closes) > 1 and closes[0] / closes[1] - 1 <= -0.05:
+            continue  # 급락일 제외: 오늘 -5% 이하로 떨어진 종목은 떨어지는 칼날이라 제외
+        if avg_value(code) < float(plan.get("min_value_krw", 10_000_000_000)):
+            continue  # 거래대금 하한: 최근 20일 하루 평균 100억 원 미만은 힘이 약해 제외
         s = score(closes)
         if mode == "up":
             # 상승장: 안정 후보는 주도주에서, 공격 후보(변동성 큰 종목)는 그대로
