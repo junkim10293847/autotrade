@@ -1,50 +1,50 @@
 {
-  "updated": "2026-12-01T09:50+09:00",
+  "updated": "2026-12-01T10:00+09:00",
   "date": "2026-12-01",
   "src": "real",
   "kospi": {
-    "now": 5265.08,
-    "chg": 43.91,
-    "rate": 0.84,
+    "now": 5300.94,
+    "chg": 79.77,
+    "rate": 1.53,
     "open": 5275.4,
     "high": 5324.42,
     "low": 5220.55,
     "low_rate": -0.01,
     "high_rate": 1.98,
-    "up": 500,
-    "down": 335,
-    "flat": 65,
+    "up": 514,
+    "down": 324,
+    "flat": 62,
     "limit_up": 2,
     "limit_down": 0,
-    "amount_eok": 45955,
+    "amount_eok": 50235,
     "prev_amount_eok": 258005,
     "year_high": 9385.59,
-    "from_year_high": 43.9
+    "from_year_high": 43.52
   },
   "kosdaq": {
-    "now": 741.43,
-    "chg": 4.88,
-    "rate": 0.66,
+    "now": 742.32,
+    "chg": 5.77,
+    "rate": 0.78,
     "open": 736.12,
     "high": 747.55,
     "low": 734.16,
     "low_rate": -0.32,
     "high_rate": 1.49,
-    "up": 1031,
-    "down": 622,
-    "flat": 86,
+    "up": 1101,
+    "down": 549,
+    "flat": 95,
     "limit_up": 5,
     "limit_down": 0,
-    "amount_eok": 23098,
+    "amount_eok": 25663,
     "prev_amount_eok": 73499,
     "year_high": 1229.42,
-    "from_year_high": 39.69
+    "from_year_high": 39.62
   },
   "flows": {
     "kospi": {
-      "foreign": -1002,
-      "inst": 1555,
-      "person": -484
+      "foreign": -919,
+      "inst": 1542,
+      "person": -500
     },
     "kosdaq": null
   },
@@ -63,32 +63,32 @@
       "low_rate": -0.49,
       "w52_high": 70300.0,
       "w52_low": 23150.0,
-      "vol": 327727,
-      "vol_ratio": 23.6
+      "vol": 360174,
+      "vol_ratio": 25.93
     },
     "302440": {
       "name": "SK바이오사이언스",
       "held": true,
-      "now": 39900.0,
-      "chg": -150.0,
-      "rate": -0.37,
+      "now": 39875.0,
+      "chg": -175.0,
+      "rate": -0.44,
       "prev": 40050.0,
       "open": 39800.0,
       "high": 41050.0,
-      "low": 39750.0,
+      "low": 39700.0,
       "high_rate": 2.5,
-      "low_rate": -0.75,
+      "low_rate": -0.87,
       "w52_high": 55600.0,
       "w52_low": 31500.0,
-      "vol": 18514,
-      "vol_ratio": 21.72
+      "vol": 23352,
+      "vol_ratio": 27.39
     },
     "323410": {
       "name": "카카오뱅크",
       "held": true,
-      "now": 22600.0,
-      "chg": 0.0,
-      "rate": 0.0,
+      "now": 22650.0,
+      "chg": 50.0,
+      "rate": 0.22,
       "prev": 22600.0,
       "open": 22400.0,
       "high": 22850.0,
@@ -97,20 +97,20 @@
       "low_rate": -1.99,
       "w52_high": 29500.0,
       "w52_low": 19020.0,
-      "vol": 191105,
-      "vol_ratio": 8.59
+      "vol": 198627,
+      "vol_ratio": 8.93
     }
   },
   "news": [
     {
-      "time": "09:50",
-      "title": "전일대비 거래량 증가 종목(코스피)",
-      "src": "인포스탁"
+      "time": "10:00",
+      "title": "코스피, 장 중 5300선 넘었다가 강보합…외인·기관 순매도",
+      "src": "아시아 경제"
     },
     {
-      "time": "09:49",
-      "title": "원·달러 환율, 1.3원 오른 1326.1원",
-      "src": "조선경제i"
+      "time": "09:59",
+      "title": "국립목포대, 전남 서남권 반도체 소부장산업 육성 포럼 개최",
+      "src": "머니투데이"
     }
   ],
   "intraday": [
@@ -143,6 +143,11 @@
       "t": "09:50",
       "kospi": 0.84,
       "kosdaq": 0.66
+    },
+    {
+      "t": "10:00",
+      "kospi": 1.53,
+      "kosdaq": 0.78
     }
   ],
   "trails": {
@@ -170,6 +175,10 @@
       {
         "t": "09:50",
         "p": 61500.0
+      },
+      {
+        "t": "10:00",
+        "p": 61500.0
       }
     ],
     "302440": [
@@ -196,6 +205,10 @@
       {
         "t": "09:50",
         "p": 39900.0
+      },
+      {
+        "t": "10:00",
+        "p": 39875.0
       }
     ],
     "323410": [
@@ -222,6 +235,10 @@
       {
         "t": "09:50",
         "p": 22600.0
+      },
+      {
+        "t": "10:00",
+        "p": 22650.0
       }
     ]
   },
@@ -347,81 +364,81 @@
     },
     {
       "date": "2026-12-01",
-      "kospi": 5265.08,
-      "kospi_rate": 0.84,
-      "kosdaq": 741.43,
-      "kosdaq_rate": 0.66
+      "kospi": 5300.94,
+      "kospi_rate": 1.53,
+      "kosdaq": 742.32,
+      "kosdaq_rate": 0.78
     }
   ],
   "strong": {
     "checked": 106,
-    "beat": 43,
+    "beat": 31,
     "top": [
       {
         "code": "078930",
         "name": "GS",
-        "now": 76900.0,
-        "rate": 7.55,
-        "rel": 6.71,
-        "vol_ratio": 47,
+        "now": 77500.0,
+        "rate": 8.39,
+        "rel": 6.86,
+        "vol_ratio": 56,
         "low_rate": 5.45,
         "high_rate": 12.03,
-        "score": 4.52,
+        "score": 5.17,
         "hot": false
       },
       {
         "code": "010140",
         "name": "삼성중공업",
-        "now": 15910.0,
-        "rate": 5.36,
-        "rel": 4.52,
-        "vol_ratio": 48,
+        "now": 16010.0,
+        "rate": 6.03,
+        "rel": 4.5,
+        "vol_ratio": 51,
         "low_rate": 2.98,
         "high_rate": 7.68,
-        "score": 2.38,
+        "score": 2.55,
         "hot": false
       },
       {
         "code": "272210",
         "name": "한화시스템",
-        "now": 60700.0,
-        "rate": 4.66,
-        "rel": 3.82,
-        "vol_ratio": 22,
+        "now": 61400.0,
+        "rate": 5.86,
+        "rel": 4.33,
+        "vol_ratio": 25,
         "low_rate": -1.21,
-        "high_rate": 5.17,
-        "score": -0.18,
-        "hot": false
-      },
-      {
-        "code": "016360",
-        "name": "삼성증권",
-        "now": 84700.0,
-        "rate": 4.44,
-        "rel": 3.6,
-        "vol_ratio": 19,
-        "low_rate": 0.37,
-        "high_rate": 5.06,
-        "score": -0.4,
+        "high_rate": 5.86,
+        "score": 0.34,
         "hot": false
       },
       {
         "code": "042660",
         "name": "한화오션",
-        "now": 48150.0,
-        "rate": 3.77,
-        "rel": 2.93,
-        "vol_ratio": 31,
+        "now": 48500.0,
+        "rate": 4.53,
+        "rel": 3.0,
+        "vol_ratio": 35,
         "low_rate": 1.29,
         "high_rate": 4.74,
-        "score": -0.41,
+        "score": -0.06,
+        "hot": false
+      },
+      {
+        "code": "032830",
+        "name": "삼성생명",
+        "now": 274500.0,
+        "rate": 4.97,
+        "rel": 3.44,
+        "vol_ratio": 11,
+        "low_rate": 0.76,
+        "high_rate": 5.35,
+        "score": -0.56,
         "hot": false
       }
     ]
   },
   "summary": [
-    "보합권 · 코스피 +0.84%, 코스닥 +0.66%",
-    "코스피 900종목 중 상승 500 · 하락 335 (상한가 2)",
-    "수급: 외국인 -1,002억 · 기관 +1,555억 · 개인 -484억 → 기관 매수 주도"
+    "강세 · 코스피 +1.53%, 코스닥 +0.78%",
+    "코스피 900종목 중 상승 514 · 하락 324 (상한가 2)",
+    "수급: 외국인 -919억 · 기관 +1,542억 · 개인 -500억 → 기관 매수 주도"
   ]
 }
