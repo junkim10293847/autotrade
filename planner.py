@@ -243,9 +243,12 @@ def mom_score(code, closes):
     c = closes[0]
     day = (c / closes[1] - 1) * 100
     avg = sum(x for x in v[1:21]) / 20
-    vr = v[0] / avg if avg else 0
+    # 장중이면 지금까지 흐른 시간 비율로 환산 (예: 12시면 하루의 약 46%) → 하루 기준 몇 배 속도로 거래되는지
+    n = bot.now()
+    frac = min(1.0, max(0.1, ((n.hour - 9) * 60 + n.minute) / 390))
+    vr = v[0] / (avg * frac) if avg else 0
     ma20 = sum(closes[:20]) / 20
-    if not (2 <= day <= 7 and c > t["open"] and c >= t["high"] * 0.985 and vr >= 1.0 and c > ma20):
+    if not (2 <= day <= 7 and c > t["open"] and c >= t["high"] * 0.98 and vr >= 1.5 and c > ma20):
         return None
     high = max(closes[:60]) if len(closes) >= 60 else max(closes)
     ma60 = sum(closes[:60]) / min(60, len(closes))
@@ -261,7 +264,7 @@ def reasons(p):
     won = lambda v: f"{v:,}원"
     r = []
     if p["tier"] == "mom":
-        r.append(f"모멘텀: 오늘 {d['day']:+.1f}% 오르는 중이고, 오늘 거래대금이 벌써 20일 평균의 {d['vr']}배입니다 (지금 돈이 몰리는 종목).")
+        r.append(f"모멘텀: 오늘 {d['day']:+.1f}% 오르는 중이고, 거래 속도가 20일 평균의 {d['vr']}배입니다 (지금 돈이 몰리는 종목).")
         r.append(f"시가 {won(d['open'])}보다 위, 오늘 고가 {won(d['high'])} 근처에서 버티는 중이라 힘이 유지되고 있습니다.")
         r.append("주의: 오르는 종목을 따라 사는 방식이라, 2% 안팎에서 빨리 반응이 없으면 다음 날 교체합니다.")
         return r
@@ -364,7 +367,8 @@ def make(plan, state, kis):
             moves = [abs(closes[i] / closes[i + 1] - 1) for i in range(20)]
             if sum(moves) / 20 < float(plan.get("min_move_pct", 1.8)) / 100:
                 continue  # 움직임 조건: 최근 20일 하루 평균 변동폭이 1.8% 미만이면 3~4일 안에 움직이기 어려워 제외
-            if avg_value(code, 5) < avg_value(code, 20):
+            pv = [x for x in VALUES.get(code, [])[1:21] if x > 0]  # 오늘(장중 일부)은 빼고 비교
+            if pv and sum(pv[:5]) / len(pv[:5]) < sum(pv) / len(pv):
                 continue  # 돈이 들어오는 중: 최근 5일 거래대금이 20일 평균보다 적으면 관심이 식는 중이라 제외
         s = score(closes)
         if plan.get("selection") == "momentum":
@@ -446,7 +450,7 @@ def make(plan, state, kis):
         a = p["tier"] in ("attack", "mom")
         item = {"code": p["code"], "name": p["name"], "budget_krw": each_att if a else each_core,
                 "max_buy_price": bot.round_up_tick(p["close"] * 1.01), "style": "attack" if a else "core",
-                "why": (f"모멘텀 · 오늘 {p['day']:+.1f}%, 거래대금 20일 평균의 {p['vr']}배, 고가 근처"
+                "why": (f"모멘텀 · 오늘 {p['day']:+.1f}%, 거래 속도 평소의 {p['vr']}배, 고가 근처"
                         if p["tier"] == "mom" else f"{label[p['tier']]} · 60일 고점 대비 {p['dd']}%, 60일선 {p['above60']:+}%"),
                 "reasons": reasons(p), "news": p.get("news")}
         if a:
