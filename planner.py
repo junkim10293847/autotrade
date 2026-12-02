@@ -242,6 +242,41 @@ def score(closes):
             "score": (100 if tier == 1 else 0) - dd + above, "detail": detail}
 
 
+SECTOR = {}   # 종목 → 업종명 (증권사 현재가 조회의 업종)
+HOT = {}      # 지금 뜨거운 업종 → {"n": 3% 이상 오른 종목 수, "avg": 평균 상승률, "names": [...]}
+
+
+def sector_heat(kis, pool):
+    """테마 감지: 지금 거래가 몰리는 종목 중 +3% 이상 오른 것들의 업종을 모아,
+    같은 업종에서 3종목 이상 함께 오르면 '뜨거운 테마'로 본다 (예: 전력망 법안 → 전선·전기장비 동반 급등)"""
+    groups = {}
+    for code, name in pool.items():
+        if RANK_RATE.get(code, 0) < 3:
+            continue
+        try:
+            r = kis.get_read(f"{kis.base}/uapi/domestic-stock/v1/quotations/inquire-price", timeout=10,
+                             headers=kis._h("FHKST01010100"), params={"FID_COND_MRKT_DIV_CODE": "J", "FID_INPUT_ISCD": code})
+            sec = (r.json().get("output") or {}).get("bstp_kor_isnm") or ""
+        except Exception:
+            sec = ""
+        time.sleep(0.06)
+        if sec:
+            SECTOR[code] = sec
+            groups.setdefault(sec, []).append((name, RANK_RATE.get(code, 0)))
+    HOT.clear()
+    for sec, xs in groups.items():
+        if len(xs) >= 3:
+            HOT[sec] = {"n": len(xs), "avg": round(sum(r for _, r in xs) / len(xs), 1),
+                        "names": [n for n, _ in sorted(xs, key=lambda x: -x[1])][:5]}
+    if HOT:
+        print("뜨거운 테마", HOT)
+    return HOT
+
+
+def hot(code):
+    return SECTOR.get(code) in HOT
+
+
 def mom_score(code, closes):
     """모멘텀(당일 강세 지속형): 지금 돈이 몰리며 오르고, 고가 근처에서 버티는 종목.
     장중에만: 오늘 +2~+7%, 시가 위, 고가 대비 -1.5% 이내, 오늘 거래대금이 이미 20일 평균 이상, 종가 > 20일선"""
@@ -257,12 +292,14 @@ def mom_score(code, closes):
     frac = min(1.0, max(0.1, ((n.hour - 9) * 60 + n.minute) / 390))
     vr = v[0] / (avg * frac) if avg else 0
     ma20 = sum(closes[:20]) / 20
-    if not (2 <= day <= 7 and c > t["open"] and c >= t["high"] * 0.98 and vr >= 1.5 and c > ma20):
+    top = 12 if hot(code) else 7  # 뜨거운 테마는 +12%까지 따라간다 (상한가 근처는 제외)
+    if not (2 <= day <= top and c > t["open"] and c >= t["high"] * 0.98 and vr >= 1.5 and c > ma20):
         return None
     high = max(closes[:60]) if len(closes) >= 60 else max(closes)
     ma60 = sum(closes[:60]) / min(60, len(closes))
     return {"tier": "mom", "close": c, "dd": round((c / high - 1) * 100, 1), "above60": round((c / ma60 - 1) * 100, 1),
-            "score": day * min(vr, 5), "day": round(day, 1), "vr": round(vr, 1),
+            "score": day * min(vr, 5) * (2 if hot(code) else 1), "day": round(day, 1), "vr": round(vr, 1),
+            "theme": SECTOR.get(code) if hot(code) else None,
             "detail": {"close": round(c), "open": round(t["open"]), "high": round(t["high"]), "day": round(day, 1),
                        "vr": round(vr, 1), "ma20": round(ma20)}}
 
@@ -335,7 +372,8 @@ def make(plan, state, kis):
         except Exception:
             rk = kis
         pool = {**ranked(rk, 40, "3"), **ranked(rk, 40, "1")}
-        universe = {c: n for c, n in pool.items() if 1.5 <= RANK_RATE.get(c, 0) <= 7.5}
+        sector_heat(rk, pool)
+        universe = {c: n for c, n in pool.items() if 1.5 <= RANK_RATE.get(c, 0) <= (12 if hot(c) else 7.5)}
         print("신속 발굴 후보", len(pool), "→ 오늘 +1.5~7.5%", len(universe), list(universe.values())[:20])
     elif plan.get("universe_mode") == "wide":
         # 넓게 보기: 우량주 목록 + 오늘 코스피·코스닥 거래대금 상위 종목 (조회는 실전 키, 주문 없음)
@@ -361,8 +399,9 @@ def make(plan, state, kis):
         print("반등장 인식 · 주도주 방식", minfo)
     if plan.get("selection") == "momentum":
         n = bot.now()
-        if n.weekday() < 5 and n.strftime("%H:%M") < "10:00":
-            print("10시 전에는 새로 사지 않음 (장 초반 출렁임 회피)")
+        start = "09:30" if HOT else "10:00"  # 뜨거운 테마가 있으면 9시 30분부터 (테마는 아침에 움직임)
+        if n.weekday() < 5 and n.strftime("%H:%M") < start:
+            print(f"{start} 전에는 새로 사지 않음 (장 초반 출렁임 회피)")
             return None
         try:
             ic = daily(kis, INDEX_PROXY)
@@ -398,11 +437,11 @@ def make(plan, state, kis):
             REJ["사고 이력"] = REJ.get("사고 이력", 0) + 1
             REJ_LIST.append((code, name, closes[0] if closes else None, "사고 이력"))
             continue  # 사고 이력: 최근 약 100거래일 안에 하루 -15% 이상 폭락한 적이 있으면 제외 (악재·반대매매·수사 등 돌발 위험)
-        if max(closes) / min(closes) >= 3:
+        if max(closes) / min(closes) >= (5 if hot(code) else 3):
             REJ["과열 이력"] = REJ.get("과열 이력", 0) + 1
             REJ_LIST.append((code, name, closes[0] if closes else None, "과열 이력"))
             continue  # 과열 이력: 같은 기간 저점 대비 3배 넘게 오른 적이 있으면 제외 (작전·테마 급등주 위험)
-        if plan.get("no_chase", True) and len(closes) > 1 and closes[0] / closes[1] - 1 > 0.07:
+        if plan.get("no_chase", True) and len(closes) > 1 and closes[0] / closes[1] - 1 > (0.12 if hot(code) else 0.07):
             REJ['추격 금지'] = REJ.get('추격 금지', 0) + 1
             REJ_LIST.append((code, name, closes[0] if closes else None, "추격 금지"))
             continue  # 추격 금지: 오늘 +7% 넘게 오른 종목은 고점에 살 위험이 커서 제외
@@ -525,11 +564,11 @@ def make(plan, state, kis):
         a = p["tier"] in ("attack", "mom")
         item = {"code": p["code"], "name": p["name"], "budget_krw": each_att if a else each_core,
                 "max_buy_price": bot.round_up_tick(p["close"] * 1.01), "style": "attack" if a else "core",
-                "why": (f"모멘텀 · 오늘 {p['day']:+.1f}%, 거래 속도 평소의 {p['vr']}배, 고가 근처"
+                "why": (f"{'테마 ' + p['theme'] + ' 동반 급등 · ' if p.get('theme') else ''}모멘텀 · 오늘 {p['day']:+.1f}%, 거래 속도 평소의 {p['vr']}배, 고가 근처"
                         if p["tier"] == "mom" else f"{label[p['tier']]} · 60일 고점 대비 {p['dd']}%, 60일선 {p['above60']:+}%"),
                 "reasons": reasons(p), "news": p.get("news"),
                 # 매매 일지용 선정 근거 수치 (나중에 어떤 조건이 수익을 냈는지 분석)
-                "features": {k: p.get(k) for k in ("tier", "score", "day", "vr", "dd", "above60") if p.get(k) is not None}
+                "features": {k: p.get(k) for k in ("tier", "score", "day", "vr", "dd", "above60", "theme") if p.get(k) is not None}
                             | {"value_avg20_eok": round(avg_value(p["code"]) / 1e8), "market": minfo,
                                "picked_at": bot.now().isoformat(timespec="minutes")}}
         if a:

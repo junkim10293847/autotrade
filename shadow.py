@@ -50,7 +50,7 @@ def add(cands, rejected, minfo):
     for c in cands[:10]:
         if (c["code"], today) not in have:
             new.append({"code": c["code"], "name": c["name"], "entry": float(c["close"]), "at": t, "date": today,
-                        "group": "통과", "features": {k: c.get(k) for k in ("tier", "day", "vr", "dd", "above60", "score")},
+                        "group": "통과", "features": {k: c.get(k) for k in ("tier", "day", "vr", "dd", "above60", "score", "theme")},
                         "market": {k: minfo.get(k) for k in ("vs20", "wk5", "m20")} if minfo else None})
     per = {}
     for code, name, price, reason in rejected:
@@ -149,7 +149,7 @@ def bucket(f, key, edges):
 
 
 def summarize(closed):
-    s = {"by_rule": {}, "by_group": {}, "by_day_change": {}, "by_volume_speed": {}, "by_hour": {}}
+    s = {"by_rule": {}, "by_group": {}, "by_day_change": {}, "by_volume_speed": {}, "by_hour": {}, "by_theme": {}}
     passed = [e for e in closed if e["group"] == "통과"]
     for k in VARIANTS:
         s["by_rule"][k] = _stat([e["sim"][k]["result"] for e in passed if "result" in e["sim"].get(k, {})])
@@ -169,6 +169,10 @@ def summarize(closed):
     for e in passed:
         g.setdefault(e["at"][11:13] + "시", []).append(e["sim"]["A_현재"].get("result"))
     s["by_hour"] = {b: _stat([x for x in xs if x is not None]) for b, xs in sorted(g.items())}
+    g = {}
+    for e in passed:
+        g.setdefault("테마" if (e.get("features") or {}).get("theme") else "일반", []).append(e["sim"]["A_현재"].get("result"))
+    s["by_theme"] = {b: _stat([x for x in xs if x is not None]) for b, xs in g.items()}
     return s
 
 
