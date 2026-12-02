@@ -168,6 +168,20 @@
       "estimated": false,
       "order_no": "0000015597",
       "style": "주도주"
+    },
+    {
+      "code": "043260",
+      "name": "성호전자",
+      "date": "2026-12-02T15:10+09:00",
+      "side": "sell",
+      "qty": 24,
+      "price": 21750.0,
+      "pnl": -103200,
+      "days": 0,
+      "reason": "손절 -17.9%",
+      "estimated": false,
+      "order_no": "0000033933",
+      "style": "공격"
     }
   ],
   "orders": {
@@ -188,7 +202,7 @@
       "days": null,
       "order_rate": -5.59,
       "status": "filled",
-      "last_seen": "2026-12-02T15:00+09:00"
+      "last_seen": "2026-12-02T15:10+09:00"
     },
     "20261130:0000024744": {
       "order_no": "0000024744",
@@ -207,7 +221,7 @@
       "days": null,
       "order_rate": -5.25,
       "status": "filled",
-      "last_seen": "2026-12-02T15:00+09:00"
+      "last_seen": "2026-12-02T15:10+09:00"
     },
     "20261130:0000024752": {
       "order_no": "0000024752",
@@ -226,7 +240,7 @@
       "days": null,
       "order_rate": 2.32,
       "status": "filled",
-      "last_seen": "2026-12-02T15:00+09:00"
+      "last_seen": "2026-12-02T15:10+09:00"
     },
     "20261130:0000024757": {
       "order_no": "0000024757",
@@ -245,7 +259,7 @@
       "days": null,
       "order_rate": 6.84,
       "status": "filled",
-      "last_seen": "2026-12-02T15:00+09:00"
+      "last_seen": "2026-12-02T15:10+09:00"
     },
     "20261130:0000024762": {
       "order_no": "0000024762",
@@ -264,7 +278,7 @@
       "days": null,
       "order_rate": 13.48,
       "status": "filled",
-      "last_seen": "2026-12-02T15:00+09:00"
+      "last_seen": "2026-12-02T15:10+09:00"
     },
     "20261130:0000025095": {
       "order_no": "0000025095",
@@ -283,7 +297,7 @@
       "days": null,
       "order_rate": null,
       "status": "filled",
-      "last_seen": "2026-12-02T15:00+09:00"
+      "last_seen": "2026-12-02T15:10+09:00"
     },
     "20261130:0000025100": {
       "order_no": "0000025100",
@@ -302,7 +316,7 @@
       "days": null,
       "order_rate": null,
       "status": "filled",
-      "last_seen": "2026-12-02T15:00+09:00"
+      "last_seen": "2026-12-02T15:10+09:00"
     },
     "20261130:0000025106": {
       "order_no": "0000025106",
@@ -321,7 +335,7 @@
       "days": null,
       "order_rate": null,
       "status": "filled",
-      "last_seen": "2026-12-02T15:00+09:00"
+      "last_seen": "2026-12-02T15:10+09:00"
     },
     "20261202:0000015583": {
       "order_no": "0000015583",
@@ -340,7 +354,7 @@
       "days": 2,
       "order_rate": 1.64,
       "status": "filled",
-      "last_seen": "2026-12-02T15:00+09:00"
+      "last_seen": "2026-12-02T15:10+09:00"
     },
     "20261202:0000015591": {
       "order_no": "0000015591",
@@ -359,7 +373,7 @@
       "days": 2,
       "order_rate": -2.24,
       "status": "filled",
-      "last_seen": "2026-12-02T15:00+09:00"
+      "last_seen": "2026-12-02T15:10+09:00"
     },
     "20261202:0000015597": {
       "order_no": "0000015597",
@@ -378,7 +392,7 @@
       "days": 2,
       "order_rate": -0.65,
       "status": "filled",
-      "last_seen": "2026-12-02T15:00+09:00"
+      "last_seen": "2026-12-02T15:10+09:00"
     },
     "20261202:0000017032": {
       "order_no": "0000017032",
@@ -397,7 +411,7 @@
       "days": null,
       "order_rate": null,
       "status": "filled",
-      "last_seen": "2026-12-02T15:00+09:00"
+      "last_seen": "2026-12-02T15:10+09:00"
     },
     "20261202:0000017043": {
       "order_no": "0000017043",
@@ -416,7 +430,7 @@
       "days": null,
       "order_rate": null,
       "status": "filled",
-      "last_seen": "2026-12-02T15:00+09:00"
+      "last_seen": "2026-12-02T15:10+09:00"
     },
     "20261202:0000017721": {
       "order_no": "0000017721",
@@ -435,7 +449,7 @@
       "days": null,
       "order_rate": null,
       "status": "filled",
-      "last_seen": "2026-12-02T15:00+09:00"
+      "last_seen": "2026-12-02T15:10+09:00"
     },
     "20261202:0000033933": {
       "order_no": "0000033933",
@@ -445,16 +459,16 @@
       "name": "성호전자",
       "ordered_qty": 24,
       "limit_price": 0.0,
-      "filled_qty": 0,
-      "filled_amount": 0,
-      "remaining_qty": 24,
+      "filled_qty": 24,
+      "filled_amount": 522000.0,
+      "remaining_qty": 0,
       "created": "2026-12-02T15:00+09:00",
       "reason": "손절 -17.9%",
       "unit_cost": 26050.0,
       "days": 0,
       "order_rate": -17.85,
-      "status": "accepted",
-      "last_seen": null
+      "status": "filled",
+      "last_seen": "2026-12-02T15:10+09:00"
     }
   },
   "watch": {
@@ -474,18 +488,18 @@
       "state": "done"
     },
     "043260": {
-      "price": 26050,
-      "checked": "2026-12-02T15:00+09:00",
+      "price": 22300,
+      "checked": "2026-12-02T15:10+09:00",
       "state": "done"
     },
     "178320": {
       "price": 36300,
-      "checked": "2026-12-02T15:00+09:00",
+      "checked": "2026-12-02T15:10+09:00",
       "state": "done"
     },
     "071050": {
       "price": 161600,
-      "checked": "2026-12-02T15:00+09:00",
+      "checked": "2026-12-02T15:10+09:00",
       "state": "done"
     }
   },
@@ -544,5 +558,6 @@
     "043260": "2026-12-02",
     "178320": "2026-12-02"
   },
-  "half_done": {}
+  "half_done": {},
+  "max_version": 89
 }
