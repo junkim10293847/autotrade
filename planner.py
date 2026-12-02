@@ -176,6 +176,7 @@ def daily(kis, code):
 
 
 VALUES = {}
+REJ = {}
 TODAY = {}  # 장중이면 오늘 시가·고가
 
 
@@ -340,6 +341,19 @@ def make(plan, state, kis):
             and plan.get("regime", "auto") == "auto":
         mode = "up"  # 반등장: 조정장이어도 20일선 위 + 5일 +3% 이상이면 주도주 방식으로 고른다
         print("반등장 인식 · 주도주 방식", minfo)
+    if plan.get("selection") == "momentum":
+        n = bot.now()
+        if n.weekday() < 5 and n.strftime("%H:%M") < "10:00":
+            print("10시 전에는 새로 사지 않음 (장 초반 출렁임 회피)")
+            return None
+        try:
+            ic = daily(kis, INDEX_PROXY)
+            if ic and fading(INDEX_PROXY, ic[0]):
+                t = TODAY.get(INDEX_PROXY, {})
+                bot.log(f"시장 밀림 · 코스피200이 시가({t.get('open', 0):,.0f}) 아래거나 장중 고가 대비 -3% 넘게 밀려 새 매수 쉬어감")
+                return None
+        except Exception as e:
+            print("지수 장중 확인 실패", e)
     if plan.get("market_filter") and minfo and minfo.get("vs20", 0) < 0:
         # 시장 필터: 코스피(KODEX 200)가 20일 평균선 아래면 새로 사지 않고 현금으로 쉰다
         bot.log(f"시장 필터 · 코스피가 20일선 아래({minfo['vs20']:+.1f}%)라 새 매수 쉬어감")
@@ -354,26 +368,41 @@ def make(plan, state, kis):
             print(name, "조회 실패", e)
             continue
         if len(closes) < 21:
+            REJ['상장한 지 얼마 안 됐'] = REJ.get('상장한 지 얼마 안 됐', 0) + 1
             continue  # 상장한 지 얼마 안 됐거나 시세가 비어 있으면 판단 불가
+        if min(closes[i] / closes[i + 1] - 1 for i in range(len(closes) - 1)) <= -0.15:
+            REJ["사고 이력"] = REJ.get("사고 이력", 0) + 1
+            continue  # 사고 이력: 최근 약 100거래일 안에 하루 -15% 이상 폭락한 적이 있으면 제외 (악재·반대매매·수사 등 돌발 위험)
+        if max(closes) / min(closes) >= 3:
+            REJ["과열 이력"] = REJ.get("과열 이력", 0) + 1
+            continue  # 과열 이력: 같은 기간 저점 대비 3배 넘게 오른 적이 있으면 제외 (작전·테마 급등주 위험)
         if plan.get("no_chase", True) and len(closes) > 1 and closes[0] / closes[1] - 1 > 0.07:
+            REJ['추격 금지'] = REJ.get('추격 금지', 0) + 1
             continue  # 추격 금지: 오늘 +7% 넘게 오른 종목은 고점에 살 위험이 커서 제외
         if len(closes) > 1 and closes[0] / closes[1] - 1 <= -0.05:
+            REJ['급락일 제외'] = REJ.get('급락일 제외', 0) + 1
             continue  # 급락일 제외: 오늘 -5% 이하로 떨어진 종목은 떨어지는 칼날이라 제외
         if plan.get("no_fade", True) and fading(code, closes[0]):
+            REJ['장중 밀림 제외'] = REJ.get('장중 밀림 제외', 0) + 1
             continue  # 장중 밀림 제외: 시가 아래거나 고가 대비 -3% 넘게 밀린 종목은 그날 힘이 빠진 것이라 제외
         if avg_value(code) < float(plan.get("min_value_krw", 10_000_000_000)):
+            REJ['거래대금 하한'] = REJ.get('거래대금 하한', 0) + 1
             continue  # 거래대금 하한: 최근 20일 하루 평균 100억 원 미만은 힘이 약해 제외
         if plan.get("need_move", True) and len(closes) > 21:
             moves = [abs(closes[i] / closes[i + 1] - 1) for i in range(20)]
             if sum(moves) / 20 < float(plan.get("min_move_pct", 1.8)) / 100:
+                REJ['움직임 조건'] = REJ.get('움직임 조건', 0) + 1
                 continue  # 움직임 조건: 최근 20일 하루 평균 변동폭이 1.8% 미만이면 3~4일 안에 움직이기 어려워 제외
             pv = [x for x in VALUES.get(code, [])[1:21] if x > 0]  # 오늘(장중 일부)은 빼고 비교
             if pv and sum(pv[:5]) / len(pv[:5]) < sum(pv) / len(pv):
+                REJ['돈이 들어오는 중'] = REJ.get('돈이 들어오는 중', 0) + 1
                 continue  # 돈이 들어오는 중: 최근 5일 거래대금이 20일 평균보다 적으면 관심이 식는 중이라 제외
         s = score(closes)
         if plan.get("selection") == "momentum":
             # 공격 슬롯은 '지금 움직이는 종목'(모멘텀)으로만 채운다. 눌림목 반등형 공격 후보는 쓰지 않음
             m = mom_score(code, closes)
+            if not m:
+                REJ["모멘텀 미달"] = REJ.get("모멘텀 미달", 0) + 1
             if m:
                 cands.append({"code": code, "name": name, **m})
                 time.sleep(0.12)
@@ -485,6 +514,7 @@ def evaluate():
         c = daily(k, x["code"])
         print("후보", x["name"], x["style"], x["why"], f"오늘 {(c[0] / c[1] - 1) * 100:+.1f}%", f"이틀 {(c[0] / c[2] - 1) * 100:+.1f}%")
     print("노트", p and p.get("note"))
+    print("탈락 사유", REJ, "오늘봉", len(TODAY))
 
 
 def main():
@@ -531,6 +561,9 @@ def main():
         bot.notify("계획 작성 실패", detail[:350] + " · 앱의 최근 기록 확인")
         return
     if not prop:
+        if plan.get("selection") == "momentum":
+            bot.log("지금은 조건에 맞는 움직이는 종목이 없어 현금으로 쉼 · 30분 뒤 다시 확인")
+            return
         bot.log("이번 주는 조건에 맞는 종목이 없어 계획을 올리지 않음")
         bot.notify("이번 주 매수 계획 없음", "조건에 맞는 종목이 없어 쉬어갑니다")
         return
