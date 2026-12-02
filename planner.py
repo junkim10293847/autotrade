@@ -438,6 +438,7 @@ def main():
         return
     plan = bot.load(bot.PLAN, {})
     state = bot.load(bot.STATE, {})
+    bot.apply_compound(plan, state)
     mode = plan.get("mode", "demo")
     auto = "--auto" in sys.argv
     if auto:

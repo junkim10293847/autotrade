@@ -1009,6 +1009,22 @@ def broker_bought_today(kis, state, code):
     return code in _BROKER_BUYS
 
 
+def apply_compound(plan, state):
+    """수익 누적(복리): 투자 한도 = 시작 원금 + compound_from 이후 실현손익 합계 (주문번호로 중복 제거).
+    매 실행 새로 계산하므로 같은 체결이 두 번 기록돼도 한도가 두 번 늘지 않는다. 원금의 50% 아래로는 줄이지 않는다"""
+    c = plan.get("compound")
+    if not c:
+        return
+    base, since = float(c.get("base", 2000000)), str(c.get("from", ""))
+    seen, pnl = set(), 0.0
+    for t in state.get("trades", []):
+        key = t.get("order_no") or (t.get("name"), t.get("date"), t.get("qty"))
+        if t.get("side") == "sell" and str(t.get("date", "")) >= since and key not in seen:
+            seen.add(key)
+            pnl += float(t.get("pnl") or 0)
+    plan["max_total_krw"] = int(max(base * 0.5, base + pnl))
+
+
 def safe_buy(kis, plan, code, qty, px, name="", manual=False):
     """모든 매수의 마지막 관문 (실전 중복·초과 매수 방지).
     1) 실전: 증권사 당일 주문 내역을 못 읽으면 사지 않는다
@@ -1361,6 +1377,7 @@ def main():
         print("일시정지 상태 — 종료")
         return
     state = load(STATE, {})
+    apply_compound(plan, state)
     mode = plan.get("mode", "demo")
     if state and state.get("mode", "demo") != mode:
         # 모의 ↔ 실전 전환: 이전 기록은 보관하고 새로 시작 (기록이 섞이지 않게)
