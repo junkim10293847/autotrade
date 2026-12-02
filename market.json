@@ -1,50 +1,50 @@
 {
-  "updated": "2026-12-02T09:00+09:00",
+  "updated": "2026-12-02T09:10+09:00",
   "date": "2026-12-02",
   "src": "real",
   "kospi": {
-    "now": 5284.58,
-    "chg": 0.0,
-    "rate": 0.0,
-    "open": 0.0,
-    "high": 0.0,
-    "low": 0.0,
-    "low_rate": null,
-    "high_rate": null,
-    "up": 0,
-    "down": 0,
-    "flat": 0,
+    "now": 5406.83,
+    "chg": 122.25,
+    "rate": 2.31,
+    "open": 5383.17,
+    "high": 5430.84,
+    "low": 5383.17,
+    "low_rate": 1.87,
+    "high_rate": 2.77,
+    "up": 590,
+    "down": 229,
+    "flat": 54,
     "limit_up": 0,
     "limit_down": 0,
-    "amount_eok": 0,
+    "amount_eok": 18784,
     "prev_amount_eok": 199436,
     "year_high": 9385.59,
-    "from_year_high": 43.69
+    "from_year_high": 42.39
   },
   "kosdaq": {
-    "now": 731.72,
-    "chg": 0.0,
-    "rate": 0.0,
-    "open": 0.0,
-    "high": 0.0,
-    "low": 0.0,
-    "low_rate": null,
-    "high_rate": null,
-    "up": 0,
-    "down": 0,
-    "flat": 0,
-    "limit_up": 0,
+    "now": 745.9,
+    "chg": 14.18,
+    "rate": 1.94,
+    "open": 741.57,
+    "high": 748.03,
+    "low": 741.57,
+    "low_rate": 1.35,
+    "high_rate": 2.23,
+    "up": 1245,
+    "down": 358,
+    "flat": 114,
+    "limit_up": 5,
     "limit_down": 0,
-    "amount_eok": 0,
+    "amount_eok": 6912,
     "prev_amount_eok": 71377,
     "year_high": 1229.42,
-    "from_year_high": 40.48
+    "from_year_high": 39.33
   },
   "flows": {
     "kospi": {
-      "foreign": -606,
-      "inst": 561,
-      "person": 44
+      "foreign": -1224,
+      "inst": 1587,
+      "person": -338
     },
     "kosdaq": null
   },
@@ -52,60 +52,75 @@
     "028050": {
       "name": "삼성E&A",
       "held": true,
-      "now": 61100.0,
-      "chg": 300.0,
-      "rate": 0.49,
+      "now": 62000.0,
+      "chg": 1200.0,
+      "rate": 1.97,
       "prev": 60800.0,
       "open": 61100.0,
-      "high": 61500.0,
-      "low": 61100.0,
-      "high_rate": 1.15,
-      "low_rate": 0.49,
+      "high": 62300.0,
+      "low": 61000.0,
+      "high_rate": 2.47,
+      "low_rate": 0.33,
       "w52_high": 70300.0,
       "w52_low": 23150.0,
-      "vol": 13383,
-      "vol_ratio": 0.76
+      "vol": 108595,
+      "vol_ratio": 6.18
     },
     "302440": {
       "name": "SK바이오사이언스",
       "held": true,
-      "now": 39650.0,
-      "chg": 0.0,
-      "rate": 0.0,
+      "now": 39250.0,
+      "chg": -400.0,
+      "rate": -1.01,
       "prev": 39650.0,
-      "open": 0.0,
-      "high": 0.0,
-      "low": 0.0,
-      "high_rate": null,
-      "low_rate": null,
+      "open": 39550.0,
+      "high": 39600.0,
+      "low": 39200.0,
+      "high_rate": -0.13,
+      "low_rate": -1.13,
       "w52_high": 54900.0,
       "w52_low": 31500.0,
-      "vol": 0,
-      "vol_ratio": 0.0
+      "vol": 4984,
+      "vol_ratio": 7.46
     },
     "323410": {
       "name": "카카오뱅크",
       "held": true,
-      "now": 23200.0,
-      "chg": 0.0,
-      "rate": 0.0,
+      "now": 22800.0,
+      "chg": -400.0,
+      "rate": -1.72,
       "prev": 23200.0,
-      "open": 0.0,
-      "high": 0.0,
-      "low": 0.0,
-      "high_rate": null,
-      "low_rate": null,
+      "open": 23150.0,
+      "high": 23250.0,
+      "low": 22700.0,
+      "high_rate": 0.22,
+      "low_rate": -2.16,
       "w52_high": 29500.0,
       "w52_low": 19020.0,
-      "vol": 0,
-      "vol_ratio": 0.0
+      "vol": 44711,
+      "vol_ratio": 5.45
     }
   },
   "news": [
     {
-      "time": "08:56",
-      "title": "선익시스템, 코스닥대상 금융위원장상 수상",
-      "src": "뉴스핌"
+      "time": "09:08",
+      "title": "헥토이노베이션, 외국인 대상 스테이블코인 결제 실증",
+      "src": "한국경제신문"
+    },
+    {
+      "time": "09:08",
+      "title": "[속보] 코스피 장 초반 2%대 상승…13거래일 만에 5400선",
+      "src": "파이낸셜"
+    },
+    {
+      "time": "09:07",
+      "title": "하나증권 \"앤트로픽 이달 나스닥100 편입시 수급 블랙홀 우려\"",
+      "src": "연합뉴스"
+    },
+    {
+      "time": "09:07",
+      "title": "스테이블코인으로 앱 결제… 헥토?원스토어, 외국인 대상 실증",
+      "src": "서울경제"
     }
   ],
   "intraday": [
@@ -113,6 +128,11 @@
       "t": "09:00",
       "kospi": 0.0,
       "kosdaq": 0.0
+    },
+    {
+      "t": "09:10",
+      "kospi": 2.31,
+      "kosdaq": 1.94
     }
   ],
   "trails": {
@@ -120,18 +140,30 @@
       {
         "t": "09:00",
         "p": 61100.0
+      },
+      {
+        "t": "09:10",
+        "p": 62000.0
       }
     ],
     "302440": [
       {
         "t": "09:00",
         "p": 39650.0
+      },
+      {
+        "t": "09:10",
+        "p": 39250.0
       }
     ],
     "323410": [
       {
         "t": "09:00",
         "p": 23200.0
+      },
+      {
+        "t": "09:10",
+        "p": 22800.0
       }
     ]
   },
@@ -264,80 +296,81 @@
     },
     {
       "date": "2026-12-02",
-      "kospi": 5284.58,
-      "kospi_rate": 0.0,
-      "kosdaq": 731.72,
-      "kosdaq_rate": 0.0
+      "kospi": 5406.83,
+      "kospi_rate": 2.31,
+      "kosdaq": 745.9,
+      "kosdaq_rate": 1.94
     }
   ],
   "strong": {
     "checked": 106,
-    "beat": 69,
+    "beat": 18,
     "top": [
-      {
-        "code": "010120",
-        "name": "LS ELECTRIC",
-        "now": 152000.0,
-        "rate": 7.57,
-        "rel": 7.57,
-        "vol_ratio": 5,
-        "low_rate": 3.68,
-        "high_rate": 8.07,
-        "score": 3.57,
-        "hot": false
-      },
       {
         "code": "006260",
         "name": "LS",
-        "now": 201500.0,
-        "rate": 6.56,
-        "rel": 6.56,
-        "vol_ratio": 2,
+        "now": 209000.0,
+        "rate": 10.52,
+        "rel": 8.21,
+        "vol_ratio": 13,
         "low_rate": 3.28,
-        "high_rate": 6.82,
-        "score": 2.56,
+        "high_rate": 10.79,
+        "score": 4.21,
+        "hot": true
+      },
+      {
+        "code": "010120",
+        "name": "LS ELECTRIC",
+        "now": 152300.0,
+        "rate": 7.78,
+        "rel": 5.47,
+        "vol_ratio": 15,
+        "low_rate": 3.68,
+        "high_rate": 8.07,
+        "score": 1.47,
         "hot": false
       },
       {
         "code": "402340",
         "name": "SK스퀘어",
-        "now": 848000.0,
-        "rate": 5.34,
-        "rel": 5.34,
-        "vol_ratio": 9,
+        "now": 853000.0,
+        "rate": 5.96,
+        "rel": 3.65,
+        "vol_ratio": 16,
         "low_rate": 4.35,
-        "high_rate": 5.96,
-        "score": 1.34,
-        "hot": false
-      },
-      {
-        "code": "267260",
-        "name": "HD현대일렉트릭",
-        "now": 501000.0,
-        "rate": 4.37,
-        "rel": 4.37,
-        "vol_ratio": 4,
-        "low_rate": 2.4,
-        "high_rate": 4.58,
-        "score": 0.37,
+        "high_rate": 6.83,
+        "score": -0.35,
         "hot": false
       },
       {
         "code": "009150",
         "name": "삼성전기",
-        "now": 982000.0,
-        "rate": 4.36,
-        "rel": 4.36,
-        "vol_ratio": 2,
+        "now": 996000.0,
+        "rate": 5.84,
+        "rel": 3.53,
+        "vol_ratio": 12,
         "low_rate": 3.19,
-        "high_rate": 4.36,
-        "score": 0.36,
+        "high_rate": 6.48,
+        "score": -0.47,
+        "hot": false
+      },
+      {
+        "code": "009830",
+        "name": "한화솔루션",
+        "now": 23300.0,
+        "rate": 4.72,
+        "rel": 2.41,
+        "vol_ratio": 19,
+        "low_rate": 2.02,
+        "high_rate": 6.07,
+        "score": -1.59,
         "hot": false
       }
     ]
   },
   "summary": [
-    "보합권 · 코스피 +0.00%, 코스닥 +0.00%",
-    "수급: 외국인 -606억 · 기관 +561억 · 개인 +44억 → 외국인 매도 주도"
+    "강세 · 코스피 +2.31%, 코스닥 +1.94%",
+    "코스피 873종목 중 상승 590 · 하락 229",
+    "수급: 외국인 -1,224억 · 기관 +1,587억 · 개인 -338억 → 기관 매수 주도"
   ]
 }
