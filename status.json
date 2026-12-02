@@ -1,39 +1,25 @@
 {
-  "updated": "2026-12-02T14:50+09:00",
+  "updated": "2026-12-02T15:00+09:00",
   "mode": "demo",
   "manual_done": {},
   "api": {
     "ok": true,
     "message": "계좌 잔고 조회 정상",
-    "checked": "2026-12-02T14:50:30+09:00",
+    "checked": "2026-12-02T15:00:55+09:00",
     "mode": "demo"
   },
   "positions": [
-    {
-      "code": "043260",
-      "name": "성호전자",
-      "qty": 24,
-      "avg": 26050.0,
-      "now": 24750.0,
-      "rate": -4.99,
-      "days": 0,
-      "cost": 625200,
-      "value": 594000,
-      "pnl": -31200,
-      "tracked": true,
-      "buy_date": "2026-12-02"
-    },
     {
       "code": "071050",
       "name": "한국금융지주",
       "qty": 4,
       "avg": 161500.0,
-      "now": 156500.0,
-      "rate": -3.1,
+      "now": 156600.0,
+      "rate": -3.03,
       "days": 0,
       "cost": 646000,
-      "value": 626000,
-      "pnl": -20000,
+      "value": 626400,
+      "pnl": -19600,
       "tracked": true,
       "buy_date": "2026-12-02"
     },
@@ -42,27 +28,27 @@
       "name": "서진시스템",
       "qty": 17,
       "avg": 36300.0,
-      "now": 35250.0,
-      "rate": -2.89,
+      "now": 35000.0,
+      "rate": -3.58,
       "days": 0,
       "cost": 617100,
-      "value": 599250,
-      "pnl": -17850,
+      "value": 595000,
+      "pnl": -22100,
       "tracked": true,
       "buy_date": "2026-12-02"
     }
   ],
   "total": {
-    "cost": 1888300,
-    "value": 1819250,
-    "pnl": -69050,
-    "rate": -3.66,
+    "cost": 1263100,
+    "value": 1221400,
+    "pnl": -41700,
+    "rate": -3.3,
     "cash": 8155942,
-    "assets": 9971417,
+    "assets": 9894453,
     "limit": 1992450,
-    "invested": 1888300,
+    "invested": 1263100,
     "reserved": 0,
-    "remaining": 104150
+    "remaining": 729350
   },
   "history": [
     {
@@ -157,17 +143,17 @@
   "watch": {
     "043260": {
       "price": 26050,
-      "checked": "2026-12-02T14:50+09:00",
+      "checked": "2026-12-02T15:00+09:00",
       "state": "done"
     },
     "178320": {
       "price": 36300,
-      "checked": "2026-12-02T14:50+09:00",
+      "checked": "2026-12-02T15:00+09:00",
       "state": "done"
     },
     "071050": {
       "price": 161600,
-      "checked": "2026-12-02T14:50+09:00",
+      "checked": "2026-12-02T15:00+09:00",
       "state": "done"
     }
   },
@@ -206,6 +192,24 @@
   },
   "orders": [
     {
+      "order_no": "0000033933",
+      "side": "sell",
+      "code": "043260",
+      "name": "성호전자",
+      "ordered_qty": 24,
+      "filled_qty": 0,
+      "filled_amount": 0,
+      "avg_fill_price": 0,
+      "remaining_qty": 24,
+      "status": "accepted",
+      "reason": "손절 -17.9%",
+      "balance_qty": 0,
+      "balance_avg": 0.0,
+      "limit_price": 0.0,
+      "created": "2026-12-02T15:00+09:00",
+      "last_seen": null
+    },
+    {
       "order_no": "0000017721",
       "side": "buy",
       "code": "071050",
@@ -221,7 +225,7 @@
       "balance_avg": 161500.0,
       "limit_price": 163500.0,
       "created": "2026-12-02T10:30+09:00",
-      "last_seen": "2026-12-02T14:50+09:00"
+      "last_seen": "2026-12-02T15:00+09:00"
     },
     {
       "order_no": "0000017032",
@@ -235,11 +239,11 @@
       "remaining_qty": 0,
       "status": "filled",
       "reason": null,
-      "balance_qty": 24,
-      "balance_avg": 26050.0,
+      "balance_qty": 0,
+      "balance_avg": 0.0,
       "limit_price": 26650.0,
       "created": "2026-12-02T10:26+09:00",
-      "last_seen": "2026-12-02T14:50+09:00"
+      "last_seen": "2026-12-02T15:00+09:00"
     },
     {
       "order_no": "0000017043",
@@ -257,7 +261,7 @@
       "balance_avg": 36300.0,
       "limit_price": 36950.0,
       "created": "2026-12-02T10:26+09:00",
-      "last_seen": "2026-12-02T14:50+09:00"
+      "last_seen": "2026-12-02T15:00+09:00"
     },
     {
       "order_no": "0000015583",
@@ -275,7 +279,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-12-02T10:12+09:00",
-      "last_seen": "2026-12-02T14:50+09:00"
+      "last_seen": "2026-12-02T15:00+09:00"
     },
     {
       "order_no": "0000015591",
@@ -293,7 +297,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-12-02T10:12+09:00",
-      "last_seen": "2026-12-02T14:50+09:00"
+      "last_seen": "2026-12-02T15:00+09:00"
     },
     {
       "order_no": "0000015597",
@@ -311,7 +315,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-12-02T10:12+09:00",
-      "last_seen": "2026-12-02T14:50+09:00"
+      "last_seen": "2026-12-02T15:00+09:00"
     },
     {
       "order_no": "0000025095",
@@ -329,7 +333,7 @@
       "balance_avg": 0.0,
       "limit_price": 61500.0,
       "created": "2026-11-30T13:47+09:00",
-      "last_seen": "2026-12-02T14:50+09:00"
+      "last_seen": "2026-12-02T15:00+09:00"
     },
     {
       "order_no": "0000025100",
@@ -347,7 +351,7 @@
       "balance_avg": 0.0,
       "limit_price": 40500.0,
       "created": "2026-11-30T13:47+09:00",
-      "last_seen": "2026-12-02T14:50+09:00"
+      "last_seen": "2026-12-02T15:00+09:00"
     },
     {
       "order_no": "0000025106",
@@ -365,7 +369,7 @@
       "balance_avg": 0.0,
       "limit_price": 23450.0,
       "created": "2026-11-30T13:47+09:00",
-      "last_seen": "2026-12-02T14:50+09:00"
+      "last_seen": "2026-12-02T15:00+09:00"
     },
     {
       "order_no": "0000024739",
@@ -383,7 +387,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-11-30T13:40+09:00",
-      "last_seen": "2026-12-02T14:50+09:00"
+      "last_seen": "2026-12-02T15:00+09:00"
     },
     {
       "order_no": "0000024744",
@@ -401,7 +405,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-11-30T13:40+09:00",
-      "last_seen": "2026-12-02T14:50+09:00"
+      "last_seen": "2026-12-02T15:00+09:00"
     },
     {
       "order_no": "0000024752",
@@ -419,7 +423,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-11-30T13:40+09:00",
-      "last_seen": "2026-12-02T14:50+09:00"
+      "last_seen": "2026-12-02T15:00+09:00"
     },
     {
       "order_no": "0000024757",
@@ -437,7 +441,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-11-30T13:40+09:00",
-      "last_seen": "2026-12-02T14:50+09:00"
+      "last_seen": "2026-12-02T15:00+09:00"
     },
     {
       "order_no": "0000024762",
@@ -455,7 +459,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-11-30T13:40+09:00",
-      "last_seen": "2026-12-02T14:50+09:00"
+      "last_seen": "2026-12-02T15:00+09:00"
     }
   ]
 }
