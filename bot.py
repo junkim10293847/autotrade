@@ -722,6 +722,10 @@ def run(plan, state, kis):
         save(PLAN, plan)
         log(f"모의 새 출발 · 예전 모의 보유 {len(held0)}종목 정리 매도")
     trim_sells(plan, state, kis)
+    try:
+        news_exit(plan, state, kis)
+    except Exception as e:
+        log(f"악재 뉴스 확인 실패: {type(e).__name__}: {e}")
     auto_pilot(plan, state, kis, cap)
     weekly_summary(plan, state, kis)
 
@@ -1023,6 +1027,62 @@ def apply_compound(plan, state):
             seen.add(key)
             pnl += float(t.get("pnl") or 0)
     plan["max_total_krw"] = int(max(base * 0.5, base + pnl))
+
+
+RISK_WORDS = ("압수수색", "수사", "검찰", "기소", "구속", "횡령", "배임", "부당이득", "불공정거래", "주가조작", "시세조종",
+              "미공개", "상장폐지", "상폐", "관리종목", "거래정지", "매매정지", "불성실공시", "감사의견", "의견거절", "한정의견",
+              "반대매매", "주식담보", "유상증자", "감자", "투자경고", "투자위험", "투자주의", "소송", "분식", "제재", "영업정지")
+
+
+def risk_news(kis, code, today_only=False, n=20):
+    """종목 뉴스 제목에서 악재 단어 찾기 (실전 키 조회 전용). 찾으면 (제목, 날짜) 아니면 None. 조회 실패도 None"""
+    try:
+        r = kis.get_read(f"{kis.base}/uapi/domestic-stock/v1/quotations/news-title", timeout=15,
+                         headers=kis._h("FHKST01011800"),
+                         params={"FID_NEWS_OFER_ENTP_CODE": "", "FID_COND_MRKT_CLS_CODE": "", "FID_INPUT_ISCD": code,
+                                 "FID_TITL_CNTT": "", "FID_INPUT_DATE_1": "", "FID_INPUT_HOUR_1": "",
+                                 "FID_RANK_SORT_CLS_CODE": "", "FID_INPUT_SRNO": ""})
+        j = r.json()
+        rows = (j.get("output") or j.get("output1") or [])[:n]
+    except Exception as e:
+        print(code, "뉴스 조회 실패", e)
+        return None
+    today = now().strftime("%Y%m%d")
+    for x in rows:
+        t = (x.get("hts_pbnt_titl_cntt") or "").strip()
+        d = str(x.get("data_dt", ""))
+        if today_only and d != today:
+            continue
+        if any(w in t for w in RISK_WORDS) and not any(w in t for w in ("무혐의", "해소", "해제", "철회", "기각")):
+            return t, d
+    return None
+
+
+def news_exit(plan, state, kis):
+    """보유 종목에 오늘 악재 뉴스(수사·압수수색·횡령·거래정지 등)가 뜨면 손절선과 상관없이 바로 시장가로 판다"""
+    if not plan.get("news_exit", True) or not (now().weekday() < 5 and "09:00" <= now().strftime("%H:%M") <= "15:20"):
+        return
+    try:
+        nk = KIS("real", plan.get("accounts")) if getattr(kis, "mode", "") != "real" else kis
+    except Exception:
+        return
+    seen = state.setdefault("news_exit", {})
+    for code, h in kis.holdings().items():
+        if today_orders(state, code, "sell") or seen.get(code) == now().date().isoformat():
+            continue
+        hit = risk_news(nk, code, today_only=True)
+        if not hit:
+            continue
+        q = int(h.get("sellable", h["qty"]) or 0)
+        if q <= 0:
+            continue
+        why = f"악재 뉴스 즉시 매도 {h['rate']:+.1f}% · {hit[0][:40]}"
+        result = kis.order("sell", code, q)
+        log(f"**매도** {h['name']} {q}주 시장가 ({why}) → {'접수' if result['ok'] else '실패: ' + result['msg']}")
+        notify(f"악재 뉴스 매도 {h['name']}", hit[0][:80])
+        seen[code] = now().date().isoformat()
+        if result["ok"]:
+            track_order(state, result, "sell", code, h["name"], q, None, reason=why, unit_cost=h["avg"], rate=h["rate"])
 
 
 def safe_buy(kis, plan, code, qty, px, name="", manual=False):

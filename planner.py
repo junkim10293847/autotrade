@@ -438,6 +438,11 @@ def make(plan, state, kis):
         core, att = core, att
     # 같은 업종은 한 종목만 (공격·안정 합쳐서)
     used = set()
+    # 뉴스는 모의 서버가 지원하지 않아 실전 키로 조회 (조회만, 주문 없음)
+    try:
+        nk = bot.KIS("real", plan.get("accounts"))
+    except Exception:
+        nk = kis
 
     def pick(lst, n):
         out = []
@@ -445,6 +450,12 @@ def make(plan, state, kis):
             sec = SECTOR_OF.get(c["code"], c["code"])
             if sec in used:
                 continue
+            hit = bot.risk_news(nk, c["code"])
+            time.sleep(0.12)
+            if hit:
+                REJ["악재 뉴스"] = REJ.get("악재 뉴스", 0) + 1
+                print("악재 뉴스로 제외", c["name"], hit)
+                continue  # 최근 뉴스에 수사·횡령·반대매매·거래정지 같은 악재가 있으면 사지 않는다
             used.add(sec)
             out.append(c)
             if len(out) >= n:
@@ -456,11 +467,6 @@ def make(plan, state, kis):
     if not picks:
         return None
 
-    # 뉴스는 모의 서버가 지원하지 않아 실전 키로 조회 (조회만, 주문 없음)
-    try:
-        nk = bot.KIS("real", plan.get("accounts"))
-    except Exception:
-        nk = kis
     for p in picks:
         p["news"] = news(nk, p["code"])
         time.sleep(0.12)
