@@ -350,6 +350,8 @@ def make(plan, state, kis):
         except Exception as e:
             print(name, "조회 실패", e)
             continue
+        if len(closes) < 21:
+            continue  # 상장한 지 얼마 안 됐거나 시세가 비어 있으면 판단 불가
         if plan.get("no_chase", True) and len(closes) > 1 and closes[0] / closes[1] - 1 > 0.07:
             continue  # 추격 금지: 오늘 +7% 넘게 오른 종목은 고점에 살 위험이 커서 제외
         if len(closes) > 1 and closes[0] / closes[1] - 1 <= -0.05:
