@@ -233,11 +233,38 @@ def score(closes):
             "score": (100 if tier == 1 else 0) - dd + above, "detail": detail}
 
 
+def mom_score(code, closes):
+    """모멘텀(당일 강세 지속형): 지금 돈이 몰리며 오르고, 고가 근처에서 버티는 종목.
+    장중에만: 오늘 +2~+7%, 시가 위, 고가 대비 -1.5% 이내, 오늘 거래대금이 이미 20일 평균 이상, 종가 > 20일선"""
+    t = TODAY.get(code)
+    v = VALUES.get(code, [])
+    if not t or len(closes) < 21 or len(v) < 21 or not t["high"]:
+        return None
+    c = closes[0]
+    day = (c / closes[1] - 1) * 100
+    avg = sum(x for x in v[1:21]) / 20
+    vr = v[0] / avg if avg else 0
+    ma20 = sum(closes[:20]) / 20
+    if not (2 <= day <= 7 and c > t["open"] and c >= t["high"] * 0.985 and vr >= 1.0 and c > ma20):
+        return None
+    high = max(closes[:60]) if len(closes) >= 60 else max(closes)
+    ma60 = sum(closes[:60]) / min(60, len(closes))
+    return {"tier": "mom", "close": c, "dd": round((c / high - 1) * 100, 1), "above60": round((c / ma60 - 1) * 100, 1),
+            "score": day * min(vr, 5), "day": round(day, 1), "vr": round(vr, 1),
+            "detail": {"close": round(c), "open": round(t["open"]), "high": round(t["high"]), "day": round(day, 1),
+                       "vr": round(vr, 1), "ma20": round(ma20)}}
+
+
 def reasons(p):
     """앱에서 종목을 눌렀을 때 보여줄 추천 사유 (쉬운 말로)"""
     d = p["detail"]
     won = lambda v: f"{v:,}원"
     r = []
+    if p["tier"] == "mom":
+        r.append(f"모멘텀: 오늘 {d['day']:+.1f}% 오르는 중이고, 오늘 거래대금이 벌써 20일 평균의 {d['vr']}배입니다 (지금 돈이 몰리는 종목).")
+        r.append(f"시가 {won(d['open'])}보다 위, 오늘 고가 {won(d['high'])} 근처에서 버티는 중이라 힘이 유지되고 있습니다.")
+        r.append("주의: 오르는 종목을 따라 사는 방식이라, 2% 안팎에서 빨리 반응이 없으면 다음 날 교체합니다.")
+        return r
     if p["tier"] == "lead":
         r.append(f"주도주(상승장): 최근 20일 {d['m20']:+.1f}%로 코스피200보다 {d['rel']:.1f}%p 강하게 오르고, "
                  f"60일 고점({d['high60']:,}원) 대비 {d['dd']}%로 고점 근처입니다.")
@@ -338,6 +365,15 @@ def make(plan, state, kis):
             if avg_value(code, 5) < avg_value(code, 20):
                 continue  # 돈이 들어오는 중: 최근 5일 거래대금이 20일 평균보다 적으면 관심이 식는 중이라 제외
         s = score(closes)
+        if plan.get("selection") == "momentum":
+            # 공격 슬롯은 '지금 움직이는 종목'(모멘텀)으로만 채운다. 눌림목 반등형 공격 후보는 쓰지 않음
+            m = mom_score(code, closes)
+            if m:
+                cands.append({"code": code, "name": name, **m})
+                time.sleep(0.12)
+                continue
+            if s and s["tier"] == "attack":
+                s = None
         if mode == "up":
             # 상승장: 안정 후보는 주도주에서, 공격 후보(변동성 큰 종목)는 그대로
             ld = lead_score(closes, minfo.get("m20", 0), minfo.get("wk5"))
@@ -357,8 +393,8 @@ def make(plan, state, kis):
     # 1주 가격이 종목당 예산의 절반을 넘으면 몇 주 못 사서 빼기 (소액일수록 중요)
     per = cap0 / max(1, n_core + n_att)
     cands = [c for c in cands if c["close"] <= per / 2]
-    core = [c for c in cands if c["tier"] != "attack"]
-    att = [c for c in cands if c["tier"] == "attack"] if ratio > 0 else []
+    core = [c for c in cands if c["tier"] not in ("attack", "mom")]
+    att = [c for c in cands if c["tier"] in ("attack", "mom")] if ratio > 0 else []
     if not att:  # 공격 후보가 없으면 안정 종목으로 채움
         core, att, ratio = core, [], 0.0
     elif not core:
@@ -402,13 +438,14 @@ def make(plan, state, kis):
     if max(each_att, each_core) < 50000:
         return None
     ar = {"stop_loss_pct": -8, "take_profit_pct": 8, "trail_pct": 4, "tp_mode": "trail", **(plan.get("attack_rules") or {})}
-    label = {1: "눌림목", 2: "조정 초입", "attack": "공격", "lead": "주도주"}
+    label = {1: "눌림목", 2: "조정 초입", "attack": "공격", "lead": "주도주", "mom": "모멘텀"}
     stocks = []
     for p in picks:
-        a = p["tier"] == "attack"
+        a = p["tier"] in ("attack", "mom")
         item = {"code": p["code"], "name": p["name"], "budget_krw": each_att if a else each_core,
                 "max_buy_price": bot.round_up_tick(p["close"] * 1.01), "style": "attack" if a else "core",
-                "why": f"{label[p['tier']]} · 60일 고점 대비 {p['dd']}%, 60일선 {p['above60']:+}%",
+                "why": (f"모멘텀 · 오늘 {p['day']:+.1f}%, 거래대금 20일 평균의 {p['vr']}배, 고가 근처"
+                        if p["tier"] == "mom" else f"{label[p['tier']]} · 60일 고점 대비 {p['dd']}%, 60일선 {p['above60']:+}%"),
                 "reasons": reasons(p), "news": p.get("news")}
         if a:
             item["rules"] = ar

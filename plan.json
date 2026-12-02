@@ -241,13 +241,14 @@
     "goal_pct": 50,
     "note": "12월 공격 모의 · 목표 +50% (도전 목표)"
   },
-  "stall_days": 2,
+  "stall_days": 1,
   "stall_pct": 2,
   "need_move": true,
   "min_move_pct": 1.8,
-  "stall_hour": 10,
+  "stall_hour": 13,
   "compound": {
     "base": 2000000,
     "from": "2026-12-02T10:00"
-  }
+  },
+  "selection": "momentum"
 }
