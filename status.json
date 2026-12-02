@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-02T15:10+09:00",
+  "updated": "2026-12-02T15:19+09:00",
   "mode": "demo",
   "manual_done": {},
   "api": {
     "ok": true,
     "message": "계좌 잔고 조회 정상",
-    "checked": "2026-12-02T15:10:42+09:00",
+    "checked": "2026-12-02T15:19:59+09:00",
     "mode": "demo"
   },
   "positions": [
@@ -28,27 +28,27 @@
       "name": "서진시스템",
       "qty": 17,
       "avg": 36300.0,
-      "now": 34800.0,
-      "rate": -4.13,
+      "now": 34100.0,
+      "rate": -6.06,
       "days": 0,
       "cost": 617100,
-      "value": 591600,
-      "pnl": -25500,
+      "value": 579700,
+      "pnl": -37400,
       "tracked": true,
       "buy_date": "2026-12-02"
     }
   ],
   "total": {
     "cost": 1263100,
-    "value": 1218400,
-    "pnl": -44700,
-    "rate": -3.54,
+    "value": 1206500,
+    "pnl": -56600,
+    "rate": -4.48,
     "cash": 8155942,
-    "assets": 9891453,
-    "limit": 1992450,
+    "assets": 9879553,
+    "limit": 1889250,
     "invested": 1263100,
     "reserved": 0,
-    "remaining": 729350
+    "remaining": 626150
   },
   "history": [
     {
