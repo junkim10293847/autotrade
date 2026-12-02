@@ -184,6 +184,7 @@ def daily(kis, code):
 
 VALUES = {}
 REJ = {}
+REJ_LIST = []  # 그림자 매매용: (코드, 이름, 가격, 탈락 사유)
 TODAY = {}  # 장중이면 오늘 시가·고가
 
 
@@ -391,33 +392,42 @@ def make(plan, state, kis):
             continue
         if len(closes) < 21:
             REJ['상장한 지 얼마 안 됐'] = REJ.get('상장한 지 얼마 안 됐', 0) + 1
+            REJ_LIST.append((code, name, closes[0] if closes else None, "상장한 지 얼마 안 됐"))
             continue  # 상장한 지 얼마 안 됐거나 시세가 비어 있으면 판단 불가
         if min(closes[i] / closes[i + 1] - 1 for i in range(len(closes) - 1)) <= -0.15:
             REJ["사고 이력"] = REJ.get("사고 이력", 0) + 1
+            REJ_LIST.append((code, name, closes[0] if closes else None, "사고 이력"))
             continue  # 사고 이력: 최근 약 100거래일 안에 하루 -15% 이상 폭락한 적이 있으면 제외 (악재·반대매매·수사 등 돌발 위험)
         if max(closes) / min(closes) >= 3:
             REJ["과열 이력"] = REJ.get("과열 이력", 0) + 1
+            REJ_LIST.append((code, name, closes[0] if closes else None, "과열 이력"))
             continue  # 과열 이력: 같은 기간 저점 대비 3배 넘게 오른 적이 있으면 제외 (작전·테마 급등주 위험)
         if plan.get("no_chase", True) and len(closes) > 1 and closes[0] / closes[1] - 1 > 0.07:
             REJ['추격 금지'] = REJ.get('추격 금지', 0) + 1
+            REJ_LIST.append((code, name, closes[0] if closes else None, "추격 금지"))
             continue  # 추격 금지: 오늘 +7% 넘게 오른 종목은 고점에 살 위험이 커서 제외
         if len(closes) > 1 and closes[0] / closes[1] - 1 <= -0.05:
             REJ['급락일 제외'] = REJ.get('급락일 제외', 0) + 1
+            REJ_LIST.append((code, name, closes[0] if closes else None, "급락일 제외"))
             continue  # 급락일 제외: 오늘 -5% 이하로 떨어진 종목은 떨어지는 칼날이라 제외
         if plan.get("no_fade", True) and fading(code, closes[0]):
             REJ['장중 밀림 제외'] = REJ.get('장중 밀림 제외', 0) + 1
+            REJ_LIST.append((code, name, closes[0] if closes else None, "장중 밀림 제외"))
             continue  # 장중 밀림 제외: 시가 아래거나 고가 대비 -3% 넘게 밀린 종목은 그날 힘이 빠진 것이라 제외
         if avg_value(code) < float(plan.get("min_value_krw", 10_000_000_000)):
             REJ['거래대금 하한'] = REJ.get('거래대금 하한', 0) + 1
+            REJ_LIST.append((code, name, closes[0] if closes else None, "거래대금 하한"))
             continue  # 거래대금 하한: 최근 20일 하루 평균 100억 원 미만은 힘이 약해 제외
         if plan.get("need_move", True) and len(closes) > 21:
             moves = [abs(closes[i] / closes[i + 1] - 1) for i in range(20)]
             if sum(moves) / 20 < float(plan.get("min_move_pct", 1.8)) / 100:
                 REJ['움직임 조건'] = REJ.get('움직임 조건', 0) + 1
+                REJ_LIST.append((code, name, closes[0] if closes else None, "움직임 조건"))
                 continue  # 움직임 조건: 최근 20일 하루 평균 변동폭이 1.8% 미만이면 3~4일 안에 움직이기 어려워 제외
             pv = [x for x in VALUES.get(code, [])[1:21] if x > 0]  # 오늘(장중 일부)은 빼고 비교
             if pv and sum(pv[:5]) / len(pv[:5]) < sum(pv) / len(pv):
                 REJ['돈이 들어오는 중'] = REJ.get('돈이 들어오는 중', 0) + 1
+                REJ_LIST.append((code, name, closes[0] if closes else None, "돈이 들어오는 중"))
                 continue  # 돈이 들어오는 중: 최근 5일 거래대금이 20일 평균보다 적으면 관심이 식는 중이라 제외
         s = score(closes)
         if plan.get("selection") == "momentum":
@@ -425,6 +435,7 @@ def make(plan, state, kis):
             m = mom_score(code, closes)
             if not m:
                 REJ["모멘텀 미달"] = REJ.get("모멘텀 미달", 0) + 1
+                REJ_LIST.append((code, name, closes[0] if closes else None, "모멘텀 미달"))
             if m:
                 cands.append({"code": code, "name": name, **m})
                 time.sleep(0.12)
@@ -442,6 +453,12 @@ def make(plan, state, kis):
             cands.append({"code": code, "name": name, **s})
         time.sleep(0.12)  # 조회 속도 제한
     cands.sort(key=lambda x: -x["score"])
+    if plan.get("shadow", True) and bot.market_open():
+        try:
+            import shadow
+            shadow.add(cands, REJ_LIST, minfo)
+        except Exception as e:
+            print("그림자 매매 기록 실패", e)
     ratio = max(0.0, min(1.0, float(plan.get("attack_ratio", 0.5))))
     cap0 = float(plan.get("max_total_krw", 2000000))
     small = cap0 <= 1500000  # 소액(150만 원 이하)은 안정 1 + 공격 1, 2종목만
@@ -476,6 +493,7 @@ def make(plan, state, kis):
             time.sleep(0.12)
             if hit:
                 REJ["악재 뉴스"] = REJ.get("악재 뉴스", 0) + 1
+                REJ_LIST.append((c["code"], c["name"], c.get("close"), "악재 뉴스"))
                 print("악재 뉴스로 제외", c["name"], hit)
                 continue  # 최근 뉴스에 수사·횡령·반대매매·거래정지 같은 악재가 있으면 사지 않는다
             used.add(sec)

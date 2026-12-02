@@ -260,5 +260,8 @@
     "base": 2000000,
     "from": "2026-12-02T10:00"
   },
-  "selection": "momentum"
+  "selection": "momentum",
+  "shadow": true,
+  "auto_tune": true,
+  "tune_min_n": 30
 }

@@ -1,0 +1,227 @@
+"""
+그림자 매매 (모의 실험실) · 존박
+
+실제로 사는 3종목만으로는 데이터가 너무 느리게 쌓인다. 그래서 플래너가 볼 때마다
+  - 조건을 통과한 후보 전부 (실제로 안 산 것 포함)
+  - 각 필터에 걸려 떨어진 후보 일부 (필터가 수익 종목을 잘못 거르는지 확인용)
+를 '샀다고 치고' 기록해 두고, 매 실행(약 10분)마다 가격을 확인해 매도 규칙 4가지를 동시에 시뮬레이션한다.
+
+  A_현재 : 지금 쓰는 빠른 익절 (+3% 절반, +4.5% 추적 1.5, +2.5% 찍으면 +0.5% 지킴, 손절 -4)
+  B_넓게 : 더 길게 먹기 (+5% 절반, +7% 추적 2.5, +4% 찍으면 +1% 지킴, 손절 -5)
+  C_짧게 : 더 빨리 빠지기 (+2% 절반, +3% 추적 1, +1.5% 찍으면 +0.3% 지킴, 손절 -3)
+  D_추적만: 절반 익절 없이 (+4% 추적 2, +3% 찍으면 +1% 지킴, 손절 -4)
+
+결과는 shadow.json 의 summary 에 쌓이고, auto_tune 이 켜져 있으면 매주 금요일 장 마감 뒤
+표본이 충분할 때(규칙별 30건 이상) 비용 차감 후 성적이 가장 좋은 규칙으로 실제 매매 규칙을 바꾼다.
+주문은 전혀 하지 않는다 (가격 조회만).
+"""
+import json
+import sys
+import time
+from datetime import datetime, timedelta
+
+import bot
+
+FILE = "shadow.json"
+COST = 0.23  # 실전 한 번 사고팔 때 비용(세금+수수료) %
+MAX_OPEN = 60
+VARIANTS = {
+    "A_현재": {"sl": -4, "half": 3, "tp": 4.5, "trail": 1.5, "lock": 2.5, "floor": 0.5},
+    "B_넓게": {"sl": -5, "half": 5, "tp": 7, "trail": 2.5, "lock": 4, "floor": 1},
+    "C_짧게": {"sl": -3, "half": 2, "tp": 3, "trail": 1, "lock": 1.5, "floor": 0.3},
+    "D_추적만": {"sl": -4, "half": None, "tp": 4, "trail": 2, "lock": 3, "floor": 1},
+}
+
+
+def load():
+    d = bot.load(FILE, {})
+    d.setdefault("open", [])
+    d.setdefault("closed", [])
+    return d
+
+
+def add(cands, rejected, minfo):
+    """플래너가 부른다. cands: 통과 후보(dict: code,name,close,tier,day,vr,...), rejected: [(code,name,price,reason)]"""
+    d = load()
+    today = bot.now().date().isoformat()
+    have = {(e["code"], e["date"]) for e in d["open"]} | {(e["code"], e["date"]) for e in d["closed"][-300:]}
+    t = bot.now().isoformat(timespec="minutes")
+    new = []
+    for c in cands[:10]:
+        if (c["code"], today) not in have:
+            new.append({"code": c["code"], "name": c["name"], "entry": float(c["close"]), "at": t, "date": today,
+                        "group": "통과", "features": {k: c.get(k) for k in ("tier", "day", "vr", "dd", "above60", "score")},
+                        "market": {k: minfo.get(k) for k in ("vs20", "wk5", "m20")} if minfo else None})
+    per = {}
+    for code, name, price, reason in rejected:
+        if not price or (code, today) in have or per.get(reason, 0) >= 2:
+            continue
+        per[reason] = per.get(reason, 0) + 1
+        new.append({"code": code, "name": name, "entry": float(price), "at": t, "date": today,
+                    "group": "탈락:" + reason, "features": None, "market": None})
+    room = MAX_OPEN - len(d["open"])
+    d["open"] += new[:max(0, room)]
+    bot.save(FILE, d)
+    print("그림자 매매 추가", len(new[:max(0, room)]), "· 열린 기록", len(d["open"]))
+
+
+def tdays_between(d0, d1):
+    return sum(1 for i in range(1, (d1 - d0).days + 1) if (d0 + timedelta(days=i)).weekday() < 5)
+
+
+def step(v, s, rate, n, entry_date):
+    """규칙 하나를 한 시점 가격(rate %)으로 한 걸음 진행. 끝나면 s['result'] 에 수익률(%)"""
+    if "result" in s:
+        return
+    s["max"] = max(s.get("max", rate), rate)
+    if v["half"] and not s.get("half") and rate >= v["half"]:
+        s["half"] = v["half"]  # 실제 봇은 1분마다 보므로 기준선 근처에서 판다고 보수적으로 계산
+    sl = v["sl"]
+    if s["max"] >= v["lock"]:
+        sl = max(sl, v["floor"])
+    if s.get("half"):
+        sl = max(sl, -1)
+    out = None
+    if rate <= sl:
+        out = "손절" if sl < 0 else "지킴"
+    elif s["max"] >= v["tp"] and rate <= s["max"] - v["trail"]:
+        out = "추적"
+    elif tdays_between(entry_date, n.date()) >= 1 and n.hour >= 13 and s["max"] < 2:
+        out = "횡보"
+    elif tdays_between(entry_date, n.date()) >= 5:
+        out = "기간"
+    if out:
+        s["result"] = round((s["half"] + rate) / 2 if s.get("half") else rate, 2)
+        s["exit"] = out
+
+
+def update(kis):
+    d = load()
+    if not d["open"]:
+        return d
+    n = bot.now()
+    keep = []
+    for e in d["open"]:
+        try:
+            p = kis.price(e["code"])
+        except Exception as ex:
+            print(e["name"], "가격 실패", ex)
+            p = None
+        time.sleep(0.06)
+        if not p:
+            keep.append(e)
+            continue
+        rate = (p / e["entry"] - 1) * 100
+        e["last"] = round(rate, 2)
+        sims = e.setdefault("sim", {k: {} for k in VARIANTS})
+        ed = datetime.fromisoformat(e["date"]).date()
+        for k, v in VARIANTS.items():
+            step(v, sims.setdefault(k, {}), rate, n, ed)
+        if all("result" in s for s in sims.values()):
+            e["closed_at"] = n.isoformat(timespec="minutes")
+            d["closed"].append(e)
+        else:
+            keep.append(e)
+    d["open"] = keep
+    d["closed"] = d["closed"][-2000:]
+    d["summary"] = summarize(d["closed"])
+    d["updated"] = n.isoformat(timespec="minutes")
+    bot.save(FILE, d)
+    return d
+
+
+def _stat(xs):
+    if not xs:
+        return None
+    w = sum(1 for x in xs if x > 0)
+    avg = sum(xs) / len(xs)
+    return {"n": len(xs), "win": round(w / len(xs) * 100), "avg": round(avg, 2), "avg_after_cost": round(avg - COST, 2)}
+
+
+def bucket(f, key, edges):
+    v = (f or {}).get(key)
+    if v is None:
+        return None
+    for lo, hi in edges:
+        if lo <= v < hi:
+            return f"{lo}~{hi}"
+    return None
+
+
+def summarize(closed):
+    s = {"by_rule": {}, "by_group": {}, "by_day_change": {}, "by_volume_speed": {}, "by_hour": {}}
+    passed = [e for e in closed if e["group"] == "통과"]
+    for k in VARIANTS:
+        s["by_rule"][k] = _stat([e["sim"][k]["result"] for e in passed if "result" in e["sim"].get(k, {})])
+    groups = {}
+    for e in closed:
+        groups.setdefault(e["group"], []).append(e["sim"]["A_현재"].get("result"))
+    s["by_group"] = {g: _stat([x for x in xs if x is not None]) for g, xs in groups.items()}
+    for name, key, edges in (("by_day_change", "day", [(1.5, 3), (3, 5), (5, 7.6)]),
+                             ("by_volume_speed", "vr", [(1.5, 2), (2, 3), (3, 99)])):
+        g = {}
+        for e in passed:
+            b = bucket(e.get("features"), key, edges)
+            if b:
+                g.setdefault(b, []).append(e["sim"]["A_현재"].get("result"))
+        s[name] = {b: _stat([x for x in xs if x is not None]) for b, xs in g.items()}
+    g = {}
+    for e in passed:
+        g.setdefault(e["at"][11:13] + "시", []).append(e["sim"]["A_현재"].get("result"))
+    s["by_hour"] = {b: _stat([x for x in xs if x is not None]) for b, xs in sorted(g.items())}
+    return s
+
+
+def auto_tune(d):
+    """금요일 15:20 이후 주 1회: 표본이 충분하면 비용 차감 후 가장 좋은 매도 규칙을 실제 규칙으로 채택"""
+    plan = bot.load(bot.PLAN, {})
+    n = bot.now()
+    wk = n.strftime("%G-W%V")
+    if not plan.get("auto_tune") or n.weekday() != 4 or n.strftime("%H:%M") < "15:20" or d.get("tuned_week") == wk:
+        return
+    d["tuned_week"] = wk
+    rules = (d.get("summary") or {}).get("by_rule") or {}
+    ok = {k: v for k, v in rules.items() if v and v["n"] >= int(plan.get("tune_min_n", 30))}
+    if not ok:
+        bot.log(f"자동 조정 · 표본 부족(규칙별 {plan.get('tune_min_n', 30)}건 미만)이라 이번 주는 규칙 유지")
+        bot.save(FILE, d)
+        return
+    best = max(ok, key=lambda k: ok[k]["avg_after_cost"])
+    cur = ok.get("A_현재")
+    if best == "A_현재" or (cur and ok[best]["avg_after_cost"] - cur["avg_after_cost"] < 0.3):
+        bot.log(f"자동 조정 · 지금 규칙 유지 (최고 {best} {ok[best]['avg_after_cost']:+.2f}%)")
+        bot.save(FILE, d)
+        return
+    v = VARIANTS[best]
+    new = {"stop_loss_pct": v["sl"], "take_profit_pct": v["tp"], "trail_pct": v["trail"], "tp_mode": "trail",
+           "lock_at": v["lock"], "lock_floor": v["floor"]}
+    if v["half"]:
+        new["half_at"] = v["half"]
+    plan["attack_rules"] = dict(new)
+    plan["lead_rules"] = dict(new)
+    plan.setdefault("tune_history", []).append({"week": wk, "from": "A_현재", "to": best, "stats": ok})
+    bot.save(bot.PLAN, plan)
+    msg = (f"그림자 매매 {ok[best]['n']}건 기준 {best} 규칙이 비용 차감 후 {ok[best]['avg_after_cost']:+.2f}%로 "
+           f"지금 규칙({cur['avg_after_cost']:+.2f}%)보다 좋아 다음 주부터 적용" if cur else f"{best} 규칙 채택")
+    bot.log("**자동 조정** " + msg)
+    bot.notify("매매 규칙 자동 조정", msg)
+    bot.save(FILE, d)
+
+
+def main():
+    if not bot.market_open() and "--force" not in sys.argv:
+        n = bot.now()
+        if not (n.weekday() == 4 and "15:20" <= n.strftime("%H:%M") <= "16:30"):
+            print("장 시간이 아님 — 그림자 매매 갱신 생략")
+            return
+    plan = bot.load(bot.PLAN, {})
+    try:
+        kis = bot.KIS("real", plan.get("accounts"))
+    except Exception:
+        kis = bot.KIS(plan.get("mode", "demo"), plan.get("accounts"))
+    d = update(kis)
+    auto_tune(d)
+
+
+if __name__ == "__main__":
+    main()
