@@ -605,7 +605,7 @@ def run(plan, state, kis):
             cut = f"손절 {h['rate']:+.1f}%"
         elif days is not None and days >= hold_days:
             cut = f"{hold_days}일 경과 정리 {h['rate']:+.1f}%"
-        elif d and plan.get("stall_days") and now().hour >= 14 and code not in peaks \
+        elif d and plan.get("stall_days") and now().hour >= int(plan.get("stall_hour", 14)) and code not in peaks \
                 and code not in state.get("half_done", {}):
             # 횡보 정리: 산 뒤 N거래일이 지나도 +stall_pct% 미만이면 움직이지 않는 종목으로 보고 팔아 돈을 돌린다
             bd = datetime.fromisoformat(d).date()

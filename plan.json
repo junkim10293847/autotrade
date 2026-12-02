@@ -237,8 +237,9 @@
     "goal_pct": 50,
     "note": "12월 공격 모의 · 목표 +50% (도전 목표)"
   },
-  "stall_days": 4,
+  "stall_days": 2,
   "stall_pct": 2,
   "need_move": true,
-  "min_move_pct": 1.8
+  "min_move_pct": 1.8,
+  "stall_hour": 10
 }
