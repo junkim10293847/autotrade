@@ -341,6 +341,19 @@ def make(plan, state, kis):
             and plan.get("regime", "auto") == "auto":
         mode = "up"  # 반등장: 조정장이어도 20일선 위 + 5일 +3% 이상이면 주도주 방식으로 고른다
         print("반등장 인식 · 주도주 방식", minfo)
+    if plan.get("selection") == "momentum":
+        n = bot.now()
+        if n.weekday() < 5 and n.strftime("%H:%M") < "10:00":
+            print("10시 전에는 새로 사지 않음 (장 초반 출렁임 회피)")
+            return None
+        try:
+            ic = daily(kis, INDEX_PROXY)
+            if ic and fading(INDEX_PROXY, ic[0]):
+                t = TODAY.get(INDEX_PROXY, {})
+                bot.log(f"시장 밀림 · 코스피200이 시가({t.get('open', 0):,.0f}) 아래거나 장중 고가 대비 -3% 넘게 밀려 새 매수 쉬어감")
+                return None
+        except Exception as e:
+            print("지수 장중 확인 실패", e)
     if plan.get("market_filter") and minfo and minfo.get("vs20", 0) < 0:
         # 시장 필터: 코스피(KODEX 200)가 20일 평균선 아래면 새로 사지 않고 현금으로 쉰다
         bot.log(f"시장 필터 · 코스피가 20일선 아래({minfo['vs20']:+.1f}%)라 새 매수 쉬어감")
@@ -542,6 +555,9 @@ def main():
         bot.notify("계획 작성 실패", detail[:350] + " · 앱의 최근 기록 확인")
         return
     if not prop:
+        if plan.get("selection") == "momentum":
+            bot.log("지금은 조건에 맞는 움직이는 종목이 없어 현금으로 쉼 · 30분 뒤 다시 확인")
+            return
         bot.log("이번 주는 조건에 맞는 종목이 없어 계획을 올리지 않음")
         bot.notify("이번 주 매수 계획 없음", "조건에 맞는 종목이 없어 쉬어갑니다")
         return
