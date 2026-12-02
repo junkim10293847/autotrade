@@ -6,11 +6,12 @@
   - plan.json                : 그 사이 앱에서 바뀌었으면 앱 쪽(원격)을, 아니면 이번 실행 결과를
 사용법: python save_records.py "커밋 메시지"
 """
+import json
 import subprocess
 import sys
 import time
 
-FILES = ["state.json", "status.json", "log.md", "plan.json", "market.json", "answers.json", "state_archive.json"]
+FILES = ["state.json", "status.json", "log.md", "plan.json", "market.json", "answers.json", "state_archive.json", "journal.json"]
 
 
 def sh(*a, check=True):
@@ -50,6 +51,17 @@ def main():
         # 계획: 앱이 그 사이 바꿨으면 앱 것을 존중
         out["plan.json"] = mine["plan.json"] if remote["plan.json"] == orig["plan.json"] else remote["plan.json"]
         out["answers.json"] = mine["answers.json"] if remote["answers.json"] == orig["answers.json"] else remote["answers.json"]
+        # 매매 일지: 원격 + 이번 실행 기록을 합친다 (id 로 중복 제거, 교훈은 원격 우선 + 새 것 추가)
+        if mine["journal.json"] and mine["journal.json"] != orig["journal.json"]:
+            try:
+                rj = json.loads(remote["journal.json"] or '{"trades": [], "lessons": []}')
+                mj = json.loads(mine["journal.json"])
+                for key in ("trades", "lessons"):
+                    ids = {x.get("id") for x in rj.get(key, [])}
+                    rj[key] = rj.get(key, []) + [x for x in mj.get(key, []) if x.get("id") not in ids]
+                out["journal.json"] = json.dumps(rj, ensure_ascii=False, indent=1)
+            except Exception:
+                out["journal.json"] = mine["journal.json"]
         # 이번 실행이 건드리지 않은 파일은 원격(더 최신) 그대로 둔다 (예: 질문 답변 실행이 매매 기록을 덮지 않게)
         for f in FILES:
             if mine[f] == orig[f]:

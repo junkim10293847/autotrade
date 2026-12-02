@@ -21,6 +21,7 @@ import requests
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PLAN, STATE, STATUS, LOG = (os.path.join(ROOT, f) for f in ("plan.json", "state.json", "status.json", "log.md"))
 ARCHIVE = os.path.join(ROOT, "state_archive.json")
+JOURNAL = os.path.join(ROOT, "journal.json")  # 매매 일지: 살 때의 근거·시장 상태 + 팔 때의 결과 (교훈 데이터)
 
 URLS = {
     "demo": "https://openapivts.koreainvestment.com:29443",
@@ -379,6 +380,34 @@ def _num(row, *keys):
     return 0.0
 
 
+def journal_add(state, order, qty, price, pnl):
+    """매도 체결마다 일지 한 줄: 살 때 근거 + 결과(손익·이유·보유시간·최고 수익률). 나중에 어떤 조건이 돈을 벌었는지 분석용"""
+    code = order.get("code")
+    ent = state.get("entry", {}).get(code, {})
+    buy = state.get("buys", {}).get(code, {})
+    bought = ent.get("at") or buy.get("date")
+    mins = None
+    if bought:
+        try:
+            dt = datetime.fromisoformat(bought)
+            dt = dt if dt.tzinfo else dt.replace(tzinfo=KST)
+            mins = int((now() - dt).total_seconds() // 60)
+        except Exception:
+            mins = None
+    cost = float(order.get("unit_cost") or 0)
+    rec = {"id": f"{order.get('order_no')}:{qty}:{round(price)}", "code": code, "name": order.get("name"),
+           "bought_at": bought, "sold_at": now().isoformat(timespec="minutes"), "held_min": mins,
+           "buy_price": cost, "sell_price": round(price), "qty": qty, "pnl": round(pnl),
+           "rate": round((price / cost - 1) * 100, 2) if cost else None,
+           "max_rate": (state.get("maxrate") or {}).get(code), "reason": order.get("reason"),
+           "style": ent.get("style"), "why": ent.get("why"), "features": ent.get("features"),
+           "rules": ent.get("rules")}
+    j = load(JOURNAL, {"trades": [], "lessons": []})
+    if rec["id"] not in {t.get("id") for t in j["trades"]}:
+        j["trades"].append(rec)
+        save(JOURNAL, j)
+
+
 def track_order(state, result, side, code, name, qty, price, reason=None, unit_cost=0, days=None, rate=None):
     if not result.get("ok"):
         return False
@@ -454,6 +483,10 @@ def reconcile_fills(kis, state):
                                "reason": order.get("reason"), "estimated": False,
                                "order_no": order.get("order_no")})
                 log(f"실제 매도 체결 {order.get('name')} {delta_qty}주 @ {won(delta_price)} · 실현손익 {won(pnl)}")
+                try:
+                    journal_add(state, order, delta_qty, delta_price, pnl)
+                except Exception as e:
+                    print("매매 일지 기록 실패", e)
                 notify(f"매도 체결 {order.get('name')}", f"{delta_qty}주 · 실현손익 {won(pnl)}")
                 # 교체 매도가 아니면(익절·손절·기간 정리) 한도가 생겼으므로 같은 실행 끝에 새 계획을 자동으로 만든다
                 if order.get("reason") != "교체" and not str(order.get("reason", "")).startswith(("청산", "절반")):
@@ -895,6 +928,10 @@ def run(plan, state, kis):
             meta["requested_krw"] = float(cost)
             meta["last_order_date"] = now().isoformat(timespec="minutes")
             track_order(state, result, "buy", code, name, qty, px)
+            # 매매 일지용: 왜 샀는지(선정 근거 수치), 그때 시장 상태, 시각을 남겨 둔다
+            state.setdefault("entry", {})[code] = {
+                "at": now().isoformat(timespec="minutes"), "price": px, "style": item.get("style"),
+                "why": item.get("why"), "features": item.get("features"), "rules": item.get("rules")}
             plan_attempts[f"{plan_key}:{code}"] = {"date": now().isoformat(timespec="minutes"),
                                                      "order_no": result.get("order_no"), "qty": int(qty)}
             available -= cost

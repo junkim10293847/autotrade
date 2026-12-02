@@ -509,7 +509,11 @@ def make(plan, state, kis):
                 "max_buy_price": bot.round_up_tick(p["close"] * 1.01), "style": "attack" if a else "core",
                 "why": (f"모멘텀 · 오늘 {p['day']:+.1f}%, 거래 속도 평소의 {p['vr']}배, 고가 근처"
                         if p["tier"] == "mom" else f"{label[p['tier']]} · 60일 고점 대비 {p['dd']}%, 60일선 {p['above60']:+}%"),
-                "reasons": reasons(p), "news": p.get("news")}
+                "reasons": reasons(p), "news": p.get("news"),
+                # 매매 일지용 선정 근거 수치 (나중에 어떤 조건이 수익을 냈는지 분석)
+                "features": {k: p.get(k) for k in ("tier", "score", "day", "vr", "dd", "above60") if p.get(k) is not None}
+                            | {"value_avg20_eok": round(avg_value(p["code"]) / 1e8), "market": minfo,
+                               "picked_at": bot.now().isoformat(timespec="minutes")}}
         if a:
             item["rules"] = ar
         elif p["tier"] == "lead":
