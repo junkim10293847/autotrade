@@ -1,56 +1,60 @@
 {
-  "updated": "2026-12-02T10:12+09:00",
+  "updated": "2026-12-02T10:14+09:00",
   "mode": "demo",
   "manual_done": {},
   "api": {
     "ok": true,
     "message": "계좌 잔고 조회 정상",
-    "checked": "2026-12-02T10:12:33+09:00",
+    "checked": "2026-12-02T10:14:48+09:00",
     "mode": "demo"
   },
-  "positions": [
-    {
-      "code": "302440",
-      "name": "SK바이오사이언스",
-      "qty": 16,
-      "avg": 40096.875,
-      "now": 39200.0,
-      "rate": -2.24,
-      "days": 2,
-      "cost": 641550,
-      "value": 627200,
-      "pnl": -14350,
-      "tracked": true,
-      "buy_date": "2026-11-30"
-    },
+  "positions": [],
+  "total": {
+    "cost": 0,
+    "value": 0,
+    "pnl": 0,
+    "rate": 0,
+    "cash": 8155942,
+    "assets": 10040717,
+    "limit": 2000000,
+    "invested": 0,
+    "reserved": 0,
+    "remaining": 2000000
+  },
+  "history": [
     {
       "code": "323410",
       "name": "카카오뱅크",
-      "qty": 26,
-      "avg": 23100.0,
-      "now": 22950.0,
-      "rate": -0.65,
+      "sell_date": "2026-12-02",
+      "buy_date": "2026-11-30",
       "days": 2,
-      "cost": 600600,
-      "value": 596700,
-      "pnl": -3900,
-      "tracked": true,
-      "buy_date": "2026-11-30"
-    }
-  ],
-  "total": {
-    "cost": 1242150,
-    "value": 1223900,
-    "pnl": -18250,
-    "rate": -1.47,
-    "cash": 8155942,
-    "assets": 10042336,
-    "limit": 2000000,
-    "invested": 1242150,
-    "reserved": 0,
-    "remaining": 757850
-  },
-  "history": [
+      "qty": 28,
+      "price": 22985.7143,
+      "pnl": -3200,
+      "reason": "횡보 정리 2거래일 -0.7%"
+    },
+    {
+      "code": "302440",
+      "name": "SK바이오사이언스",
+      "sell_date": "2026-12-02",
+      "buy_date": "2026-11-30",
+      "days": 2,
+      "qty": 16,
+      "price": 39200.0,
+      "pnl": -14350,
+      "reason": "횡보 정리 2거래일 -2.2%"
+    },
+    {
+      "code": "028050",
+      "name": "삼성E&A",
+      "sell_date": "2026-12-02",
+      "buy_date": "2026-11-30",
+      "days": 2,
+      "qty": 10,
+      "price": 61800.0,
+      "pnl": 10000,
+      "reason": "횡보 정리 2거래일 +1.6%"
+    },
     {
       "code": "326030",
       "name": "SK바이오팜",
@@ -109,18 +113,18 @@
   ],
   "watch": {
     "028050": {
-      "price": 60800,
-      "checked": "2026-12-02T10:12+09:00",
+      "price": 61900,
+      "checked": "2026-12-02T10:14+09:00",
       "state": "done"
     },
     "302440": {
-      "price": 40050,
-      "checked": "2026-12-02T10:12+09:00",
+      "price": 39300,
+      "checked": "2026-12-02T10:14+09:00",
       "state": "done"
     },
     "323410": {
-      "price": 23100,
-      "checked": "2026-12-02T10:12+09:00",
+      "price": 23000,
+      "checked": "2026-12-02T10:14+09:00",
       "state": "done"
     }
   },
@@ -138,17 +142,23 @@
         "win_rate": 50
       },
       "공격": {
-        "trades": 1,
-        "wins": 1,
-        "pnl": 38400,
+        "trades": 2,
+        "wins": 2,
+        "pnl": 48400,
         "win_rate": 100
+      },
+      "주도주": {
+        "trades": 2,
+        "wins": 0,
+        "pnl": -17550,
+        "win_rate": 0
       }
     },
-    "trades": 5,
-    "wins": 3,
-    "win_rate": 60.0,
-    "realized_year": 221900,
-    "realized_total": 221900,
+    "trades": 8,
+    "wins": 4,
+    "win_rate": 50.0,
+    "realized_year": 214350,
+    "realized_total": 214350,
     "estimated_legacy_count": 0
   },
   "orders": [
@@ -158,17 +168,17 @@
       "code": "028050",
       "name": "삼성E&A",
       "ordered_qty": 10,
-      "filled_qty": 0,
-      "filled_amount": 0,
-      "avg_fill_price": 0,
-      "remaining_qty": 10,
-      "status": "accepted",
+      "filled_qty": 10,
+      "filled_amount": 618000,
+      "avg_fill_price": 61800.0,
+      "remaining_qty": 0,
+      "status": "filled",
       "reason": "횡보 정리 2거래일 +1.6%",
       "balance_qty": 0,
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-12-02T10:12+09:00",
-      "last_seen": null
+      "last_seen": "2026-12-02T10:14+09:00"
     },
     {
       "order_no": "0000015591",
@@ -176,17 +186,17 @@
       "code": "302440",
       "name": "SK바이오사이언스",
       "ordered_qty": 16,
-      "filled_qty": 0,
-      "filled_amount": 0,
-      "avg_fill_price": 0,
-      "remaining_qty": 16,
-      "status": "accepted",
+      "filled_qty": 16,
+      "filled_amount": 627200,
+      "avg_fill_price": 39200.0,
+      "remaining_qty": 0,
+      "status": "filled",
       "reason": "횡보 정리 2거래일 -2.2%",
-      "balance_qty": 16,
-      "balance_avg": 40096.875,
+      "balance_qty": 0,
+      "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-12-02T10:12+09:00",
-      "last_seen": null
+      "last_seen": "2026-12-02T10:14+09:00"
     },
     {
       "order_no": "0000015597",
@@ -194,17 +204,17 @@
       "code": "323410",
       "name": "카카오뱅크",
       "ordered_qty": 28,
-      "filled_qty": 0,
-      "filled_amount": 0,
-      "avg_fill_price": 0,
-      "remaining_qty": 28,
-      "status": "accepted",
+      "filled_qty": 28,
+      "filled_amount": 643600,
+      "avg_fill_price": 22985.71,
+      "remaining_qty": 0,
+      "status": "filled",
       "reason": "횡보 정리 2거래일 -0.7%",
-      "balance_qty": 26,
-      "balance_avg": 23100.0,
+      "balance_qty": 0,
+      "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-12-02T10:12+09:00",
-      "last_seen": null
+      "last_seen": "2026-12-02T10:14+09:00"
     },
     {
       "order_no": "0000025095",
@@ -222,7 +232,7 @@
       "balance_avg": 0.0,
       "limit_price": 61500.0,
       "created": "2026-11-30T13:47+09:00",
-      "last_seen": "2026-12-02T10:12+09:00"
+      "last_seen": "2026-12-02T10:14+09:00"
     },
     {
       "order_no": "0000025100",
@@ -236,11 +246,11 @@
       "remaining_qty": 0,
       "status": "filled",
       "reason": null,
-      "balance_qty": 16,
-      "balance_avg": 40096.875,
+      "balance_qty": 0,
+      "balance_avg": 0.0,
       "limit_price": 40500.0,
       "created": "2026-11-30T13:47+09:00",
-      "last_seen": "2026-12-02T10:12+09:00"
+      "last_seen": "2026-12-02T10:14+09:00"
     },
     {
       "order_no": "0000025106",
@@ -254,11 +264,11 @@
       "remaining_qty": 0,
       "status": "filled",
       "reason": null,
-      "balance_qty": 26,
-      "balance_avg": 23100.0,
+      "balance_qty": 0,
+      "balance_avg": 0.0,
       "limit_price": 23450.0,
       "created": "2026-11-30T13:47+09:00",
-      "last_seen": "2026-12-02T10:12+09:00"
+      "last_seen": "2026-12-02T10:14+09:00"
     },
     {
       "order_no": "0000024739",
@@ -276,7 +286,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-11-30T13:40+09:00",
-      "last_seen": "2026-12-02T10:12+09:00"
+      "last_seen": "2026-12-02T10:14+09:00"
     },
     {
       "order_no": "0000024744",
@@ -294,7 +304,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-11-30T13:40+09:00",
-      "last_seen": "2026-12-02T10:12+09:00"
+      "last_seen": "2026-12-02T10:14+09:00"
     },
     {
       "order_no": "0000024752",
@@ -312,7 +322,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-11-30T13:40+09:00",
-      "last_seen": "2026-12-02T10:12+09:00"
+      "last_seen": "2026-12-02T10:14+09:00"
     },
     {
       "order_no": "0000024757",
@@ -330,7 +340,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-11-30T13:40+09:00",
-      "last_seen": "2026-12-02T10:12+09:00"
+      "last_seen": "2026-12-02T10:14+09:00"
     },
     {
       "order_no": "0000024762",
@@ -348,7 +358,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-11-30T13:40+09:00",
-      "last_seen": "2026-12-02T10:12+09:00"
+      "last_seen": "2026-12-02T10:14+09:00"
     }
   ]
 }

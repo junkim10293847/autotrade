@@ -99,6 +99,48 @@
       "estimated": false,
       "order_no": "0000024762",
       "style": "기타"
+    },
+    {
+      "code": "028050",
+      "name": "삼성E&A",
+      "date": "2026-12-02T10:14+09:00",
+      "side": "sell",
+      "qty": 10,
+      "price": 61800.0,
+      "pnl": 10000,
+      "days": 2,
+      "reason": "횡보 정리 2거래일 +1.6%",
+      "estimated": false,
+      "order_no": "0000015583",
+      "style": "공격"
+    },
+    {
+      "code": "302440",
+      "name": "SK바이오사이언스",
+      "date": "2026-12-02T10:14+09:00",
+      "side": "sell",
+      "qty": 16,
+      "price": 39200.0,
+      "pnl": -14350,
+      "days": 2,
+      "reason": "횡보 정리 2거래일 -2.2%",
+      "estimated": false,
+      "order_no": "0000015591",
+      "style": "주도주"
+    },
+    {
+      "code": "323410",
+      "name": "카카오뱅크",
+      "date": "2026-12-02T10:14+09:00",
+      "side": "sell",
+      "qty": 28,
+      "price": 22985.7143,
+      "pnl": -3200,
+      "days": 2,
+      "reason": "횡보 정리 2거래일 -0.7%",
+      "estimated": false,
+      "order_no": "0000015597",
+      "style": "주도주"
     }
   ],
   "orders": {
@@ -119,7 +161,7 @@
       "days": null,
       "order_rate": -5.59,
       "status": "filled",
-      "last_seen": "2026-12-02T10:12+09:00"
+      "last_seen": "2026-12-02T10:14+09:00"
     },
     "20261130:0000024744": {
       "order_no": "0000024744",
@@ -138,7 +180,7 @@
       "days": null,
       "order_rate": -5.25,
       "status": "filled",
-      "last_seen": "2026-12-02T10:12+09:00"
+      "last_seen": "2026-12-02T10:14+09:00"
     },
     "20261130:0000024752": {
       "order_no": "0000024752",
@@ -157,7 +199,7 @@
       "days": null,
       "order_rate": 2.32,
       "status": "filled",
-      "last_seen": "2026-12-02T10:12+09:00"
+      "last_seen": "2026-12-02T10:14+09:00"
     },
     "20261130:0000024757": {
       "order_no": "0000024757",
@@ -176,7 +218,7 @@
       "days": null,
       "order_rate": 6.84,
       "status": "filled",
-      "last_seen": "2026-12-02T10:12+09:00"
+      "last_seen": "2026-12-02T10:14+09:00"
     },
     "20261130:0000024762": {
       "order_no": "0000024762",
@@ -195,7 +237,7 @@
       "days": null,
       "order_rate": 13.48,
       "status": "filled",
-      "last_seen": "2026-12-02T10:12+09:00"
+      "last_seen": "2026-12-02T10:14+09:00"
     },
     "20261130:0000025095": {
       "order_no": "0000025095",
@@ -214,7 +256,7 @@
       "days": null,
       "order_rate": null,
       "status": "filled",
-      "last_seen": "2026-12-02T10:12+09:00"
+      "last_seen": "2026-12-02T10:14+09:00"
     },
     "20261130:0000025100": {
       "order_no": "0000025100",
@@ -233,7 +275,7 @@
       "days": null,
       "order_rate": null,
       "status": "filled",
-      "last_seen": "2026-12-02T10:12+09:00"
+      "last_seen": "2026-12-02T10:14+09:00"
     },
     "20261130:0000025106": {
       "order_no": "0000025106",
@@ -252,7 +294,7 @@
       "days": null,
       "order_rate": null,
       "status": "filled",
-      "last_seen": "2026-12-02T10:12+09:00"
+      "last_seen": "2026-12-02T10:14+09:00"
     },
     "20261202:0000015583": {
       "order_no": "0000015583",
@@ -262,16 +304,16 @@
       "name": "삼성E&A",
       "ordered_qty": 10,
       "limit_price": 0.0,
-      "filled_qty": 0,
-      "filled_amount": 0,
-      "remaining_qty": 10,
+      "filled_qty": 10,
+      "filled_amount": 618000.0,
+      "remaining_qty": 0,
       "created": "2026-12-02T10:12+09:00",
       "reason": "횡보 정리 2거래일 +1.6%",
       "unit_cost": 60800.0,
       "days": 2,
       "order_rate": 1.64,
-      "status": "accepted",
-      "last_seen": null
+      "status": "filled",
+      "last_seen": "2026-12-02T10:14+09:00"
     },
     "20261202:0000015591": {
       "order_no": "0000015591",
@@ -281,16 +323,16 @@
       "name": "SK바이오사이언스",
       "ordered_qty": 16,
       "limit_price": 0.0,
-      "filled_qty": 0,
-      "filled_amount": 0,
-      "remaining_qty": 16,
+      "filled_qty": 16,
+      "filled_amount": 627200.0,
+      "remaining_qty": 0,
       "created": "2026-12-02T10:12+09:00",
       "reason": "횡보 정리 2거래일 -2.2%",
       "unit_cost": 40096.875,
       "days": 2,
       "order_rate": -2.24,
-      "status": "accepted",
-      "last_seen": null
+      "status": "filled",
+      "last_seen": "2026-12-02T10:14+09:00"
     },
     "20261202:0000015597": {
       "order_no": "0000015597",
@@ -300,32 +342,32 @@
       "name": "카카오뱅크",
       "ordered_qty": 28,
       "limit_price": 0.0,
-      "filled_qty": 0,
-      "filled_amount": 0,
-      "remaining_qty": 28,
+      "filled_qty": 28,
+      "filled_amount": 643600.0,
+      "remaining_qty": 0,
       "created": "2026-12-02T10:12+09:00",
       "reason": "횡보 정리 2거래일 -0.7%",
       "unit_cost": 23100.0,
       "days": 2,
       "order_rate": -0.65,
-      "status": "accepted",
-      "last_seen": null
+      "status": "filled",
+      "last_seen": "2026-12-02T10:14+09:00"
     }
   },
   "watch": {
     "028050": {
-      "price": 60800,
-      "checked": "2026-12-02T10:12+09:00",
+      "price": 61900,
+      "checked": "2026-12-02T10:14+09:00",
       "state": "done"
     },
     "302440": {
-      "price": 40050,
-      "checked": "2026-12-02T10:12+09:00",
+      "price": 39300,
+      "checked": "2026-12-02T10:14+09:00",
       "state": "done"
     },
     "323410": {
-      "price": 23100,
-      "checked": "2026-12-02T10:12+09:00",
+      "price": 23000,
+      "checked": "2026-12-02T10:14+09:00",
       "state": "done"
     }
   },
