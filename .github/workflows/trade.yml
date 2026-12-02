@@ -47,6 +47,17 @@ jobs:
           KIS_APP_SECRET_REAL: ${{ secrets.KIS_APP_SECRET_REAL }}
           KIS_ACCOUNT_REAL: ${{ secrets.KIS_ACCOUNT_REAL }}
         run: python planner.py --auto
+      - name: 신속 감시 (약 1분마다 익절·손절·악재 뉴스 확인, 팔리면 바로 새 종목 매수)
+        continue-on-error: true
+        timeout-minutes: 9
+        env:
+          KIS_APP_KEY_DEMO: ${{ secrets.KIS_APP_KEY_DEMO }}
+          KIS_APP_SECRET_DEMO: ${{ secrets.KIS_APP_SECRET_DEMO }}
+          KIS_ACCOUNT_DEMO: ${{ secrets.KIS_ACCOUNT_DEMO }}
+          KIS_APP_KEY_REAL: ${{ secrets.KIS_APP_KEY_REAL }}
+          KIS_APP_SECRET_REAL: ${{ secrets.KIS_APP_SECRET_REAL }}
+          KIS_ACCOUNT_REAL: ${{ secrets.KIS_ACCOUNT_REAL }}
+        run: python bot.py --watch 390
       - name: 오늘 시황
         continue-on-error: true
         env:

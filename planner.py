@@ -126,7 +126,10 @@ def lead_score(closes, mkt_m20, mkt_wk5=None):
                        "max_move": round(max(moves), 1), "run_up": 0}}
 
 
-def ranked(kis, n=30):
+RANK_RATE = {}  # 순위 조회 때 받은 오늘 등락률(%)
+
+
+def ranked(kis, n=30, blng="3"):
     """거래대금 상위 종목 (코스피·코스닥 각각). ETF·ETN·스팩·우선주·리츠 제외. 실패하면 빈 목록"""
     out = {}
     bad = ("KODEX", "TIGER", "KBSTAR", "RISE", "ACE", "SOL", "HANARO", "KOSEF", "ARIRANG", "PLUS", "ETN", "스팩", "리츠")
@@ -135,7 +138,7 @@ def ranked(kis, n=30):
             r = kis.get_read(f"{kis.base}/uapi/domestic-stock/v1/quotations/volume-rank", timeout=15,
                              headers=kis._h("FHPST01710000"),
                              params={"FID_COND_MRKT_DIV_CODE": "J", "FID_COND_SCR_DIV_CODE": "20171",
-                                     "FID_INPUT_ISCD": iscd, "FID_DIV_CLS_CODE": "1", "FID_BLNG_CLS_CODE": "3",
+                                     "FID_INPUT_ISCD": iscd, "FID_DIV_CLS_CODE": "1", "FID_BLNG_CLS_CODE": blng,
                                      "FID_TRGT_CLS_CODE": "111111111", "FID_TRGT_EXLS_CLS_CODE": "0000000000",
                                      "FID_INPUT_PRICE_1": "2000", "FID_INPUT_PRICE_2": "", "FID_VOL_CNT": "",
                                      "FID_INPUT_DATE_1": ""})
@@ -151,6 +154,10 @@ def ranked(kis, n=30):
             if any(b in name.upper() for b in bad) or name.endswith("우") or "호" in name[-2:]:
                 continue
             out[code] = name
+            try:
+                RANK_RATE[code] = float(x.get("prdy_ctrt") or 0)
+            except ValueError:
+                pass
             k += 1
             if k >= n:
                 break
@@ -319,7 +326,17 @@ def news(kis, code, n=5):
 
 def make(plan, state, kis):
     universe = dict(plan.get("universe") or UNIVERSE)
-    if plan.get("universe_mode") == "wide":
+    if plan.get("selection") == "momentum" and bot.market_open():
+        # 신속 발굴: 지금 이 순간 돈이 몰리는 곳만 본다 (거래대금 상위 + 거래 급증 상위, 코스피·코스닥 각각)
+        # 오늘 +1.5~+7.5% 인 종목만 일봉을 확인하므로 몇십 초 안에 끝난다
+        try:
+            rk = bot.KIS("real", plan.get("accounts"))
+        except Exception:
+            rk = kis
+        pool = {**ranked(rk, 40, "3"), **ranked(rk, 40, "1")}
+        universe = {c: n for c, n in pool.items() if 1.5 <= RANK_RATE.get(c, 0) <= 7.5}
+        print("신속 발굴 후보", len(pool), "→ 오늘 +1.5~7.5%", len(universe), list(universe.values())[:20])
+    elif plan.get("universe_mode") == "wide":
         # 넓게 보기: 우량주 목록 + 오늘 코스피·코스닥 거래대금 상위 종목 (조회는 실전 키, 주문 없음)
         try:
             rk = bot.KIS("real", plan.get("accounts"))

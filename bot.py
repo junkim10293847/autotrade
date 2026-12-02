@@ -583,6 +583,9 @@ def run(plan, state, kis):
     for c in list(state.get("half_done", {})):
         if c not in held:
             state["half_done"].pop(c, None)
+    for c in list(state.get("maxrate", {})):
+        if c not in held:
+            state["maxrate"].pop(c, None)
     # 모든 계좌 보유 종목을 감시한다. 과거 매수일이 저장되지 않은 종목은 14일 조건만 적용하지 않는다.
     #  - 익절: 증권사에 +익절가 지정가 매도 주문을 미리 걸어 둔다 (닿는 순간 체결)
     #  - 손절·기간 정리: 봇이 확인할 때 걸어 둔 익절 주문을 취소하고 시장가로 판다
@@ -601,8 +604,14 @@ def run(plan, state, kis):
         d = meta.get("date")
         days = (now().date() - datetime.fromisoformat(d).date()).days if d else None
         cut = None
+        # 수익 지키기: 한 번이라도 +lock_at% 까지 올랐으면 손절선을 +lock_floor% 로 끌어올려 이익을 손실로 바꾸지 않는다
+        mx = state.setdefault("maxrate", {})
+        mx[code] = max(float(mx.get(code, h["rate"])), h["rate"])
+        lock_at = float(rule.get("lock_at", plan.get("lock_at", 0)) or 0)
+        if lock_at and mx[code] >= lock_at:
+            sl_c = max(sl_c, float(rule.get("lock_floor", plan.get("lock_floor", 0.5))))
         if h["rate"] <= sl_c:
-            cut = f"손절 {h['rate']:+.1f}%"
+            cut = (f"수익 지키기 {h['rate']:+.1f}% (최고 {mx[code]:+.1f}%)" if sl_c > 0 else f"손절 {h['rate']:+.1f}%")
         elif days is not None and days >= hold_days:
             cut = f"{hold_days}일 경과 정리 {h['rate']:+.1f}%"
         elif d and plan.get("stall_days") and now().hour >= int(plan.get("stall_hour", 14)) and code not in peaks \
@@ -1502,12 +1511,40 @@ def main():
                 print("국내 정규장 시간이 아님 — 종료")
             return
         run(plan, state, kis)
+        if "--watch" in sys.argv:
+            state = watch(plan, state, kis, mode)
     except Exception as e:
         detail = f"{type(e).__name__}: {e}"
         log(f"API/매매 오류: {detail}")
         write_api_health(False, detail, mode)
         notify("자동매매 API 오류", detail[:350] + " · 앱의 최근 기록 확인")
     save(STATE, state)
+
+
+def watch(plan, state, kis, mode):
+    """신속 감시: 한 번 실행으로 끝내지 않고 약 1분마다 다시 확인한다 (익절·손절·수익 지키기·악재 뉴스·새 매수).
+    팔려서 새 종목이 필요하면 그 자리에서 종목을 다시 골라 바로 산다. 기본 6분 30초 동안."""
+    import subprocess
+    secs = int(sys.argv[sys.argv.index("--watch") + 1]) if len(sys.argv) > sys.argv.index("--watch") + 1 else 390
+    end = time.time() + secs
+    while time.time() + 60 < end and market_open():
+        time.sleep(55)
+        save(STATE, state)
+        if state.get("need_plan") and now().strftime("%H:%M") < "14:30":
+            subprocess.run([sys.executable, "planner.py", "--auto"], timeout=240)
+        plan = load(PLAN, {})
+        state = load(STATE, {})
+        if plan.get("mode", "demo") != mode:
+            return state
+        _BROKER_LOADED[0], _BROKER_OK[0], _BROKER_AMT[0], _CASH[0] = False, False, 0.0, None
+        _BROKER_BUYS.clear()
+        try:
+            run(plan, state, kis)
+        except Exception as e:
+            log(f"신속 감시 중 오류: {type(e).__name__}: {e}")
+            break
+    save(STATE, state)
+    return state
 
 
 if __name__ == "__main__":
