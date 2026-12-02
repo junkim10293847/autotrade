@@ -365,6 +365,11 @@ def make(plan, state, kis):
             return None
         try:
             ic = daily(kis, INDEX_PROXY)
+            today_idx = (ic[0] / ic[1] - 1) * 100 if len(ic) > 1 else 0
+            down_trend = minfo.get("vs20", 0) < 0 and minfo.get("wk5", 0) <= -3      # 하락 추세: 20일선 아래 + 5일 -3% 이하
+            down_today = today_idx <= -1.0 and fading(INDEX_PROXY, ic[0])           # 오늘 급락: -1% 이하 + 시가 아래로 밀림
+            if plan.get("use_inverse", True) and (down_trend or down_today):
+                return inverse_plan(plan, kis, minfo, "하락 추세" if down_trend else f"오늘 지수 {today_idx:+.1f}% 밀림")
             if ic and fading(INDEX_PROXY, ic[0]):
                 t = TODAY.get(INDEX_PROXY, {})
                 bot.log(f"시장 밀림 · 코스피200이 시가({t.get('open', 0):,.0f}) 아래거나 장중 고가 대비 -3% 넘게 밀려 새 매수 쉬어감")
@@ -517,6 +522,39 @@ def make(plan, state, kis):
         "note": f"{'상승장 · 주도주 위주' if mode == 'up' else '조정장 · 눌림목 위주'} · {'우량주+거래대금 상위' if plan.get('universe_mode') == 'wide' else '우량주'} {len(universe)}개 중 안정 {len(core)} · 공격 {len(att)}종목 (공격 비중 {round(ratio * 100)}%)",
         "regime": mode, "regime_info": minfo,
         "stocks": stocks,
+    }
+
+
+INVERSE = {"code": "114800", "name": "KODEX 인버스"}  # 코스피200이 1% 빠지면 약 1% 오르는 ETF (레버리지 없음)
+
+
+def inverse_plan(plan, kis, minfo, why):
+    """하락장 대응: 지수가 빠지는 장에서는 종목 대신 인버스 ETF를 사서 하락에서도 수익을 노린다.
+    한도의 절반만 쓰고(기본), 같은 빠른 익절·손절·수익 지키기 규칙을 적용한다"""
+    inv = plan.get("inverse") or INVERSE
+    c = daily(kis, inv["code"])
+    if not c:
+        return None
+    if len(c) > 1 and (c[0] / c[1] - 1) * 100 >= 3:
+        print("인버스가 이미 오늘 +3% 넘게 올라 추격하지 않음")
+        return None
+    cap = float(plan.get("max_total_krw", 2000000))
+    budget = int(cap * float(plan.get("inverse_ratio", 0.5)) // 10000 * 10000)
+    rules = {"stop_loss_pct": -2.5, "half_at": 2, "take_profit_pct": 3, "trail_pct": 1, "tp_mode": "trail",
+             "lock_at": 1.5, "lock_floor": 0.3, **(plan.get("inverse_rules") or {})}
+    bot.log(f"하락장 대응 · {why} → {inv['name']} 매수 계획 (한도의 {round(budget / cap * 100)}%)")
+    return {
+        "created": bot.now().isoformat(timespec="minutes"),
+        "note": f"하락장 대응 · {why} · 종목 대신 {inv['name']}",
+        "regime": "down", "regime_info": minfo,
+        "stocks": [{"code": inv["code"], "name": inv["name"], "budget_krw": budget,
+                    "max_buy_price": bot.round_up_tick(c[0] * 1.005), "style": "hedge",
+                    "why": f"하락장 대응 · {why} · 지수가 빠지면 오르는 ETF", "rules": rules,
+                    "reasons": [f"하락장 대응: {why}. 지수가 빠지는 장에서는 개별 종목을 사도 같이 빠지기 쉬워, "
+                                "코스피200과 반대로 움직이는 ETF로 하락에서 수익을 노립니다.",
+                                "레버리지 없는 1배 상품이고, 한도의 절반만 씁니다. 손절 -2.5%, +2%에서 절반 익절, "
+                                "+1.5%를 찍으면 +0.3% 아래로는 내주지 않습니다.",
+                                "주의: 지수가 반등하면 손실이 나므로 빠르게 손절합니다."]}],
     }
 
 
