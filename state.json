@@ -27,6 +27,24 @@
       "requested_qty": 28,
       "requested_krw": 656600.0,
       "last_order_date": "2026-11-30T13:47+09:00"
+    },
+    "043260": {
+      "date": "2026-12-02T10:26+09:00",
+      "qty": 0,
+      "krw": 0,
+      "pending": true,
+      "requested_qty": 24,
+      "requested_krw": 639600.0,
+      "last_order_date": "2026-12-02T10:26+09:00"
+    },
+    "178320": {
+      "date": "2026-12-02T10:26+09:00",
+      "qty": 0,
+      "krw": 0,
+      "pending": true,
+      "requested_qty": 17,
+      "requested_krw": 628150.0,
+      "last_order_date": "2026-12-02T10:26+09:00"
     }
   },
   "trades": [
@@ -103,7 +121,7 @@
     {
       "code": "028050",
       "name": "삼성E&A",
-      "date": "2026-12-02T10:20+09:00",
+      "date": "2026-12-02T10:14+09:00",
       "side": "sell",
       "qty": 10,
       "price": 61800.0,
@@ -117,7 +135,7 @@
     {
       "code": "302440",
       "name": "SK바이오사이언스",
-      "date": "2026-12-02T10:20+09:00",
+      "date": "2026-12-02T10:14+09:00",
       "side": "sell",
       "qty": 16,
       "price": 39200.0,
@@ -131,7 +149,7 @@
     {
       "code": "323410",
       "name": "카카오뱅크",
-      "date": "2026-12-02T10:20+09:00",
+      "date": "2026-12-02T10:14+09:00",
       "side": "sell",
       "qty": 28,
       "price": 22985.7143,
@@ -161,7 +179,7 @@
       "days": null,
       "order_rate": -5.59,
       "status": "filled",
-      "last_seen": "2026-12-02T10:20+09:00"
+      "last_seen": "2026-12-02T10:26+09:00"
     },
     "20261130:0000024744": {
       "order_no": "0000024744",
@@ -180,7 +198,7 @@
       "days": null,
       "order_rate": -5.25,
       "status": "filled",
-      "last_seen": "2026-12-02T10:20+09:00"
+      "last_seen": "2026-12-02T10:26+09:00"
     },
     "20261130:0000024752": {
       "order_no": "0000024752",
@@ -199,7 +217,7 @@
       "days": null,
       "order_rate": 2.32,
       "status": "filled",
-      "last_seen": "2026-12-02T10:20+09:00"
+      "last_seen": "2026-12-02T10:26+09:00"
     },
     "20261130:0000024757": {
       "order_no": "0000024757",
@@ -218,7 +236,7 @@
       "days": null,
       "order_rate": 6.84,
       "status": "filled",
-      "last_seen": "2026-12-02T10:20+09:00"
+      "last_seen": "2026-12-02T10:26+09:00"
     },
     "20261130:0000024762": {
       "order_no": "0000024762",
@@ -237,7 +255,7 @@
       "days": null,
       "order_rate": 13.48,
       "status": "filled",
-      "last_seen": "2026-12-02T10:20+09:00"
+      "last_seen": "2026-12-02T10:26+09:00"
     },
     "20261130:0000025095": {
       "order_no": "0000025095",
@@ -256,7 +274,7 @@
       "days": null,
       "order_rate": null,
       "status": "filled",
-      "last_seen": "2026-12-02T10:20+09:00"
+      "last_seen": "2026-12-02T10:26+09:00"
     },
     "20261130:0000025100": {
       "order_no": "0000025100",
@@ -275,7 +293,7 @@
       "days": null,
       "order_rate": null,
       "status": "filled",
-      "last_seen": "2026-12-02T10:20+09:00"
+      "last_seen": "2026-12-02T10:26+09:00"
     },
     "20261130:0000025106": {
       "order_no": "0000025106",
@@ -294,7 +312,7 @@
       "days": null,
       "order_rate": null,
       "status": "filled",
-      "last_seen": "2026-12-02T10:20+09:00"
+      "last_seen": "2026-12-02T10:26+09:00"
     },
     "20261202:0000015583": {
       "order_no": "0000015583",
@@ -313,7 +331,7 @@
       "days": 2,
       "order_rate": 1.64,
       "status": "filled",
-      "last_seen": "2026-12-02T10:20+09:00"
+      "last_seen": "2026-12-02T10:26+09:00"
     },
     "20261202:0000015591": {
       "order_no": "0000015591",
@@ -332,7 +350,7 @@
       "days": 2,
       "order_rate": -2.24,
       "status": "filled",
-      "last_seen": "2026-12-02T10:20+09:00"
+      "last_seen": "2026-12-02T10:26+09:00"
     },
     "20261202:0000015597": {
       "order_no": "0000015597",
@@ -351,24 +369,77 @@
       "days": 2,
       "order_rate": -0.65,
       "status": "filled",
-      "last_seen": "2026-12-02T10:20+09:00"
+      "last_seen": "2026-12-02T10:26+09:00"
+    },
+    "20261202:0000017032": {
+      "order_no": "0000017032",
+      "branch": "00950",
+      "side": "buy",
+      "code": "043260",
+      "name": "성호전자",
+      "ordered_qty": 24,
+      "limit_price": 26650.0,
+      "filled_qty": 0,
+      "filled_amount": 0,
+      "remaining_qty": 24,
+      "created": "2026-12-02T10:26+09:00",
+      "reason": null,
+      "unit_cost": 0.0,
+      "days": null,
+      "order_rate": null,
+      "status": "accepted",
+      "last_seen": null
+    },
+    "20261202:0000017043": {
+      "order_no": "0000017043",
+      "branch": "00950",
+      "side": "buy",
+      "code": "178320",
+      "name": "서진시스템",
+      "ordered_qty": 17,
+      "limit_price": 36950.0,
+      "filled_qty": 0,
+      "filled_amount": 0,
+      "remaining_qty": 17,
+      "created": "2026-12-02T10:26+09:00",
+      "reason": null,
+      "unit_cost": 0.0,
+      "days": null,
+      "order_rate": null,
+      "status": "accepted",
+      "last_seen": null
     }
   },
   "watch": {
     "028050": {
       "price": 61700,
-      "checked": "2026-12-02T10:20+09:00",
+      "checked": "2026-12-02T10:26+09:00",
       "state": "done"
     },
     "302440": {
-      "price": 39050,
-      "checked": "2026-12-02T10:20+09:00",
+      "price": 39100,
+      "checked": "2026-12-02T10:26+09:00",
       "state": "done"
     },
     "323410": {
-      "price": 22950,
-      "checked": "2026-12-02T10:20+09:00",
+      "price": 23050,
+      "checked": "2026-12-02T10:26+09:00",
       "state": "done"
+    },
+    "043260": {
+      "price": 26050,
+      "checked": "2026-12-02T10:26+09:00",
+      "state": "ordered"
+    },
+    "178320": {
+      "price": 36300,
+      "checked": "2026-12-02T10:26+09:00",
+      "state": "ordered"
+    },
+    "071050": {
+      "price": 161500,
+      "checked": "2026-12-02T10:26+09:00",
+      "state": "failed"
     }
   },
   "peaks": {},
@@ -396,12 +467,25 @@
       "date": "2026-11-30T13:47+09:00",
       "order_no": "0000025106",
       "qty": 28
+    },
+    "2026-12-02T01:26:32.245382Z:043260": {
+      "date": "2026-12-02T10:26+09:00",
+      "order_no": "0000017032",
+      "qty": 24
+    },
+    "2026-12-02T01:26:32.245382Z:178320": {
+      "date": "2026-12-02T10:26+09:00",
+      "order_no": "0000017043",
+      "qty": 17
     }
   },
   "style_of": {
     "028050": "공격",
     "302440": "주도주",
-    "323410": "주도주"
+    "323410": "주도주",
+    "043260": "공격",
+    "178320": "공격",
+    "071050": "공격"
   },
   "sell_orders": {},
   "topups": {},
