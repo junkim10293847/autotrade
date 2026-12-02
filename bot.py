@@ -1387,6 +1387,19 @@ def main():
         print("일시정지 상태 — 종료")
         return
     state = load(STATE, {})
+    try:  # 봇 버전이 예전으로 돌아갔는지 감시 (앱의 오래된 화면이 예전 봇을 설치하는 경우)
+        ver = int(open("version.txt").read().strip())
+        top = int(state.get("max_version", 0))
+        if ver < top:
+            if state.get("downgrade_alert") != f"{ver}<{top}":
+                state["downgrade_alert"] = f"{ver}<{top}"
+                log(f"**경고** 봇이 예전 버전(v{ver})으로 바뀌었습니다 · 최신 v{top} · 앱을 새로고침해 주세요")
+                notify("봇 버전 경고", f"v{ver}로 되돌아감 (최신 v{top}) · 앱 새로고침 필요")
+        else:
+            state["max_version"] = ver
+            state.pop("downgrade_alert", None)
+    except Exception:
+        pass
     apply_compound(plan, state)
     mode = plan.get("mode", "demo")
     if state and state.get("mode", "demo") != mode:
