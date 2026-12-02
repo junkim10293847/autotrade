@@ -1117,20 +1117,10 @@ def auto_pilot(plan, state, kis, cap):
         notify("자동 컨펌 · 매수 시작", names)
         return
     invested = sum(h["avg"] * h["qty"] for h in held.values())
-    pk = str(plan.get("confirmed_at") or plan.get("created") or "legacy")
-    tried = state.get("plan_buy_attempts", {})
-    # 아직 한 번도 안 산 계획 종목만 '대기'로 본다 (이미 사고 판 종목은 대기가 아님)
-    waiting = [s for s in plan.get("stocks", []) if s["code"] not in held and f"{pk}:{s['code']}" not in tried]
-    if plan.get("selection") == "momentum":
-        # 모멘텀: 움직이는 종목은 그때그때 나오므로 하루 한 번이 아니라 30분마다 다시 찾는다
-        last = str(state.get("auto_plan_at", ""))
-        due = not last or (now() - datetime.fromisoformat(last)).total_seconds() >= 1800
-    else:
-        due = state.get("auto_plan_day") != today
-    if cap - invested >= cap * float(plan.get("auto_idle_ratio", 0.15)) and not waiting and due \
+    waiting = [s for s in plan.get("stocks", []) if s["code"] not in held]
+    if cap - invested >= cap * float(plan.get("auto_idle_ratio", 0.15)) and not waiting and state.get("auto_plan_day") != today \
             and now().strftime("%H:%M") < "14:30" and not state.get("need_plan"):
         state["auto_plan_day"] = today
-        state["auto_plan_at"] = now().isoformat(timespec="minutes")
         state["need_plan"] = {"since": now().isoformat(timespec="minutes"), "sold": [], "note": "자동 운용 · 놀고 있는 돈"}
         log(f"자동 운용 · 투자 가능액 {won(cap - invested)} → 새 추천 요청")
 
