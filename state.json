@@ -30,21 +30,30 @@
     },
     "043260": {
       "date": "2026-12-02T10:26+09:00",
-      "qty": 0,
-      "krw": 0,
-      "pending": true,
+      "qty": 24,
+      "krw": 625200.0,
+      "pending": false,
       "requested_qty": 24,
       "requested_krw": 639600.0,
       "last_order_date": "2026-12-02T10:26+09:00"
     },
     "178320": {
       "date": "2026-12-02T10:26+09:00",
-      "qty": 0,
-      "krw": 0,
-      "pending": true,
+      "qty": 17,
+      "krw": 617100.0,
+      "pending": false,
       "requested_qty": 17,
       "requested_krw": 628150.0,
       "last_order_date": "2026-12-02T10:26+09:00"
+    },
+    "071050": {
+      "date": "2026-12-02T10:30+09:00",
+      "qty": 0,
+      "krw": 0,
+      "pending": true,
+      "requested_qty": 4,
+      "requested_krw": 654000.0,
+      "last_order_date": "2026-12-02T10:30+09:00"
     }
   },
   "trades": [
@@ -179,7 +188,7 @@
       "days": null,
       "order_rate": -5.59,
       "status": "filled",
-      "last_seen": "2026-12-02T10:26+09:00"
+      "last_seen": "2026-12-02T10:30+09:00"
     },
     "20261130:0000024744": {
       "order_no": "0000024744",
@@ -198,7 +207,7 @@
       "days": null,
       "order_rate": -5.25,
       "status": "filled",
-      "last_seen": "2026-12-02T10:26+09:00"
+      "last_seen": "2026-12-02T10:30+09:00"
     },
     "20261130:0000024752": {
       "order_no": "0000024752",
@@ -217,7 +226,7 @@
       "days": null,
       "order_rate": 2.32,
       "status": "filled",
-      "last_seen": "2026-12-02T10:26+09:00"
+      "last_seen": "2026-12-02T10:30+09:00"
     },
     "20261130:0000024757": {
       "order_no": "0000024757",
@@ -236,7 +245,7 @@
       "days": null,
       "order_rate": 6.84,
       "status": "filled",
-      "last_seen": "2026-12-02T10:26+09:00"
+      "last_seen": "2026-12-02T10:30+09:00"
     },
     "20261130:0000024762": {
       "order_no": "0000024762",
@@ -255,7 +264,7 @@
       "days": null,
       "order_rate": 13.48,
       "status": "filled",
-      "last_seen": "2026-12-02T10:26+09:00"
+      "last_seen": "2026-12-02T10:30+09:00"
     },
     "20261130:0000025095": {
       "order_no": "0000025095",
@@ -274,7 +283,7 @@
       "days": null,
       "order_rate": null,
       "status": "filled",
-      "last_seen": "2026-12-02T10:26+09:00"
+      "last_seen": "2026-12-02T10:30+09:00"
     },
     "20261130:0000025100": {
       "order_no": "0000025100",
@@ -293,7 +302,7 @@
       "days": null,
       "order_rate": null,
       "status": "filled",
-      "last_seen": "2026-12-02T10:26+09:00"
+      "last_seen": "2026-12-02T10:30+09:00"
     },
     "20261130:0000025106": {
       "order_no": "0000025106",
@@ -312,7 +321,7 @@
       "days": null,
       "order_rate": null,
       "status": "filled",
-      "last_seen": "2026-12-02T10:26+09:00"
+      "last_seen": "2026-12-02T10:30+09:00"
     },
     "20261202:0000015583": {
       "order_no": "0000015583",
@@ -331,7 +340,7 @@
       "days": 2,
       "order_rate": 1.64,
       "status": "filled",
-      "last_seen": "2026-12-02T10:26+09:00"
+      "last_seen": "2026-12-02T10:30+09:00"
     },
     "20261202:0000015591": {
       "order_no": "0000015591",
@@ -350,7 +359,7 @@
       "days": 2,
       "order_rate": -2.24,
       "status": "filled",
-      "last_seen": "2026-12-02T10:26+09:00"
+      "last_seen": "2026-12-02T10:30+09:00"
     },
     "20261202:0000015597": {
       "order_no": "0000015597",
@@ -369,7 +378,7 @@
       "days": 2,
       "order_rate": -0.65,
       "status": "filled",
-      "last_seen": "2026-12-02T10:26+09:00"
+      "last_seen": "2026-12-02T10:30+09:00"
     },
     "20261202:0000017032": {
       "order_no": "0000017032",
@@ -379,16 +388,16 @@
       "name": "성호전자",
       "ordered_qty": 24,
       "limit_price": 26650.0,
-      "filled_qty": 0,
-      "filled_amount": 0,
-      "remaining_qty": 24,
+      "filled_qty": 24,
+      "filled_amount": 625200.0,
+      "remaining_qty": 0,
       "created": "2026-12-02T10:26+09:00",
       "reason": null,
       "unit_cost": 0.0,
       "days": null,
       "order_rate": null,
-      "status": "accepted",
-      "last_seen": null
+      "status": "filled",
+      "last_seen": "2026-12-02T10:30+09:00"
     },
     "20261202:0000017043": {
       "order_no": "0000017043",
@@ -398,10 +407,29 @@
       "name": "서진시스템",
       "ordered_qty": 17,
       "limit_price": 36950.0,
+      "filled_qty": 17,
+      "filled_amount": 617100.0,
+      "remaining_qty": 0,
+      "created": "2026-12-02T10:26+09:00",
+      "reason": null,
+      "unit_cost": 0.0,
+      "days": null,
+      "order_rate": null,
+      "status": "filled",
+      "last_seen": "2026-12-02T10:30+09:00"
+    },
+    "20261202:0000017721": {
+      "order_no": "0000017721",
+      "branch": "00950",
+      "side": "buy",
+      "code": "071050",
+      "name": "한국금융지주",
+      "ordered_qty": 4,
+      "limit_price": 163500.0,
       "filled_qty": 0,
       "filled_amount": 0,
-      "remaining_qty": 17,
-      "created": "2026-12-02T10:26+09:00",
+      "remaining_qty": 4,
+      "created": "2026-12-02T10:30+09:00",
       "reason": null,
       "unit_cost": 0.0,
       "days": null,
@@ -428,18 +456,18 @@
     },
     "043260": {
       "price": 26050,
-      "checked": "2026-12-02T10:26+09:00",
-      "state": "ordered"
+      "checked": "2026-12-02T10:30+09:00",
+      "state": "done"
     },
     "178320": {
       "price": 36300,
-      "checked": "2026-12-02T10:26+09:00",
-      "state": "ordered"
+      "checked": "2026-12-02T10:30+09:00",
+      "state": "done"
     },
     "071050": {
-      "price": 161500,
-      "checked": "2026-12-02T10:26+09:00",
-      "state": "failed"
+      "price": 161600,
+      "checked": "2026-12-02T10:30+09:00",
+      "state": "ordered"
     }
   },
   "peaks": {},
@@ -477,6 +505,11 @@
       "date": "2026-12-02T10:26+09:00",
       "order_no": "0000017043",
       "qty": 17
+    },
+    "2026-12-02T01:26:32.245382Z:071050": {
+      "date": "2026-12-02T10:30+09:00",
+      "order_no": "0000017721",
+      "qty": 4
     }
   },
   "style_of": {
@@ -488,6 +521,9 @@
     "071050": "공격"
   },
   "sell_orders": {},
-  "topups": {},
+  "topups": {
+    "043260": "2026-12-02",
+    "178320": "2026-12-02"
+  },
   "half_done": {}
 }
