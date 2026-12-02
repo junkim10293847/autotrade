@@ -605,6 +605,14 @@ def run(plan, state, kis):
             cut = f"손절 {h['rate']:+.1f}%"
         elif days is not None and days >= hold_days:
             cut = f"{hold_days}일 경과 정리 {h['rate']:+.1f}%"
+        elif d and plan.get("stall_days") and now().hour >= 14 and code not in peaks \
+                and code not in state.get("half_done", {}):
+            # 횡보 정리: 산 뒤 N거래일이 지나도 +stall_pct% 미만이면 움직이지 않는 종목으로 보고 팔아 돈을 돌린다
+            bd = datetime.fromisoformat(d).date()
+            tdays = sum(1 for i in range(1, (now().date() - bd).days + 1)
+                        if (bd + timedelta(days=i)).weekday() < 5)
+            if tdays >= int(plan["stall_days"]) and h["rate"] < float(plan.get("stall_pct", 2)):
+                cut = f"횡보 정리 {tdays}거래일 {h['rate']:+.1f}%"
         if cut and cut.startswith("손절") and str(plan.get("stop_hold_until", "")) >= now().date().isoformat():
             # 급락장 손절 보류: 앱에서 정한 날까지 손절 매도를 하지 않고 지켜본다 (익절은 그대로)
             held_log = state.setdefault("stop_hold_logged", {})

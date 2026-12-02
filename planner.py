@@ -315,6 +315,12 @@ def make(plan, state, kis):
             continue  # 급락일 제외: 오늘 -5% 이하로 떨어진 종목은 떨어지는 칼날이라 제외
         if avg_value(code) < float(plan.get("min_value_krw", 10_000_000_000)):
             continue  # 거래대금 하한: 최근 20일 하루 평균 100억 원 미만은 힘이 약해 제외
+        if plan.get("need_move", True) and len(closes) > 21:
+            moves = [abs(closes[i] / closes[i + 1] - 1) for i in range(20)]
+            if sum(moves) / 20 < float(plan.get("min_move_pct", 1.8)) / 100:
+                continue  # 움직임 조건: 최근 20일 하루 평균 변동폭이 1.8% 미만이면 3~4일 안에 움직이기 어려워 제외
+            if avg_value(code, 5) < avg_value(code, 20):
+                continue  # 돈이 들어오는 중: 최근 5일 거래대금이 20일 평균보다 적으면 관심이 식는 중이라 제외
         s = score(closes)
         if mode == "up":
             # 상승장: 안정 후보는 주도주에서, 공격 후보(변동성 큰 종목)는 그대로

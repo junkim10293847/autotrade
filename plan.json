@@ -236,5 +236,9 @@
     "start": "2026-11-30",
     "goal_pct": 50,
     "note": "12월 공격 모의 · 목표 +50% (도전 목표)"
-  }
+  },
+  "stall_days": 4,
+  "stall_pct": 2,
+  "need_move": true,
+  "min_move_pct": 1.8
 }
