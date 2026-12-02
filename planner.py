@@ -168,10 +168,24 @@ def daily(kis, code):
                              "FID_PERIOD_DIV_CODE": "D", "FID_ORG_ADJ_PRC": "0"})
     rows = [x for x in r.json().get("output2", []) or [] if x.get("stck_clpr")]
     VALUES[code] = [float(x.get("acml_tr_pbmn") or 0) for x in rows]  # 하루 거래대금(원), 최신이 앞
+    if rows and str(rows[0].get("stck_bsop_date")) == end.strftime("%Y%m%d"):
+        TODAY[code] = {"open": float(rows[0].get("stck_oprc") or 0), "high": float(rows[0].get("stck_hgpr") or 0)}
+    else:
+        TODAY.pop(code, None)
     return [float(x["stck_clpr"]) for x in rows]  # 최신이 앞
 
 
 VALUES = {}
+TODAY = {}  # 장중이면 오늘 시가·고가
+
+
+def fading(code, close):
+    """장중 밀리는 중인가: 지금 값이 오늘 시가 아래이거나 오늘 고가보다 3% 넘게 밀렸으면 True
+    (아침에 반짝 오르고 밀리는 종목을 사지 않기 위해)"""
+    t = TODAY.get(code)
+    if not t or not t["open"] or not t["high"]:
+        return False
+    return close < t["open"] or close < t["high"] * 0.97
 
 
 def avg_value(code, n=20):
@@ -313,6 +327,8 @@ def make(plan, state, kis):
             continue  # 추격 금지: 오늘 +7% 넘게 오른 종목은 고점에 살 위험이 커서 제외
         if len(closes) > 1 and closes[0] / closes[1] - 1 <= -0.05:
             continue  # 급락일 제외: 오늘 -5% 이하로 떨어진 종목은 떨어지는 칼날이라 제외
+        if plan.get("no_fade", True) and fading(code, closes[0]):
+            continue  # 장중 밀림 제외: 시가 아래거나 고가 대비 -3% 넘게 밀린 종목은 그날 힘이 빠진 것이라 제외
         if avg_value(code) < float(plan.get("min_value_krw", 10_000_000_000)):
             continue  # 거래대금 하한: 최근 20일 하루 평균 100억 원 미만은 힘이 약해 제외
         if plan.get("need_move", True) and len(closes) > 21:
