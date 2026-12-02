@@ -97,7 +97,7 @@ def regime(kis):
     return ("up" if up else "down"), info
 
 
-def lead_score(closes, mkt_m20):
+def lead_score(closes, mkt_m20, mkt_wk5=None):
     """주도주 점수 (상승장용): 고점 근처에서 시장보다 강하게 오르는 우량주
     조건: 60일 고점 대비 -7% 이내, 종가 > 20일선 > 60일선, 20일 수익률 +5~+35%,
           20일선 대비 +12% 이하(너무 과열된 것 제외), 최근 5일 -5% 이상(꺾이는 중 아님), 하루 ±10% 급변 없음"""
@@ -116,6 +116,8 @@ def lead_score(closes, mkt_m20):
     rel = m20 - mkt_m20
     if rel <= 0:
         return None
+    if mkt_wk5 is not None and mkt_wk5 >= 3 and wk < mkt_wk5 * 0.7:
+        return None  # 반등장인데 최근 5일 시장 상승을 못 따라감 = 떨어질 때 덜 빠진 방어주일 뿐, 주도주가 아님
     return {"dd": round(dd, 1), "above60": round((c / ma60 - 1) * 100, 1), "close": c, "tier": "lead",
             "score": rel + 0.5 * wk - abs(vs20 - 5) * 0.3,
             "detail": {"close": round(c), "high60": round(high), "ma20": round(ma20), "ma60": round(ma60),
@@ -316,7 +318,7 @@ def make(plan, state, kis):
         s = score(closes)
         if mode == "up":
             # 상승장: 안정 후보는 주도주에서, 공격 후보(변동성 큰 종목)는 그대로
-            ld = lead_score(closes, minfo.get("m20", 0))
+            ld = lead_score(closes, minfo.get("m20", 0), minfo.get("wk5"))
             if s and s["tier"] == "attack":
                 cands.append({"code": code, "name": name, **s})
             elif ld:
@@ -410,7 +412,7 @@ def evaluate():
     for st in plan.get("stocks", []):
         c = daily(k, st["code"])
         print("보유", st["name"], st.get("style"), f"오늘 {(c[0] / c[1] - 1) * 100:+.1f}%", f"이틀 {(c[0] / c[2] - 1) * 100:+.1f}%",
-              "종가", c[0], "| 주도주", (lead_score(c, minfo.get("m20", 0)) or {}).get("detail"),
+              "종가", c[0], "| 주도주", (lead_score(c, minfo.get("m20", 0), minfo.get("wk5")) or {}).get("detail"),
               "| 기본", {x: y for x, y in (score(c) or {}).items() if x in ("tier", "score", "dd", "above60")})
         time.sleep(0.2)
     p = make(dict(plan, stocks=[], proposal=None), {}, k)
