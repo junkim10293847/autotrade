@@ -184,6 +184,7 @@ def daily(kis, code):
 
 VALUES = {}
 REJ = {}
+LOOSE = []  # 차선 모멘텀 후보 (엄격 후보가 모자라면 채움)
 RECLAIMED = set()  # 고가를 다시 넘은 종목 (이번 계획에서 장중 밀림 검사 면제)
 REBREAK = {}  # 재돌파 감시 목록 (장중 밀림으로 뺀 종목 중 오늘 오른 상태인 것)
 REJ_LIST = []  # 그림자 매매용: (코드, 이름, 가격, 탈락 사유)
@@ -295,13 +296,16 @@ def mom_score(code, closes):
     vr = v[0] / (avg * frac) if avg else 0
     ma20 = sum(closes[:20]) / 20
     top = 12 if (hot(code) or code in RECLAIMED) else 7  # 뜨거운 테마는 +12%까지 따라간다 (상한가 근처는 제외)
-    if not (2 <= day <= top and c > t["open"] and c >= t["high"] * 0.98 and vr >= 1.5 and c > ma20):
+    strict = 2 <= day <= top and c > t["open"] and c >= t["high"] * 0.98 and vr >= 1.5 and c > ma20
+    # 차선: 엄격한 조건엔 조금 못 미치지만 여전히 오르는 중인 종목 (돈을 놀리지 않기 위한 예비 후보)
+    loose = 1.5 <= day <= top and c > t["open"] and c >= t["high"] * 0.97 and vr >= 1.2 and c > ma20
+    if not (strict or loose):
         return None
     high = max(closes[:60]) if len(closes) >= 60 else max(closes)
     ma60 = sum(closes[:60]) / min(60, len(closes))
     return {"tier": "mom", "close": c, "dd": round((c / high - 1) * 100, 1), "above60": round((c / ma60 - 1) * 100, 1),
             "score": day * min(vr, 5) * (2 if (hot(code) or code in RECLAIMED) else 1), "day": round(day, 1), "vr": round(vr, 1),
-            "rebreak": code in RECLAIMED,
+            "rebreak": code in RECLAIMED, "loose": not strict,
             "theme": SECTOR.get(code) if hot(code) else None,
             "detail": {"close": round(c), "open": round(t["open"]), "high": round(t["high"]), "day": round(day, 1),
                        "vr": round(vr, 1), "ma20": round(ma20)}}
@@ -485,6 +489,10 @@ def make(plan, state, kis):
             if not m:
                 REJ["모멘텀 미달"] = REJ.get("모멘텀 미달", 0) + 1
                 REJ_LIST.append((code, name, closes[0] if closes else None, "모멘텀 미달"))
+            if m and m.get("loose"):
+                LOOSE.append({"code": code, "name": name, **m, "score": m["score"] * 0.5})
+                time.sleep(0.12)
+                continue
             if m:
                 cands.append({"code": code, "name": name, **m})
                 time.sleep(0.12)
@@ -501,6 +509,10 @@ def make(plan, state, kis):
         elif s:
             cands.append({"code": code, "name": name, **s})
         time.sleep(0.12)  # 조회 속도 제한
+    if plan.get("selection") == "momentum" and len([c for c in cands if c["tier"] == "mom"]) < 3 and LOOSE:
+        # 돈을 놀리지 않기: 엄격한 모멘텀 후보가 3개 미만이면 차선 후보로 채운다
+        cands += sorted(LOOSE, key=lambda x: -x["score"])[:3]
+        print("차선 모멘텀 후보로 채움", [c["name"] for c in LOOSE[:3]])
     cands.sort(key=lambda x: -x["score"])
     if plan.get("shadow", True) and bot.market_open():
         try:
@@ -574,11 +586,11 @@ def make(plan, state, kis):
         a = p["tier"] in ("attack", "mom")
         item = {"code": p["code"], "name": p["name"], "budget_krw": each_att if a else each_core,
                 "max_buy_price": bot.round_up_tick(p["close"] * 1.01), "style": "attack" if a else "core",
-                "why": (f"{'테마 ' + p['theme'] + ' 동반 급등 · ' if p.get('theme') else ''}{'고가 재돌파 · ' if p.get('rebreak') else ''}모멘텀 · 오늘 {p['day']:+.1f}%, 거래 속도 평소의 {p['vr']}배, 고가 근처"
+                "why": (f"{'테마 ' + p['theme'] + ' 동반 급등 · ' if p.get('theme') else ''}{'고가 재돌파 · ' if p.get('rebreak') else ''}{'차선 ' if p.get('loose') else ''}모멘텀 · 오늘 {p['day']:+.1f}%, 거래 속도 평소의 {p['vr']}배, 고가 근처"
                         if p["tier"] == "mom" else f"{label[p['tier']]} · 60일 고점 대비 {p['dd']}%, 60일선 {p['above60']:+}%"),
                 "reasons": reasons(p), "news": p.get("news"),
                 # 매매 일지용 선정 근거 수치 (나중에 어떤 조건이 수익을 냈는지 분석)
-                "features": {k: p.get(k) for k in ("tier", "score", "day", "vr", "dd", "above60", "theme", "rebreak") if p.get(k) is not None}
+                "features": {k: p.get(k) for k in ("tier", "score", "day", "vr", "dd", "above60", "theme", "rebreak", "loose") if p.get(k) is not None}
                             | {"value_avg20_eok": round(avg_value(p["code"]) / 1e8), "market": minfo,
                                "picked_at": bot.now().isoformat(timespec="minutes")}}
         if a:
@@ -679,7 +691,7 @@ def main():
         cap = float(plan.get("max_total_krw", 2000000))
         room = float((status.get("total") or {}).get("remaining", cap))
         sold = ", ".join(dict.fromkeys(need.get("sold", [])))
-        if room < cap / PICKS * 0.5:
+        if room < cap / PICKS * 0.4:
             bot.log(f"{sold} 정리 후 남은 투자 가능액 {bot.won(room)} · 한도가 부족해 새 계획은 만들지 않음")
             return
         bot.log((need.get("note") or f"{sold} 정리로") + f" 투자 가능액 {bot.won(room)} → 새 매수 계획 자동 작성")

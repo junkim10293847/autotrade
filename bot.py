@@ -489,7 +489,9 @@ def reconcile_fills(kis, state):
                     print("매매 일지 기록 실패", e)
                 notify(f"매도 체결 {order.get('name')}", f"{delta_qty}주 · 실현손익 {won(pnl)}")
                 # 교체 매도가 아니면(익절·손절·기간 정리) 한도가 생겼으므로 같은 실행 끝에 새 계획을 자동으로 만든다
-                if order.get("reason") != "교체" and not str(order.get("reason", "")).startswith(("청산", "절반")):
+                momentum = load(PLAN, {}).get("selection") == "momentum"
+                skip = ("청산",) if momentum else ("청산", "절반")  # 회전 운용: 절반 익절로 생긴 돈도 바로 다시 굴린다
+                if order.get("reason") != "교체" and not str(order.get("reason", "")).startswith(skip):
                     need = state.setdefault("need_plan", {"since": now().isoformat(timespec="minutes"), "sold": []})
                     need["sold"].append(order.get("name"))
             else:
@@ -886,10 +888,10 @@ def run(plan, state, kis):
         qty = int(budget // px)
         plan_budget = float(item.get("budget_krw", 0))
         slot = min(plan_budget, cap / 3) if plan_budget else cap / 3  # 한 종목 기본 몫(한도의 1/3)을 넘는 예산은 기준으로 쓰지 않는다
-        if code not in held_now and plan_budget and budget < slot * 0.5:
+        if code not in held_now and plan_budget and budget < slot * 0.4:
             # 남은 한도가 계획 예산의 절반도 안 되면 자투리 매수를 하지 않고, 보유 종목이 팔려 한도가 생길 때까지 기다린다
             if prev_state != "no_budget":
-                log(f"{name} 매수 보류 · 남은 투자 가능액 {won(available)} (한 종목 몫 {won(slot)}의 절반 미만) · 한도가 생기면 매수")
+                log(f"{name} 매수 보류 · 남은 투자 가능액 {won(available)} (한 종목 몫 {won(slot)}의 40% 미만) · 한도가 생기면 매수")
             watch[code] = {**watch.get(code, {}), "state": "no_budget", "room": round(available)}
             continue
         if qty < 1:
