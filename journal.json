@@ -247,6 +247,91 @@
     "lock_at": 2.5,
     "lock_floor": 0.5
    }
+  },
+  {
+   "id": "0000020456:3:31900",
+   "code": "006360",
+   "name": "GS건설",
+   "bought_at": "2026-12-03T09:40+09:00",
+   "sold_at": "2026-12-03T11:19+09:00",
+   "held_min": 99,
+   "buy_price": 30800.0,
+   "sell_price": 31900,
+   "qty": 3,
+   "pnl": 3300,
+   "rate": 3.57,
+   "max_rate": 3.57,
+   "reason": "절반 익절 +3.6%",
+   "style": "attack",
+   "why": "모멘텀 · 오늘 +5.6%, 거래 속도 평소의 4.1배, 고가 근처",
+   "features": {
+    "tier": "mom",
+    "score": 22.7895575893113,
+    "day": 5.6,
+    "vr": 4.1,
+    "dd": -20.1,
+    "above60": -1.2,
+    "value_avg20_eok": 349,
+    "market": {
+     "vs20": 6.6,
+     "wk5": 15.8,
+     "m20": 0.4,
+     "ma20_over_60": false
+    },
+    "picked_at": "2026-12-03T09:33+09:00"
+   },
+   "rules": {
+    "stop_loss_pct": -4,
+    "take_profit_pct": 4.5,
+    "trail_pct": 1.5,
+    "tp_mode": "trail",
+    "half_at": 3,
+    "lock_at": 2.5,
+    "lock_floor": 0.5
+   }
+  },
+  {
+   "id": "0000020672:5:23775",
+   "code": "001440",
+   "name": "대한전선",
+   "bought_at": "2026-12-03T09:40+09:00",
+   "sold_at": "2026-12-03T11:22+09:00",
+   "held_min": 102,
+   "buy_price": 21650.0,
+   "sell_price": 23775,
+   "qty": 5,
+   "pnl": 10625,
+   "rate": 9.82,
+   "max_rate": 11.55,
+   "reason": "추적 익절 (최고 +11.5% → +9.5%)",
+   "style": "attack",
+   "why": "테마 전기·전자 동반 급등 · 모멘텀 · 오늘 +10.4%, 거래 속도 평소의 17.9배, 고가 근처",
+   "features": {
+    "tier": "mom",
+    "score": 103.70370370370364,
+    "day": 10.4,
+    "vr": 17.9,
+    "dd": -29.6,
+    "above60": -4.4,
+    "theme": "전기·전자",
+    "value_avg20_eok": 318,
+    "market": {
+     "vs20": 6.6,
+     "wk5": 15.8,
+     "m20": 0.4,
+     "ma20_over_60": false
+    },
+    "picked_at": "2026-12-03T09:33+09:00"
+   },
+   "rules": {
+    "stop_loss_pct": -4,
+    "take_profit_pct": 4.5,
+    "trail_pct": 1.5,
+    "tp_mode": "trail",
+    "half_at": 3,
+    "lock_at": 2.5,
+    "lock_floor": 0.5
+   }
   }
  ],
  "lessons": [
