@@ -161,6 +161,49 @@
     "lock_at": 2.5,
     "lock_floor": 0.5
    }
+  },
+  {
+   "id": "0000016982:8:22300",
+   "code": "001440",
+   "name": "대한전선",
+   "bought_at": "2026-12-03T09:40+09:00",
+   "sold_at": "2026-12-03T10:33+09:00",
+   "held_min": 53,
+   "buy_price": 21650.0,
+   "sell_price": 22300,
+   "qty": 8,
+   "pnl": 5200,
+   "rate": 3.0,
+   "max_rate": 3.0,
+   "reason": "절반 익절 +3.0%",
+   "style": "attack",
+   "why": "테마 전기·전자 동반 급등 · 모멘텀 · 오늘 +10.4%, 거래 속도 평소의 17.9배, 고가 근처",
+   "features": {
+    "tier": "mom",
+    "score": 103.70370370370364,
+    "day": 10.4,
+    "vr": 17.9,
+    "dd": -29.6,
+    "above60": -4.4,
+    "theme": "전기·전자",
+    "value_avg20_eok": 318,
+    "market": {
+     "vs20": 6.6,
+     "wk5": 15.8,
+     "m20": 0.4,
+     "ma20_over_60": false
+    },
+    "picked_at": "2026-12-03T09:33+09:00"
+   },
+   "rules": {
+    "stop_loss_pct": -4,
+    "take_profit_pct": 4.5,
+    "trail_pct": 1.5,
+    "tp_mode": "trail",
+    "half_at": 3,
+    "lock_at": 2.5,
+    "lock_floor": 0.5
+   }
   }
  ],
  "lessons": [
