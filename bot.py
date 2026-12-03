@@ -862,6 +862,19 @@ def run(plan, state, kis):
     # 남은 한도를 미매수 후보 수로 나눠 특정 종목 하나가 현금을 독점하지 않도록 한다.
     per_stock_room = min(cap / 3, available / max(1, len(eligible))) if eligible else 0
 
+    if plan.get("selection") == "momentum" and eligible:
+        ca = str(plan.get("confirmed_at") or "")
+        try:
+            cd = datetime.fromisoformat(ca.replace("Z", "+00:00")).astimezone(KST).date() if ca else None
+        except ValueError:
+            cd = None
+        if cd and cd != now().date():
+            # 모멘텀 계획은 그날 장중 흐름으로 고른 것이라 다음 날로 넘기지 않는다 (어제 가격으로 아침에 사는 일 방지)
+            if state.get("stale_plan_day") != now().date().isoformat():
+                state["stale_plan_day"] = now().date().isoformat()
+                log(f"어제({cd}) 고른 계획은 오늘 사지 않음 · 오늘 장중 흐름으로 새로 고름")
+            eligible = []
+            state["need_plan"] = state.get("need_plan") or {"since": now().isoformat(timespec="minutes"), "sold": [], "note": "새 날"}
     for item in eligible:
         code, name = item["code"], item.get("name", item["code"])
         if code in state.get("half_done", {}):
