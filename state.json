@@ -81,6 +81,15 @@
       "requested_qty": 13,
       "requested_krw": 404300.0,
       "last_order_date": "2026-12-03T09:40+09:00"
+    },
+    "203650": {
+      "date": "2026-12-03T13:20+09:00",
+      "qty": 0,
+      "krw": 0,
+      "pending": true,
+      "requested_qty": 184,
+      "requested_krw": 573160.0,
+      "last_order_date": "2026-12-03T13:20+09:00"
     }
   },
   "trades": [
@@ -241,29 +250,71 @@
     {
       "code": "001440",
       "name": "대한전선",
-      "date": "2026-12-03T10:46+09:00",
+      "date": "2026-12-03T10:33+09:00",
       "side": "sell",
-      "qty": 4,
-      "price": 22900.0,
-      "pnl": 5000,
+      "qty": 8,
+      "price": 22300.0,
+      "pnl": 5200,
       "days": 0,
-      "reason": "절반 익절 +5.8%",
+      "reason": "절반 익절 +3.0%",
       "estimated": false,
-      "order_no": "0000017985",
+      "order_no": "0000016982",
       "style": "테마 전기·전자 동반 급등"
     },
     {
       "code": "006360",
       "name": "GS건설",
-      "date": "2026-12-03T11:25+09:00",
+      "date": "2026-12-03T11:19+09:00",
       "side": "sell",
-      "qty": 6,
-      "price": 31733.3333,
-      "pnl": 5600,
+      "qty": 3,
+      "price": 31900.0,
+      "pnl": 3300,
       "days": 0,
-      "reason": "절반 익절 +3.1%",
+      "reason": "절반 익절 +3.6%",
       "estimated": false,
-      "order_no": "0000020118",
+      "order_no": "0000020456",
+      "style": "모멘텀"
+    },
+    {
+      "code": "001440",
+      "name": "대한전선",
+      "date": "2026-12-03T11:22+09:00",
+      "side": "sell",
+      "qty": 5,
+      "price": 23775.0,
+      "pnl": 10625,
+      "days": 0,
+      "reason": "추적 익절 (최고 +11.5% → +9.5%)",
+      "estimated": false,
+      "order_no": "0000020672",
+      "style": "테마 전기·전자 동반 급등"
+    },
+    {
+      "code": "071050",
+      "name": "한국금융지주",
+      "date": "2026-12-03T13:02+09:00",
+      "side": "sell",
+      "qty": 4,
+      "price": 160400.0,
+      "pnl": -4400,
+      "days": 1,
+      "reason": "횡보 정리 1거래일 -0.7%",
+      "estimated": false,
+      "order_no": "0000025268",
+      "style": "공격"
+    },
+    {
+      "code": "006360",
+      "name": "GS건설",
+      "date": "2026-12-03T13:21+09:00",
+      "side": "sell",
+      "qty": 4,
+      "price": 31800.0,
+      "pnl": 4000,
+      "days": 0,
+      "reason": "추적 익절 (최고 +4.9% → +3.1%)",
+      "estimated": false,
+      "order_no": "0000026477",
       "style": "모멘텀"
     }
   ],
@@ -285,7 +336,7 @@
       "days": null,
       "order_rate": -5.59,
       "status": "filled",
-      "last_seen": "2026-12-03T14:39+09:00"
+      "last_seen": "2026-12-03T14:50+09:00"
     },
     "20261130:0000024744": {
       "order_no": "0000024744",
@@ -304,7 +355,7 @@
       "days": null,
       "order_rate": -5.25,
       "status": "filled",
-      "last_seen": "2026-12-03T14:39+09:00"
+      "last_seen": "2026-12-03T14:50+09:00"
     },
     "20261130:0000024752": {
       "order_no": "0000024752",
@@ -323,7 +374,7 @@
       "days": null,
       "order_rate": 2.32,
       "status": "filled",
-      "last_seen": "2026-12-03T14:39+09:00"
+      "last_seen": "2026-12-03T14:50+09:00"
     },
     "20261130:0000024757": {
       "order_no": "0000024757",
@@ -342,7 +393,7 @@
       "days": null,
       "order_rate": 6.84,
       "status": "filled",
-      "last_seen": "2026-12-03T14:39+09:00"
+      "last_seen": "2026-12-03T14:50+09:00"
     },
     "20261130:0000024762": {
       "order_no": "0000024762",
@@ -361,7 +412,7 @@
       "days": null,
       "order_rate": 13.48,
       "status": "filled",
-      "last_seen": "2026-12-03T14:39+09:00"
+      "last_seen": "2026-12-03T14:50+09:00"
     },
     "20261130:0000025095": {
       "order_no": "0000025095",
@@ -380,7 +431,7 @@
       "days": null,
       "order_rate": null,
       "status": "filled",
-      "last_seen": "2026-12-03T14:39+09:00"
+      "last_seen": "2026-12-03T14:50+09:00"
     },
     "20261130:0000025100": {
       "order_no": "0000025100",
@@ -399,7 +450,7 @@
       "days": null,
       "order_rate": null,
       "status": "filled",
-      "last_seen": "2026-12-03T14:39+09:00"
+      "last_seen": "2026-12-03T14:50+09:00"
     },
     "20261130:0000025106": {
       "order_no": "0000025106",
@@ -418,7 +469,7 @@
       "days": null,
       "order_rate": null,
       "status": "filled",
-      "last_seen": "2026-12-03T14:39+09:00"
+      "last_seen": "2026-12-03T14:50+09:00"
     },
     "20261202:0000015583": {
       "order_no": "0000015583",
@@ -437,7 +488,7 @@
       "days": 2,
       "order_rate": 1.64,
       "status": "filled",
-      "last_seen": "2026-12-03T14:39+09:00"
+      "last_seen": "2026-12-03T14:50+09:00"
     },
     "20261202:0000015591": {
       "order_no": "0000015591",
@@ -456,7 +507,7 @@
       "days": 2,
       "order_rate": -2.24,
       "status": "filled",
-      "last_seen": "2026-12-03T14:39+09:00"
+      "last_seen": "2026-12-03T14:50+09:00"
     },
     "20261202:0000015597": {
       "order_no": "0000015597",
@@ -475,7 +526,7 @@
       "days": 2,
       "order_rate": -0.65,
       "status": "filled",
-      "last_seen": "2026-12-03T14:39+09:00"
+      "last_seen": "2026-12-03T14:50+09:00"
     },
     "20261202:0000017032": {
       "order_no": "0000017032",
@@ -494,7 +545,7 @@
       "days": null,
       "order_rate": null,
       "status": "filled",
-      "last_seen": "2026-12-03T14:39+09:00"
+      "last_seen": "2026-12-03T14:50+09:00"
     },
     "20261202:0000017043": {
       "order_no": "0000017043",
@@ -513,7 +564,7 @@
       "days": null,
       "order_rate": null,
       "status": "filled",
-      "last_seen": "2026-12-03T14:39+09:00"
+      "last_seen": "2026-12-03T14:50+09:00"
     },
     "20261202:0000017721": {
       "order_no": "0000017721",
@@ -532,7 +583,7 @@
       "days": null,
       "order_rate": null,
       "status": "filled",
-      "last_seen": "2026-12-03T14:39+09:00"
+      "last_seen": "2026-12-03T14:50+09:00"
     },
     "20261202:0000033933": {
       "order_no": "0000033933",
@@ -551,7 +602,7 @@
       "days": 0,
       "order_rate": -17.85,
       "status": "filled",
-      "last_seen": "2026-12-03T14:39+09:00"
+      "last_seen": "2026-12-03T14:50+09:00"
     },
     "20261203:0000001983": {
       "order_no": "0000001983",
@@ -570,7 +621,7 @@
       "days": 1,
       "order_rate": -5.79,
       "status": "filled",
-      "last_seen": "2026-12-03T14:39+09:00"
+      "last_seen": "2026-12-03T14:50+09:00"
     },
     "20261203:0000011857": {
       "order_no": "0000011857",
@@ -589,7 +640,7 @@
       "days": null,
       "order_rate": null,
       "status": "filled",
-      "last_seen": "2026-12-03T14:39+09:00"
+      "last_seen": "2026-12-03T14:50+09:00"
     },
     "20261203:0000011867": {
       "order_no": "0000011867",
@@ -608,7 +659,7 @@
       "days": null,
       "order_rate": null,
       "status": "filled",
-      "last_seen": "2026-12-03T14:39+09:00"
+      "last_seen": "2026-12-03T14:50+09:00"
     },
     "20261203:0000011878": {
       "order_no": "0000011878",
@@ -627,7 +678,7 @@
       "days": null,
       "order_rate": null,
       "status": "filled",
-      "last_seen": "2026-12-03T14:39+09:00"
+      "last_seen": "2026-12-03T14:50+09:00"
     },
     "20261203:0000016264": {
       "order_no": "0000016264",
@@ -646,45 +697,121 @@
       "days": 0,
       "order_rate": 3.03,
       "status": "filled",
-      "last_seen": "2026-12-03T14:39+09:00"
+      "last_seen": "2026-12-03T14:50+09:00"
     },
-    "20261203:0000017985": {
-      "order_no": "0000017985",
+    "20261203:0000016982": {
+      "order_no": "0000016982",
       "branch": "00950",
       "side": "sell",
       "code": "001440",
       "name": "대한전선",
-      "ordered_qty": 4,
+      "ordered_qty": 8,
       "limit_price": 0.0,
-      "filled_qty": 4,
-      "filled_amount": 91600.0,
+      "filled_qty": 8,
+      "filled_amount": 178400.0,
       "remaining_qty": 0,
-      "created": "2026-12-03T10:42+09:00",
-      "reason": "절반 익절 +5.8%",
+      "created": "2026-12-03T10:30+09:00",
+      "reason": "절반 익절 +3.0%",
       "unit_cost": 21650.0,
       "days": 0,
-      "order_rate": 5.77,
+      "order_rate": 3.0,
       "status": "filled",
-      "last_seen": "2026-12-03T14:39+09:00"
+      "last_seen": "2026-12-03T14:50+09:00"
     },
-    "20261203:0000020118": {
-      "order_no": "0000020118",
+    "20261203:0000020456": {
+      "order_no": "0000020456",
       "branch": "00950",
       "side": "sell",
       "code": "006360",
       "name": "GS건설",
-      "ordered_qty": 6,
+      "ordered_qty": 3,
       "limit_price": 0.0,
-      "filled_qty": 6,
-      "filled_amount": 190400.0,
+      "filled_qty": 3,
+      "filled_amount": 95700.0,
       "remaining_qty": 0,
-      "created": "2026-12-03T11:12+09:00",
-      "reason": "절반 익절 +3.1%",
+      "created": "2026-12-03T11:17+09:00",
+      "reason": "절반 익절 +3.6%",
+      "unit_cost": 30800.0,
+      "days": 0,
+      "order_rate": 3.57,
+      "status": "filled",
+      "last_seen": "2026-12-03T14:50+09:00"
+    },
+    "20261203:0000020672": {
+      "order_no": "0000020672",
+      "branch": "00950",
+      "side": "sell",
+      "code": "001440",
+      "name": "대한전선",
+      "ordered_qty": 5,
+      "limit_price": 0.0,
+      "filled_qty": 5,
+      "filled_amount": 118875.0,
+      "remaining_qty": 0,
+      "created": "2026-12-03T11:20+09:00",
+      "reason": "추적 익절 (최고 +11.5% → +9.5%)",
+      "unit_cost": 21650.0,
+      "days": 0,
+      "order_rate": 9.47,
+      "status": "filled",
+      "last_seen": "2026-12-03T14:50+09:00"
+    },
+    "20261203:0000025268": {
+      "order_no": "0000025268",
+      "branch": "00950",
+      "side": "sell",
+      "code": "071050",
+      "name": "한국금융지주",
+      "ordered_qty": 4,
+      "limit_price": 0.0,
+      "filled_qty": 4,
+      "filled_amount": 641600.0,
+      "remaining_qty": 0,
+      "created": "2026-12-03T13:01+09:00",
+      "reason": "횡보 정리 1거래일 -0.7%",
+      "unit_cost": 161500.0,
+      "days": 1,
+      "order_rate": -0.68,
+      "status": "filled",
+      "last_seen": "2026-12-03T14:50+09:00"
+    },
+    "20261203:0000026477": {
+      "order_no": "0000026477",
+      "branch": "00950",
+      "side": "sell",
+      "code": "006360",
+      "name": "GS건설",
+      "ordered_qty": 4,
+      "limit_price": 0.0,
+      "filled_qty": 4,
+      "filled_amount": 127200.0,
+      "remaining_qty": 0,
+      "created": "2026-12-03T13:19+09:00",
+      "reason": "추적 익절 (최고 +4.9% → +3.1%)",
       "unit_cost": 30800.0,
       "days": 0,
       "order_rate": 3.08,
       "status": "filled",
-      "last_seen": "2026-12-03T14:39+09:00"
+      "last_seen": "2026-12-03T14:50+09:00"
+    },
+    "20261203:0000026500": {
+      "order_no": "0000026500",
+      "branch": "00950",
+      "side": "buy",
+      "code": "203650",
+      "name": "드림시큐리티",
+      "ordered_qty": 184,
+      "limit_price": 3115.0,
+      "filled_qty": 0,
+      "filled_amount": 0,
+      "remaining_qty": 184,
+      "created": "2026-12-03T13:20+09:00",
+      "reason": null,
+      "unit_cost": 0.0,
+      "days": null,
+      "order_rate": null,
+      "status": "accepted",
+      "last_seen": null
     }
   },
   "watch": {
@@ -714,62 +841,56 @@
       "state": "done"
     },
     "071050": {
-      "price": 160700,
-      "checked": "2026-12-03T13:36+09:00",
+      "price": 160500,
+      "checked": "2026-12-03T13:19+09:00",
       "state": "done"
     },
     "001440": {
-      "price": 24050,
-      "checked": "2026-12-03T11:56+09:00",
+      "price": 24000,
+      "checked": "2026-12-03T11:39+09:00",
       "state": "no_budget",
-      "room": 941050
+      "room": 960175
     },
     "010120": {
       "price": 160000,
-      "checked": "2026-12-03T10:43+09:00",
+      "checked": "2026-12-03T10:30+09:00",
       "state": "done",
       "room": 1219450
     },
     "006360": {
-      "price": 31900,
-      "checked": "2026-12-03T13:36+09:00",
+      "price": 31700,
+      "checked": "2026-12-03T11:16+09:00",
       "state": "ordered",
       "room": 1219450
     },
     "066570": {
-      "price": 158000,
-      "checked": "2026-12-03T11:56+09:00",
+      "price": 157700,
+      "checked": "2026-12-03T11:39+09:00",
       "state": "no_budget",
-      "room": 941050
-    },
-    "403870": {
-      "price": 44500,
-      "checked": "2026-12-03T10:54+09:00",
-      "state": "no_budget",
-      "room": 555600
+      "room": 960175
     },
     "010140": {
-      "price": 16690,
-      "checked": "2026-12-03T13:36+09:00",
+      "price": 16560,
+      "checked": "2026-12-03T13:19+09:00",
       "state": "no_budget",
-      "room": 1729375
+      "room": 1601775
     },
     "203650": {
-      "price": 3430,
-      "checked": "2026-12-03T14:39+09:00",
+      "price": 3360,
+      "checked": "2026-12-03T14:51+09:00",
       "state": "ordered"
     },
     "069540": {
-      "price": 3870,
-      "checked": "2026-12-03T14:40+09:00",
+      "price": 3865,
+      "checked": "2026-12-03T14:51+09:00",
       "state": "above"
     }
   },
   "peaks": {
     "010120": {
-      "start": "2026-12-03T10:42+09:00",
-      "peak": 174750.0,
-      "line": 172129
+      "start": "2026-12-03T10:36+09:00",
+      "peak": 174100.0,
+      "line": 171488
     }
   },
   "manual_done": {},
@@ -833,23 +954,22 @@
       "order_no": "0000011878",
       "qty": 13
     },
-    "2026-12-03T01:47:12.684374Z:071050": {
-      "date": "2026-12-03T10:47+09:00",
-      "order_no": null,
-      "qty": 0,
-      "enough": true
-    },
     "2026-12-03T01:33:30.124514Z:071050": {
-      "date": "2026-12-03T11:05+09:00",
+      "date": "2026-12-03T10:33+09:00",
       "order_no": null,
       "qty": 0,
       "enough": true
     },
     "2026-12-03T02:39:59.598446Z:071050": {
-      "date": "2026-12-03T12:09+09:00",
+      "date": "2026-12-03T11:40+09:00",
       "order_no": null,
       "qty": 0,
       "enough": true
+    },
+    "2026-12-03T04:19:48.423832Z:203650": {
+      "date": "2026-12-03T13:20+09:00",
+      "order_no": "0000026500",
+      "qty": 184
     }
   },
   "style_of": {
@@ -863,7 +983,6 @@
     "010120": "테마 전기·전자 동반 급등",
     "006360": "모멘텀",
     "066570": "테마 전기·전자 동반 급등",
-    "403870": "모멘텀",
     "010140": "모멘텀",
     "203650": "테마 IT 서비스 동반 급등",
     "069540": "테마 전기·전자 동반 급등"
@@ -880,10 +999,10 @@
   },
   "max_version": 96,
   "maxrate": {
-    "010120": 9.18
+    "010120": 8.78
   },
   "news_exit": {},
-  "auto_plan_at": "2026-12-03T10:42+09:00",
+  "auto_plan_at": "2026-12-03T10:30+09:00",
   "entry": {
     "001440": {
       "at": "2026-12-03T09:40+09:00",
@@ -969,6 +1088,38 @@
           "ma20_over_60": false
         },
         "picked_at": "2026-12-03T09:33+09:00"
+      },
+      "rules": {
+        "stop_loss_pct": -4,
+        "take_profit_pct": 4.5,
+        "trail_pct": 1.5,
+        "tp_mode": "trail",
+        "half_at": 3,
+        "lock_at": 2.5,
+        "lock_floor": 0.5
+      }
+    },
+    "203650": {
+      "at": "2026-12-03T13:20+09:00",
+      "price": 3115,
+      "style": "attack",
+      "why": "테마 IT 서비스 동반 급등 · 모멘텀 · 오늘 +11.2%, 거래 속도 평소의 5.6배, 고가 근처",
+      "features": {
+        "tier": "mom",
+        "score": 111.91335740072205,
+        "day": 11.2,
+        "vr": 5.6,
+        "dd": -0.5,
+        "above60": 28.3,
+        "theme": "IT 서비스",
+        "value_avg20_eok": 124,
+        "market": {
+          "vs20": 8.9,
+          "wk5": 18.4,
+          "m20": 2.7,
+          "ma20_over_60": false
+        },
+        "picked_at": "2026-12-03T13:19+09:00"
       },
       "rules": {
         "stop_loss_pct": -4,
