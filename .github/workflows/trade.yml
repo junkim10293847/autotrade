@@ -19,6 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main  # 대기열에 있던 실행도 시작 시점의 최신 기록·코드로 (예전 기록으로 덮어쓰기 방지)
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

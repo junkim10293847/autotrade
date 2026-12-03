@@ -31,6 +31,22 @@ def show(ref, path):
     return r.stdout if r.returncode == 0 else None
 
 
+def merge_trades(mine, remote):
+    """state 는 이번 실행 것을 쓰되, 원격에만 있는 체결 기록(trades)은 잃지 않도록 합친다"""
+    try:
+        m, rm = json.loads(mine), json.loads(remote or "{}")
+    except Exception:
+        return mine
+    key = lambda t: (t.get("order_no"), t.get("side"), t.get("qty"), round(float(t.get("price") or 0)))
+    have = {key(t) for t in m.get("trades", [])}
+    extra = [t for t in rm.get("trades", []) if key(t) not in have]
+    if not extra:
+        return mine
+    m["trades"] = sorted(m.get("trades", []) + extra, key=lambda t: str(t.get("date", "")))
+    print("원격에만 있던 체결 기록 합침", len(extra))
+    return json.dumps(m, ensure_ascii=False, indent=2)
+
+
 def main():
     msg = sys.argv[1] if len(sys.argv) > 1 else "매매 기록"
     base = sh("git", "rev-parse", "HEAD").stdout.strip()          # 실행 시작 시점
@@ -41,7 +57,7 @@ def main():
         remote = {f: show("origin/main", f) for f in FILES}
         sh("git", "reset", "-q", "--hard", "origin/main")
         out = {}
-        out["state.json"] = mine["state.json"]
+        out["state.json"] = merge_trades(mine["state.json"], remote["state.json"])
         out["status.json"] = mine["status.json"]
         out["shadow.json"] = mine["shadow.json"]
         out["market.json"] = mine["market.json"] or remote["market.json"]

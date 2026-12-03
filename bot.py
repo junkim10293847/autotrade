@@ -870,6 +870,9 @@ def run(plan, state, kis):
         # 미리 주문: 현재가와 상관없이 지정가 매수 주문을 증권사에 걸어 둔다.
         # 현재가가 이미 지정가 이하면 즉시 체결, 아니면 가격이 닿는 순간 증권사가 체결한다.
         px = round_down_tick(float(item["max_buy_price"]))
+        if plan.get("selection") == "momentum" and px < price <= px * 1.03:
+            # 모멘텀은 오르는 종목이라 계획가 아래 지정가로는 안 사진다 → 계획가 +3% 이내면 지금 값(+0.3%)으로 바로 산다
+            px = round_up_tick(price * 1.003)
         budget = min(float(item.get("budget_krw", 0)), per_stock_room, available)
         if code in held_now:
             # 이미 보유한 종목은 새 계획 예산에서 보유 금액을 뺀 부족분만 산다
@@ -1045,6 +1048,9 @@ def _load_broker(kis):
                     and not str(r.get("orgn_odno") or "").strip("0 "):
                 _BROKER_BUYS.add(str(r.get("pdno")))
                 _BROKER_AMT[0] += max(_num(r, "tot_ccld_amt"), _num(r, "ord_qty") * _num(r, "ord_unpr"))
+            elif str(r.get("sll_buy_dvsn_cd")) == "01" and r.get("cncl_yn") != "Y":
+                # 오늘 판 금액은 빼고 본다 (팔고 다시 사는 회전 매수를 한도 초과로 막지 않도록)
+                _BROKER_AMT[0] -= _num(r, "tot_ccld_amt")
         _BROKER_OK[0] = True
     except Exception as e:
         log(f"당일 주문 조회 실패: {type(e).__name__}: {e}")
@@ -1147,7 +1153,7 @@ def safe_buy(kis, plan, code, qty, px, name="", manual=False):
     elif not manual and code in _BROKER_BUYS:
         why = "오늘 이미 같은 종목 매수 주문 있음"
     elif cap and _BROKER_AMT[0] + cost > cap * 1.02:
-        why = f"오늘 매수 합계 {won(_BROKER_AMT[0] + cost)}가 한도 {won(cap)} 초과"
+        why = f"오늘 순매수(산 금액-판 금액) {won(_BROKER_AMT[0] + cost)}가 한도 {won(cap)} 초과"
     else:
         cash = kis_cash(kis)
         if cash is None and real:
