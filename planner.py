@@ -184,6 +184,7 @@ def daily(kis, code):
 
 VALUES = {}
 REJ = {}
+DEFENSIVE = [False]  # 지수 밀림 중 → 역행 강세 종목만
 LOOSE = []  # 차선 모멘텀 후보 (엄격 후보가 모자라면 채움)
 RECLAIMED = set()  # 고가를 다시 넘은 종목 (이번 계획에서 장중 밀림 검사 면제)
 REBREAK = {}  # 재돌파 감시 목록 (장중 밀림으로 뺀 종목 중 오늘 오른 상태인 것)
@@ -297,15 +298,20 @@ def mom_score(code, closes):
     ma20 = sum(closes[:20]) / 20
     top = 12 if (hot(code) or code in RECLAIMED) else 7  # 뜨거운 테마는 +12%까지 따라간다 (상한가 근처는 제외)
     strict = 2 <= day <= top and c > t["open"] and c >= t["high"] * 0.98 and vr >= 1.5 and c > ma20
+    if DEFENSIVE[0]:
+        # 지수가 밀리는 날: +3% 이상, 고가 -1% 안쪽, 거래 속도 2배 이상인 종목만 (차선 후보 없음)
+        if not (3 <= day <= top and c > t["open"] and c >= t["high"] * 0.99 and vr >= 2 and c > ma20):
+            return None
+        strict = True
     # 차선: 엄격한 조건엔 조금 못 미치지만 여전히 오르는 중인 종목 (돈을 놀리지 않기 위한 예비 후보)
-    loose = 1.5 <= day <= top and c > t["open"] and c >= t["high"] * 0.97 and vr >= 1.2 and c > ma20
+    loose = not DEFENSIVE[0] and 1.5 <= day <= top and c > t["open"] and c >= t["high"] * 0.97 and vr >= 1.2 and c > ma20
     if not (strict or loose):
         return None
     high = max(closes[:60]) if len(closes) >= 60 else max(closes)
     ma60 = sum(closes[:60]) / min(60, len(closes))
     return {"tier": "mom", "close": c, "dd": round((c / high - 1) * 100, 1), "above60": round((c / ma60 - 1) * 100, 1),
             "score": day * min(vr, 5) * (2 if (hot(code) or code in RECLAIMED) else 1), "day": round(day, 1), "vr": round(vr, 1),
-            "rebreak": code in RECLAIMED, "loose": not strict,
+            "rebreak": code in RECLAIMED, "loose": not strict, "defensive": DEFENSIVE[0],
             "theme": SECTOR.get(code) if hot(code) else None,
             "detail": {"close": round(c), "open": round(t["open"]), "high": round(t["high"]), "day": round(day, 1),
                        "vr": round(vr, 1), "ma20": round(ma20)}}
@@ -421,8 +427,14 @@ def make(plan, state, kis):
                 return inverse_plan(plan, kis, minfo, "하락 추세" if down_trend else f"오늘 지수 {today_idx:+.1f}% 밀림")
             if ic and fading(INDEX_PROXY, ic[0]):
                 t = TODAY.get(INDEX_PROXY, {})
-                bot.log(f"시장 밀림 · 코스피200이 시가({t.get('open', 0):,.0f}) 아래거나 장중 고가 대비 -3% 넘게 밀려 새 매수 쉬어감")
-                return None
+                drop = (t.get("high", ic[0]) - ic[0]) / ic[1] * 100 if len(ic) > 1 else 0  # 장중 고점에서 밀린 폭(%p)
+                if plan.get("use_inverse", True) and drop >= 1.5 and today_idx <= 0.5:
+                    # 지수가 장중 고점에서 크게 밀리며 보합 아래로 → 밀리는 흐름을 인버스로 (한도의 30%, 짧게)
+                    return inverse_plan(dict(plan, inverse_ratio=plan.get("fade_inverse_ratio", 0.3)), kis, minfo,
+                                        f"지수 장중 고점 대비 -{drop:.1f}%p 밀림")
+                # 역행 강세: 지수가 밀려도 혼자 고점에서 버티는 종목만 산다 (더 엄격한 조건)
+                DEFENSIVE[0] = True
+                bot.log(f"시장 밀림 · 코스피200 장중 고점 대비 -{drop:.1f}%p → 지수와 반대로 버티는 역행 강세 종목만 찾음")
         except Exception as e:
             print("지수 장중 확인 실패", e)
     if plan.get("market_filter") and minfo and minfo.get("vs20", 0) < 0:
@@ -586,7 +598,7 @@ def make(plan, state, kis):
         a = p["tier"] in ("attack", "mom")
         item = {"code": p["code"], "name": p["name"], "budget_krw": each_att if a else each_core,
                 "max_buy_price": bot.round_up_tick(p["close"] * 1.01), "style": "attack" if a else "core",
-                "why": (f"{'테마 ' + p['theme'] + ' 동반 급등 · ' if p.get('theme') else ''}{'고가 재돌파 · ' if p.get('rebreak') else ''}{'차선 ' if p.get('loose') else ''}모멘텀 · 오늘 {p['day']:+.1f}%, 거래 속도 평소의 {p['vr']}배, 고가 근처"
+                "why": (f"{'테마 ' + p['theme'] + ' 동반 급등 · ' if p.get('theme') else ''}{'고가 재돌파 · ' if p.get('rebreak') else ''}{'차선 ' if p.get('loose') else ''}{'역행 강세 ' if p.get('defensive') else ''}모멘텀 · 오늘 {p['day']:+.1f}%, 거래 속도 평소의 {p['vr']}배, 고가 근처"
                         if p["tier"] == "mom" else f"{label[p['tier']]} · 60일 고점 대비 {p['dd']}%, 60일선 {p['above60']:+}%"),
                 "reasons": reasons(p), "news": p.get("news"),
                 # 매매 일지용 선정 근거 수치 (나중에 어떤 조건이 수익을 냈는지 분석)
