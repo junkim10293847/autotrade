@@ -1564,6 +1564,30 @@ def main():
     save(STATE, state)
 
 
+def rebreak_check(state, kis):
+    """재돌파 감시: 장중 밀림으로 뺐던 종목이 오늘 고가를 다시 넘으면(힘이 다시 붙음) 바로 새 계획을 만들게 한다"""
+    rb = state.get("rebreak") or {}
+    today = now().date().isoformat()
+    if not rb or now().strftime("%H:%M") >= "14:20":
+        return
+    hits = []
+    for code, v in list(rb.items()):
+        if str(v.get("at", ""))[:10] != today:
+            rb.pop(code, None)
+            continue
+        p = kis.price(code)
+        if p and p >= float(v["high"]) * 0.998:
+            hits.append(code)
+            log(f"재돌파 감지 · {v['name']} 오늘 고가 {won(v['high'])} 다시 돌파 ({won(p)}) → 바로 다시 평가")
+            rb.pop(code, None)
+    if hits:
+        need = state.setdefault("need_plan", {"since": now().isoformat(timespec="minutes"), "sold": []})
+        if isinstance(need, dict):
+            need.setdefault("reclaimed", []).extend(hits)
+            need["note"] = "고가 재돌파 감지로"
+    state["rebreak"] = rb
+
+
 def watch(plan, state, kis, mode):
     """신속 감시: 한 번 실행으로 끝내지 않고 약 1분마다 다시 확인한다 (익절·손절·수익 지키기·악재 뉴스·새 매수).
     팔려서 새 종목이 필요하면 그 자리에서 종목을 다시 골라 바로 산다. 기본 6분 30초 동안."""
@@ -1574,6 +1598,10 @@ def watch(plan, state, kis, mode):
     while time.time() + 60 < end and market_open():
         time.sleep(55)
         save(STATE, state)
+        try:
+            rebreak_check(state, kis)
+        except Exception as e:
+            print("재돌파 확인 실패", e)
         if state.get("need_plan") and now().strftime("%H:%M") < "14:30":
             subprocess.run([sys.executable, "planner.py", "--auto"], timeout=240)
         plan = load(PLAN, {})

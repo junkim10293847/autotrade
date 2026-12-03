@@ -184,6 +184,8 @@ def daily(kis, code):
 
 VALUES = {}
 REJ = {}
+RECLAIMED = set()  # 고가를 다시 넘은 종목 (이번 계획에서 장중 밀림 검사 면제)
+REBREAK = {}  # 재돌파 감시 목록 (장중 밀림으로 뺀 종목 중 오늘 오른 상태인 것)
 REJ_LIST = []  # 그림자 매매용: (코드, 이름, 가격, 탈락 사유)
 TODAY = {}  # 장중이면 오늘 시가·고가
 
@@ -292,13 +294,14 @@ def mom_score(code, closes):
     frac = min(1.0, max(0.1, ((n.hour - 9) * 60 + n.minute) / 390))
     vr = v[0] / (avg * frac) if avg else 0
     ma20 = sum(closes[:20]) / 20
-    top = 12 if hot(code) else 7  # 뜨거운 테마는 +12%까지 따라간다 (상한가 근처는 제외)
+    top = 12 if (hot(code) or code in RECLAIMED) else 7  # 뜨거운 테마는 +12%까지 따라간다 (상한가 근처는 제외)
     if not (2 <= day <= top and c > t["open"] and c >= t["high"] * 0.98 and vr >= 1.5 and c > ma20):
         return None
     high = max(closes[:60]) if len(closes) >= 60 else max(closes)
     ma60 = sum(closes[:60]) / min(60, len(closes))
     return {"tier": "mom", "close": c, "dd": round((c / high - 1) * 100, 1), "above60": round((c / ma60 - 1) * 100, 1),
-            "score": day * min(vr, 5) * (2 if hot(code) else 1), "day": round(day, 1), "vr": round(vr, 1),
+            "score": day * min(vr, 5) * (2 if (hot(code) or code in RECLAIMED) else 1), "day": round(day, 1), "vr": round(vr, 1),
+            "rebreak": code in RECLAIMED,
             "theme": SECTOR.get(code) if hot(code) else None,
             "detail": {"close": round(c), "open": round(t["open"]), "high": round(t["high"]), "day": round(day, 1),
                        "vr": round(vr, 1), "ma20": round(ma20)}}
@@ -374,6 +377,8 @@ def make(plan, state, kis):
         pool = {**ranked(rk, 40, "3"), **ranked(rk, 40, "1")}
         sector_heat(rk, pool)
         universe = {c: n for c, n in pool.items() if 1.5 <= RANK_RATE.get(c, 0) <= (12 if hot(c) else 7.5)}
+        for c in RECLAIMED:  # 고가를 다시 넘은 재돌파 종목은 순위와 상관없이 다시 본다
+            universe.setdefault(c, (state.get("rebreak") or {}).get(c, {}).get("name", c))
         print("신속 발굴 후보", len(pool), "→ 오늘 +1.5~7.5%", len(universe), list(universe.values())[:20])
     elif plan.get("universe_mode") == "wide":
         # 넓게 보기: 우량주 목록 + 오늘 코스피·코스닥 거래대금 상위 종목 (조회는 실전 키, 주문 없음)
@@ -441,7 +446,7 @@ def make(plan, state, kis):
             REJ["과열 이력"] = REJ.get("과열 이력", 0) + 1
             REJ_LIST.append((code, name, closes[0] if closes else None, "과열 이력"))
             continue  # 과열 이력: 같은 기간 저점 대비 3배 넘게 오른 적이 있으면 제외 (작전·테마 급등주 위험)
-        if plan.get("no_chase", True) and len(closes) > 1 and closes[0] / closes[1] - 1 > (0.12 if hot(code) else 0.07):
+        if plan.get("no_chase", True) and len(closes) > 1 and closes[0] / closes[1] - 1 > (0.12 if (hot(code) or code in RECLAIMED) else 0.07):
             REJ['추격 금지'] = REJ.get('추격 금지', 0) + 1
             REJ_LIST.append((code, name, closes[0] if closes else None, "추격 금지"))
             continue  # 추격 금지: 오늘 +7% 넘게 오른 종목은 고점에 살 위험이 커서 제외
@@ -449,9 +454,14 @@ def make(plan, state, kis):
             REJ['급락일 제외'] = REJ.get('급락일 제외', 0) + 1
             REJ_LIST.append((code, name, closes[0] if closes else None, "급락일 제외"))
             continue  # 급락일 제외: 오늘 -5% 이하로 떨어진 종목은 떨어지는 칼날이라 제외
-        if plan.get("no_fade", True) and fading(code, closes[0]):
+        if plan.get("no_fade", True) and fading(code, closes[0]) and code not in RECLAIMED:
             REJ['장중 밀림 제외'] = REJ.get('장중 밀림 제외', 0) + 1
             REJ_LIST.append((code, name, closes[0] if closes else None, "장중 밀림 제외"))
+            t = TODAY.get(code) or {}
+            if plan.get("selection") == "momentum" and t.get("high") and len(REBREAK) < 15 \
+                    and closes[0] > closes[1] and avg_value(code) >= float(plan.get("min_value_krw", 10_000_000_000)):
+                # 재돌파 감시: 오늘 오르다 밀린 종목은 바로 사지 않되, 오늘 고가를 다시 넘으면 그때 산다
+                REBREAK[code] = {"name": name, "high": t["high"], "open": t["open"], "at": bot.now().isoformat(timespec="minutes")}
             continue  # 장중 밀림 제외: 시가 아래거나 고가 대비 -3% 넘게 밀린 종목은 그날 힘이 빠진 것이라 제외
         if avg_value(code) < float(plan.get("min_value_krw", 10_000_000_000)):
             REJ['거래대금 하한'] = REJ.get('거래대금 하한', 0) + 1
@@ -564,11 +574,11 @@ def make(plan, state, kis):
         a = p["tier"] in ("attack", "mom")
         item = {"code": p["code"], "name": p["name"], "budget_krw": each_att if a else each_core,
                 "max_buy_price": bot.round_up_tick(p["close"] * 1.01), "style": "attack" if a else "core",
-                "why": (f"{'테마 ' + p['theme'] + ' 동반 급등 · ' if p.get('theme') else ''}모멘텀 · 오늘 {p['day']:+.1f}%, 거래 속도 평소의 {p['vr']}배, 고가 근처"
+                "why": (f"{'테마 ' + p['theme'] + ' 동반 급등 · ' if p.get('theme') else ''}{'고가 재돌파 · ' if p.get('rebreak') else ''}모멘텀 · 오늘 {p['day']:+.1f}%, 거래 속도 평소의 {p['vr']}배, 고가 근처"
                         if p["tier"] == "mom" else f"{label[p['tier']]} · 60일 고점 대비 {p['dd']}%, 60일선 {p['above60']:+}%"),
                 "reasons": reasons(p), "news": p.get("news"),
                 # 매매 일지용 선정 근거 수치 (나중에 어떤 조건이 수익을 냈는지 분석)
-                "features": {k: p.get(k) for k in ("tier", "score", "day", "vr", "dd", "above60", "theme") if p.get(k) is not None}
+                "features": {k: p.get(k) for k in ("tier", "score", "day", "vr", "dd", "above60", "theme", "rebreak") if p.get(k) is not None}
                             | {"value_avg20_eok": round(avg_value(p["code"]) / 1e8), "market": minfo,
                                "picked_at": bot.now().isoformat(timespec="minutes")}}
         if a:
@@ -657,6 +667,8 @@ def main():
         need = state.get("need_plan")
         if not need or plan.get("paused"):
             return
+        if isinstance(need, dict):
+            RECLAIMED.update(need.get("reclaimed", []))
         if plan.get("exit_by") and bot.now().date().isoformat() >= str(plan["exit_by"]):
             state.pop("need_plan", None)
             bot.save(bot.STATE, state)
@@ -676,6 +688,13 @@ def main():
         # 모의투자 중에는 모의 계좌, 실전 중에는 실전 계좌의 보유 종목을 조회한다.
         kis = bot.KIS(mode, plan.get("accounts"))
         prop = make(plan, state, kis)
+        if REBREAK:
+            today = bot.now().date().isoformat()
+            rb = {c: v for c, v in (state.get("rebreak") or {}).items() if str(v.get("at", ""))[:10] == today}
+            rb.update(REBREAK)
+            state["rebreak"] = rb
+            bot.save(bot.STATE, state)
+            print("재돌파 감시 목록", {c: v["name"] for c, v in rb.items()})
     except Exception as e:
         detail = f"{type(e).__name__}: {e}"
         bot.log(f"계획 작성 실패: {detail}")
