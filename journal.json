@@ -435,6 +435,49 @@
     "lock_at": 2.5,
     "lock_floor": 0.5
    }
+  },
+  {
+   "id": "0000031243:1:171600",
+   "code": "010120",
+   "name": "LS ELECTRIC",
+   "bought_at": "2026-12-03T09:40+09:00",
+   "sold_at": "2026-12-03T14:54+09:00",
+   "held_min": 314,
+   "buy_price": 160050.0,
+   "sell_price": 171600,
+   "qty": 1,
+   "pnl": 11550,
+   "rate": 7.22,
+   "max_rate": 9.18,
+   "reason": "추적 익절 (최고 +9.2% → +7.5%)",
+   "style": "attack",
+   "why": "테마 전기·전자 동반 급등 · 모멘텀 · 오늘 +6.9%, 거래 속도 평소의 5.3배, 고가 근처",
+   "features": {
+    "tier": "mom",
+    "score": 69.21555702043514,
+    "day": 6.9,
+    "vr": 5.3,
+    "dd": -25.4,
+    "above60": -0.8,
+    "theme": "전기·전자",
+    "value_avg20_eok": 871,
+    "market": {
+     "vs20": 6.6,
+     "wk5": 15.8,
+     "m20": 0.4,
+     "ma20_over_60": false
+    },
+    "picked_at": "2026-12-03T09:33+09:00"
+   },
+   "rules": {
+    "stop_loss_pct": -4,
+    "take_profit_pct": 4.5,
+    "trail_pct": 1.5,
+    "tp_mode": "trail",
+    "half_at": 3,
+    "lock_at": 2.5,
+    "lock_floor": 0.5
+   }
   }
  ],
  "lessons": [
