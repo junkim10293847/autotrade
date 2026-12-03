@@ -604,6 +604,7 @@ def make(plan, state, kis):
                 # 매매 일지용 선정 근거 수치 (나중에 어떤 조건이 수익을 냈는지 분석)
                 "features": {k: p.get(k) for k in ("tier", "score", "day", "vr", "dd", "above60", "theme", "rebreak", "loose") if p.get(k) is not None}
                             | {"value_avg20_eok": round(avg_value(p["code"]) / 1e8), "market": minfo,
+                               "signal_price": p.get("close"),  # 고를 때 가격 → 실제 체결가와 비교해 미끄러짐(슬리피지) 측정
                                "picked_at": bot.now().isoformat(timespec="minutes")}}
         if a:
             item["rules"] = ar

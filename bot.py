@@ -401,7 +401,10 @@ def journal_add(state, order, qty, price, pnl):
            "rate": round((price / cost - 1) * 100, 2) if cost else None,
            "max_rate": (state.get("maxrate") or {}).get(code), "reason": order.get("reason"),
            "style": ent.get("style"), "why": ent.get("why"), "features": ent.get("features"),
-           "rules": ent.get("rules")}
+           "rules": ent.get("rules"),
+           # 미끄러짐: 고를 때 가격 대비 실제 매수가 (실전 전환 때 모의와의 차이를 가늠)
+           "slippage_pct": round((cost / float((ent.get("features") or {}).get("signal_price")) - 1) * 100, 2)
+           if cost and (ent.get("features") or {}).get("signal_price") else None}
     j = load(JOURNAL, {"trades": [], "lessons": []})
     if rec["id"] not in {t.get("id") for t in j["trades"]}:
         j["trades"].append(rec)
