@@ -99,6 +99,25 @@
    "pnl": -103200,
    "reason": "손절 -17.9%",
    "backfill": true
+  },
+  {
+   "id": "0000001983:17:34900",
+   "code": "178320",
+   "name": "서진시스템",
+   "bought_at": "2026-12-02T10:26+09:00",
+   "sold_at": "2026-12-03T09:00+09:00",
+   "held_min": 1354,
+   "buy_price": 36300.0,
+   "sell_price": 34900,
+   "qty": 17,
+   "pnl": -23800,
+   "rate": -3.86,
+   "max_rate": -5.79,
+   "reason": "손절 -5.8%",
+   "style": null,
+   "why": null,
+   "features": null,
+   "rules": null
   }
  ],
  "lessons": [
