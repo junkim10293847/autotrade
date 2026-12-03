@@ -393,6 +393,48 @@
    "why": null,
    "features": null,
    "rules": null
+  },
+  {
+   "id": "0000026477:4:31800",
+   "code": "006360",
+   "name": "GS건설",
+   "bought_at": "2026-12-03T09:40+09:00",
+   "sold_at": "2026-12-03T13:21+09:00",
+   "held_min": 221,
+   "buy_price": 30800.0,
+   "sell_price": 31800,
+   "qty": 4,
+   "pnl": 4000,
+   "rate": 3.25,
+   "max_rate": 4.87,
+   "reason": "추적 익절 (최고 +4.9% → +3.1%)",
+   "style": "attack",
+   "why": "모멘텀 · 오늘 +5.6%, 거래 속도 평소의 4.1배, 고가 근처",
+   "features": {
+    "tier": "mom",
+    "score": 22.7895575893113,
+    "day": 5.6,
+    "vr": 4.1,
+    "dd": -20.1,
+    "above60": -1.2,
+    "value_avg20_eok": 349,
+    "market": {
+     "vs20": 6.6,
+     "wk5": 15.8,
+     "m20": 0.4,
+     "ma20_over_60": false
+    },
+    "picked_at": "2026-12-03T09:33+09:00"
+   },
+   "rules": {
+    "stop_loss_pct": -4,
+    "take_profit_pct": 4.5,
+    "trail_pct": 1.5,
+    "tp_mode": "trail",
+    "half_at": 3,
+    "lock_at": 2.5,
+    "lock_floor": 0.5
+   }
   }
  ],
  "lessons": [
