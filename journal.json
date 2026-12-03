@@ -374,6 +374,25 @@
     "lock_at": 2.5,
     "lock_floor": 0.5
    }
+  },
+  {
+   "id": "0000025268:4:160400",
+   "code": "071050",
+   "name": "한국금융지주",
+   "bought_at": "2026-12-02T10:30+09:00",
+   "sold_at": "2026-12-03T13:02+09:00",
+   "held_min": 1592,
+   "buy_price": 161500.0,
+   "sell_price": 160400,
+   "qty": 4,
+   "pnl": -4400,
+   "rate": -0.68,
+   "max_rate": -0.31,
+   "reason": "횡보 정리 1거래일 -0.7%",
+   "style": null,
+   "why": null,
+   "features": null,
+   "rules": null
   }
  ],
  "lessons": [
