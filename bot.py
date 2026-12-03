@@ -1564,6 +1564,7 @@ def watch(plan, state, kis, mode):
     import subprocess
     secs = int(sys.argv[sys.argv.index("--watch") + 1]) if len(sys.argv) > sys.argv.index("--watch") + 1 else 390
     end = time.time() + secs
+    fails = 0
     while time.time() + 60 < end and market_open():
         time.sleep(55)
         save(STATE, state)
@@ -1577,9 +1578,14 @@ def watch(plan, state, kis, mode):
         _BROKER_BUYS.clear()
         try:
             run(plan, state, kis)
+            fails = 0
         except Exception as e:
-            log(f"신속 감시 중 오류: {type(e).__name__}: {e}")
-            break
+            # 증권사 서버 일시 끊김 등은 다음 1분에 다시 시도 (3번 연속 실패할 때만 멈춤)
+            fails += 1
+            print("신속 감시 일시 오류", fails, type(e).__name__, e)
+            if fails >= 3:
+                log(f"신속 감시 중단 (3회 연속 오류): {type(e).__name__}: {e}")
+                break
     save(STATE, state)
     return state
 
