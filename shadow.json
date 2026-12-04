@@ -9,7 +9,7 @@
       "group": "탈락:장중 밀림 제외",
       "features": null,
       "market": null,
-      "last": -4.66,
+      "last": -4.87,
       "sim": {
         "A_현재": {
           "max": 3.0687830687830653,
@@ -41,7 +41,7 @@
       "group": "탈락:돈이 들어오는 중",
       "features": null,
       "market": null,
-      "last": 2.61,
+      "last": 1.84,
       "sim": {
         "A_현재": {
           "max": 3.527607361963181,
@@ -75,7 +75,7 @@
       "group": "탈락:모멘텀 미달",
       "features": null,
       "market": null,
-      "last": -3.24,
+      "last": -3.42,
       "sim": {
         "A_현재": {
           "max": 3.2432432432432323,
@@ -108,7 +108,7 @@
       "group": "탈락:돈이 들어오는 중",
       "features": null,
       "market": null,
-      "last": -2.16,
+      "last": -2.7,
       "sim": {
         "A_현재": {
           "max": 3.373819163292846,
@@ -141,7 +141,7 @@
       "group": "탈락:돈이 들어오는 중",
       "features": null,
       "market": null,
-      "last": -4.07,
+      "last": -4.35,
       "sim": {
         "A_현재": {
           "max": 2.4844720496894457,
@@ -210,10 +210,12 @@
       "group": "탈락:거래대금 하한",
       "features": null,
       "market": null,
-      "last": -3.75,
+      "last": -4.18,
       "sim": {
         "A_현재": {
-          "max": 0.0
+          "max": 0.0,
+          "result": -4.18,
+          "exit": "손절"
         },
         "B_넓게": {
           "max": 0.0
@@ -224,7 +226,9 @@
           "exit": "손절"
         },
         "D_추적만": {
-          "max": 0.0
+          "max": 0.0,
+          "result": -4.18,
+          "exit": "손절"
         }
       }
     },
@@ -237,7 +241,7 @@
       "group": "탈락:돈이 들어오는 중",
       "features": null,
       "market": null,
-      "last": -0.59,
+      "last": -1.49,
       "sim": {
         "A_현재": {
           "max": 2.526002971768193,
@@ -267,7 +271,7 @@
       "group": "탈락:장중 밀림 제외",
       "features": null,
       "market": null,
-      "last": 4.07,
+      "last": 5.52,
       "sim": {
         "A_현재": {
           "max": 6.83139534883721,
@@ -301,7 +305,7 @@
       "group": "탈락:거래대금 하한",
       "features": null,
       "market": null,
-      "last": -0.23,
+      "last": -0.45,
       "sim": {
         "A_현재": {
           "max": 1.1286681715575675
@@ -326,7 +330,7 @@
       "group": "탈락:사고 이력",
       "features": null,
       "market": null,
-      "last": -4.06,
+      "last": -4.87,
       "sim": {
         "A_현재": {
           "max": -0.3382949932341006,
@@ -357,7 +361,7 @@
       "group": "탈락:과열 이력",
       "features": null,
       "market": null,
-      "last": 2.65,
+      "last": 1.69,
       "sim": {
         "A_현재": {
           "max": 2.4096385542168752,
@@ -3141,5 +3145,5 @@
       }
     }
   },
-  "updated": "2026-12-04T14:48+09:00"
+  "updated": "2026-12-04T14:57+09:00"
 }
