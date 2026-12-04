@@ -196,6 +196,12 @@
   },
   "selection": "momentum",
   "shadow": true,
-  "auto_tune": true,
-  "tune_min_n": 30
+  "auto_tune": false,
+  "tune_min_n": 30,
+  "rules_frozen": {
+    "from": "2026-12-07",
+    "to": "2026-12-18",
+    "version": 105,
+    "note": "2주 규칙 고정 운용 · 버그 수정만, 규칙 변경은 12/18 평가 후"
+  }
 }
