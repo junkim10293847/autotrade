@@ -628,6 +628,10 @@ def inverse_plan(plan, kis, minfo, why):
     """하락장 대응: 지수가 빠지는 장에서는 종목 대신 인버스 ETF를 사서 하락에서도 수익을 노린다.
     한도의 절반만 쓰고(기본), 같은 빠른 익절·손절·수익 지키기 규칙을 적용한다"""
     inv = plan.get("inverse") or INVERSE
+    if any(x.get("code") == inv["code"] for x in plan.get("stocks", [])) and \
+            str(plan.get("confirmed_at") or "")[:10] >= (bot.now() - __import__("datetime").timedelta(days=1)).date().isoformat():
+        print("인버스 계획이 이미 진행 중 → 다시 만들지 않음")
+        return None
     c = daily(kis, inv["code"])
     if not c:
         return None

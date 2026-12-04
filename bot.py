@@ -640,6 +640,9 @@ def run(plan, state, kis):
             continue
         meta = buys.get(code, {})
         d = meta.get("date")
+        ent_at = str((state.get("entry") or {}).get(code, {}).get("at") or "")
+        if ent_at and (not d or ent_at[:10] > str(d)[:10]):
+            d = ent_at[:10]  # 팔았다가 다시 산 종목은 다시 산 날을 기준으로 (예전 매수일로 바로 횡보 정리되는 일 방지)
         days = (now().date() - datetime.fromisoformat(d).date()).days if d else None
         cut = None
         # 수익 지키기: 한 번이라도 +lock_at% 까지 올랐으면 손절선을 +lock_floor% 로 끌어올려 이익을 손실로 바꾸지 않는다
@@ -769,6 +772,10 @@ def run(plan, state, kis):
         save(PLAN, plan)
         log(f"모의 새 출발 · 예전 모의 보유 {len(held0)}종목 정리 매도")
     trim_sells(plan, state, kis)
+    try:
+        weekend_hedge_exit(plan, state, kis)
+    except Exception as e:
+        log(f"주말 전 인버스 정리 실패: {type(e).__name__}: {e}")
     try:
         news_exit(plan, state, kis)
     except Exception as e:
@@ -918,7 +925,9 @@ def run(plan, state, kis):
         cost = qty * px
         # 중복 주문 방지: 동시에 돈 다른 실행이 이미 오늘 이 종목 매수 주문을 냈으면 (봇 기록에 없어도) 증권사 기준으로 확인해 건너뛴다
         if broker_bought_today(kis, state, code):
-            log(f"{name} 오늘 이미 증권사에 매수 주문이 있음 · 중복 매수 방지로 건너뜀")
+            if state.setdefault("dup_logged", {}).get(code) != now().date().isoformat():
+                state["dup_logged"][code] = now().date().isoformat()
+                log(f"{name} 오늘 이미 증권사에 매수 주문이 있음 · 중복 매수 방지로 건너뜀 (같은 날 반복 기록 생략)")
             watch[code] = {**watch.get(code, {}), "state": "ordered"}
             continue
         # 실제 주문 가능 현금을 넘는 매수는 하지 않는다 (미수 방지)
@@ -1127,6 +1136,24 @@ def risk_news(kis, code, today_only=False, n=20):
         if any(w in t for w in RISK_WORDS) and not any(w in t for w in ("무혐의", "해소", "해제", "철회", "기각")):
             return t, d
     return None
+
+
+def weekend_hedge_exit(plan, state, kis):
+    """금요일 15:10 이후: 인버스(하락장 대응)는 주말을 넘기지 않는다 (월요일 반등 갭 위험)"""
+    if not plan.get("weekend_hedge_exit", True) or now().weekday() != 4 or not ("15:10" <= now().strftime("%H:%M") <= "15:20"):
+        return
+    inv = (plan.get("inverse") or {}).get("code") or "114800"
+    h = kis.holdings().get(inv)
+    if not h or today_orders(state, inv, "sell"):
+        return
+    q = int(h.get("sellable", h["qty"]) or 0)
+    if q <= 0:
+        return
+    why = f"주말 전 인버스 정리 {h['rate']:+.1f}%"
+    result = kis.order("sell", inv, q)
+    log(f"**매도** {h['name']} {q}주 시장가 ({why}) → {'접수' if result['ok'] else '실패: ' + result['msg']}")
+    if result["ok"]:
+        track_order(state, result, "sell", inv, h["name"], q, None, reason="청산 " + why, unit_cost=h["avg"], rate=h["rate"])
 
 
 def news_exit(plan, state, kis):
