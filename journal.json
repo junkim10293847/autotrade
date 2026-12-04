@@ -478,6 +478,98 @@
     "lock_at": 2.5,
     "lock_floor": 0.5
    }
+  },
+  {
+   "id": "0000023185:3:180100",
+   "code": "042700",
+   "name": "한미반도체",
+   "bought_at": "2026-12-04T09:34+09:00",
+   "sold_at": "2026-12-04T11:54+09:00",
+   "held_min": 140,
+   "buy_price": 187933.333,
+   "sell_price": 180100,
+   "qty": 3,
+   "pnl": -23500,
+   "rate": -4.17,
+   "max_rate": 0.51,
+   "reason": "손절 -4.2%",
+   "style": "attack",
+   "why": "모멘텀 · 오늘 +2.1%, 거래 속도 평소의 1.6배, 고가 근처",
+   "features": {
+    "tier": "mom",
+    "score": 3.374457608908573,
+    "day": 2.1,
+    "vr": 1.6,
+    "dd": -32.7,
+    "above60": -8.3,
+    "rebreak": false,
+    "loose": false,
+    "value_avg20_eok": 1033,
+    "market": {
+     "vs20": 10.9,
+     "wk5": 16.2,
+     "m20": 12.8,
+     "ma20_over_60": false
+    },
+    "signal_price": 187100.0,
+    "picked_at": "2026-12-04T09:33+09:00"
+   },
+   "rules": {
+    "stop_loss_pct": -4,
+    "take_profit_pct": 4.5,
+    "trail_pct": 1.5,
+    "tp_mode": "trail",
+    "half_at": 3,
+    "lock_at": 2.5,
+    "lock_floor": 0.5
+   },
+   "slippage_pct": 0.45
+  },
+  {
+   "id": "0000023467:12:32400",
+   "code": "006360",
+   "name": "GS건설",
+   "bought_at": "2026-12-04T11:52+09:00",
+   "sold_at": "2026-12-04T11:56+09:00",
+   "held_min": 4,
+   "buy_price": 32500.0,
+   "sell_price": 32400,
+   "qty": 12,
+   "pnl": -1200,
+   "rate": -0.31,
+   "max_rate": -0.46,
+   "reason": "횡보 정리 1거래일 -0.5%",
+   "style": "attack",
+   "why": "모멘텀 · 오늘 +4.9%, 거래 속도 평소의 3.9배, 고가 근처",
+   "features": {
+    "tier": "mom",
+    "score": 19.205459609577428,
+    "day": 4.9,
+    "vr": 3.9,
+    "dd": -13.5,
+    "above60": 6.9,
+    "rebreak": false,
+    "loose": false,
+    "value_avg20_eok": 357,
+    "market": {
+     "vs20": 11.7,
+     "wk5": 17.1,
+     "m20": 13.7,
+     "ma20_over_60": false
+    },
+    "signal_price": 33300.0,
+    "picked_at": "2026-12-04T10:11+09:00"
+   },
+   "rules": {
+    "stop_loss_pct": -4,
+    "take_profit_pct": 4.5,
+    "trail_pct": 1.5,
+    "tp_mode": "trail",
+    "half_at": 3,
+    "lock_at": 2.5,
+    "lock_floor": 0.5
+   },
+   "slippage_pct": -2.4
   }
  ],
  "lessons": [
