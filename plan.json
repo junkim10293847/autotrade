@@ -4,7 +4,7 @@
   "take_profit_pct": 5,
   "stop_loss_pct": -5,
   "hold_days": 10,
-  "max_total_krw": 1887675,
+  "max_total_krw": 1886475,
   "review_every": "2주",
   "stocks": [
     {
@@ -104,7 +104,7 @@
     "sell_codes": [],
     "mode": "keep"
   },
-  "confirmed_at": "2026-12-04T02:57:16.161745Z",
+  "confirmed_at": "2026-12-04T03:07:27.167222Z",
   "trial": {
     "start": "2026-11-05",
     "days": 21

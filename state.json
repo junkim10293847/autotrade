@@ -102,9 +102,9 @@
     },
     "114800": {
       "date": "2026-12-04T11:57+09:00",
-      "qty": 0,
-      "krw": 0,
-      "pending": true,
+      "qty": 463,
+      "krw": 557502.0,
+      "pending": false,
       "requested_qty": 463,
       "requested_krw": 559304.0,
       "last_order_date": "2026-12-04T11:57+09:00"
@@ -424,7 +424,7 @@
       "days": null,
       "order_rate": -5.59,
       "status": "filled",
-      "last_seen": "2026-12-04T11:56+09:00"
+      "last_seen": "2026-12-04T12:07+09:00"
     },
     "20261130:0000024744": {
       "order_no": "0000024744",
@@ -443,7 +443,7 @@
       "days": null,
       "order_rate": -5.25,
       "status": "filled",
-      "last_seen": "2026-12-04T11:56+09:00"
+      "last_seen": "2026-12-04T12:07+09:00"
     },
     "20261130:0000024752": {
       "order_no": "0000024752",
@@ -462,7 +462,7 @@
       "days": null,
       "order_rate": 2.32,
       "status": "filled",
-      "last_seen": "2026-12-04T11:56+09:00"
+      "last_seen": "2026-12-04T12:07+09:00"
     },
     "20261130:0000024757": {
       "order_no": "0000024757",
@@ -481,7 +481,7 @@
       "days": null,
       "order_rate": 6.84,
       "status": "filled",
-      "last_seen": "2026-12-04T11:56+09:00"
+      "last_seen": "2026-12-04T12:07+09:00"
     },
     "20261130:0000024762": {
       "order_no": "0000024762",
@@ -500,7 +500,7 @@
       "days": null,
       "order_rate": 13.48,
       "status": "filled",
-      "last_seen": "2026-12-04T11:56+09:00"
+      "last_seen": "2026-12-04T12:07+09:00"
     },
     "20261130:0000025095": {
       "order_no": "0000025095",
@@ -519,7 +519,7 @@
       "days": null,
       "order_rate": null,
       "status": "filled",
-      "last_seen": "2026-12-04T11:56+09:00"
+      "last_seen": "2026-12-04T12:07+09:00"
     },
     "20261130:0000025100": {
       "order_no": "0000025100",
@@ -538,7 +538,7 @@
       "days": null,
       "order_rate": null,
       "status": "filled",
-      "last_seen": "2026-12-04T11:56+09:00"
+      "last_seen": "2026-12-04T12:07+09:00"
     },
     "20261130:0000025106": {
       "order_no": "0000025106",
@@ -557,7 +557,7 @@
       "days": null,
       "order_rate": null,
       "status": "filled",
-      "last_seen": "2026-12-04T11:56+09:00"
+      "last_seen": "2026-12-04T12:07+09:00"
     },
     "20261202:0000015583": {
       "order_no": "0000015583",
@@ -576,7 +576,7 @@
       "days": 2,
       "order_rate": 1.64,
       "status": "filled",
-      "last_seen": "2026-12-04T11:56+09:00"
+      "last_seen": "2026-12-04T12:07+09:00"
     },
     "20261202:0000015591": {
       "order_no": "0000015591",
@@ -595,7 +595,7 @@
       "days": 2,
       "order_rate": -2.24,
       "status": "filled",
-      "last_seen": "2026-12-04T11:56+09:00"
+      "last_seen": "2026-12-04T12:07+09:00"
     },
     "20261202:0000015597": {
       "order_no": "0000015597",
@@ -614,7 +614,7 @@
       "days": 2,
       "order_rate": -0.65,
       "status": "filled",
-      "last_seen": "2026-12-04T11:56+09:00"
+      "last_seen": "2026-12-04T12:07+09:00"
     },
     "20261202:0000017032": {
       "order_no": "0000017032",
@@ -633,7 +633,7 @@
       "days": null,
       "order_rate": null,
       "status": "filled",
-      "last_seen": "2026-12-04T11:56+09:00"
+      "last_seen": "2026-12-04T12:07+09:00"
     },
     "20261202:0000017043": {
       "order_no": "0000017043",
@@ -652,7 +652,7 @@
       "days": null,
       "order_rate": null,
       "status": "filled",
-      "last_seen": "2026-12-04T11:56+09:00"
+      "last_seen": "2026-12-04T12:07+09:00"
     },
     "20261202:0000017721": {
       "order_no": "0000017721",
@@ -671,7 +671,7 @@
       "days": null,
       "order_rate": null,
       "status": "filled",
-      "last_seen": "2026-12-04T11:56+09:00"
+      "last_seen": "2026-12-04T12:07+09:00"
     },
     "20261202:0000033933": {
       "order_no": "0000033933",
@@ -690,7 +690,7 @@
       "days": 0,
       "order_rate": -17.85,
       "status": "filled",
-      "last_seen": "2026-12-04T11:56+09:00"
+      "last_seen": "2026-12-04T12:07+09:00"
     },
     "20261203:0000001983": {
       "order_no": "0000001983",
@@ -709,7 +709,7 @@
       "days": 1,
       "order_rate": -5.79,
       "status": "filled",
-      "last_seen": "2026-12-04T11:56+09:00"
+      "last_seen": "2026-12-04T12:07+09:00"
     },
     "20261203:0000011857": {
       "order_no": "0000011857",
@@ -728,7 +728,7 @@
       "days": null,
       "order_rate": null,
       "status": "filled",
-      "last_seen": "2026-12-04T11:56+09:00"
+      "last_seen": "2026-12-04T12:07+09:00"
     },
     "20261203:0000011867": {
       "order_no": "0000011867",
@@ -747,7 +747,7 @@
       "days": null,
       "order_rate": null,
       "status": "filled",
-      "last_seen": "2026-12-04T11:56+09:00"
+      "last_seen": "2026-12-04T12:07+09:00"
     },
     "20261203:0000011878": {
       "order_no": "0000011878",
@@ -766,7 +766,7 @@
       "days": null,
       "order_rate": null,
       "status": "filled",
-      "last_seen": "2026-12-04T11:56+09:00"
+      "last_seen": "2026-12-04T12:07+09:00"
     },
     "20261203:0000016264": {
       "order_no": "0000016264",
@@ -785,7 +785,7 @@
       "days": 0,
       "order_rate": 3.03,
       "status": "filled",
-      "last_seen": "2026-12-04T11:56+09:00"
+      "last_seen": "2026-12-04T12:07+09:00"
     },
     "20261203:0000017985": {
       "order_no": "0000017985",
@@ -804,7 +804,7 @@
       "days": 0,
       "order_rate": 5.77,
       "status": "filled",
-      "last_seen": "2026-12-04T11:56+09:00"
+      "last_seen": "2026-12-04T12:07+09:00"
     },
     "20261203:0000020118": {
       "order_no": "0000020118",
@@ -823,7 +823,7 @@
       "days": 0,
       "order_rate": 3.08,
       "status": "filled",
-      "last_seen": "2026-12-04T11:56+09:00"
+      "last_seen": "2026-12-04T12:07+09:00"
     },
     "20261203:0000031243": {
       "order_no": "0000031243",
@@ -842,7 +842,7 @@
       "days": 0,
       "order_rate": 7.47,
       "status": "filled",
-      "last_seen": "2026-12-04T11:56+09:00"
+      "last_seen": "2026-12-04T12:07+09:00"
     },
     "20261204:0000011225": {
       "order_no": "0000011225",
@@ -861,7 +861,7 @@
       "days": null,
       "order_rate": null,
       "status": "filled",
-      "last_seen": "2026-12-04T11:56+09:00"
+      "last_seen": "2026-12-04T12:07+09:00"
     },
     "20261204:0000011245": {
       "order_no": "0000011245",
@@ -880,7 +880,7 @@
       "days": null,
       "order_rate": null,
       "status": "filled",
-      "last_seen": "2026-12-04T11:56+09:00"
+      "last_seen": "2026-12-04T12:07+09:00"
     },
     "20261204:0000023185": {
       "order_no": "0000023185",
@@ -899,7 +899,7 @@
       "days": 0,
       "order_rate": -4.22,
       "status": "filled",
-      "last_seen": "2026-12-04T11:56+09:00"
+      "last_seen": "2026-12-04T12:07+09:00"
     },
     "20261204:0000023222": {
       "order_no": "0000023222",
@@ -918,7 +918,7 @@
       "days": null,
       "order_rate": null,
       "status": "filled",
-      "last_seen": "2026-12-04T11:56+09:00"
+      "last_seen": "2026-12-04T12:07+09:00"
     },
     "20261204:0000023467": {
       "order_no": "0000023467",
@@ -937,7 +937,7 @@
       "days": 1,
       "order_rate": -0.46,
       "status": "filled",
-      "last_seen": "2026-12-04T11:56+09:00"
+      "last_seen": "2026-12-04T12:07+09:00"
     },
     "20261204:0000023720": {
       "order_no": "0000023720",
@@ -947,16 +947,16 @@
       "name": "KODEX 인버스",
       "ordered_qty": 463,
       "limit_price": 1208.0,
-      "filled_qty": 0,
-      "filled_amount": 0,
-      "remaining_qty": 463,
+      "filled_qty": 463,
+      "filled_amount": 557502.0,
+      "remaining_qty": 0,
       "created": "2026-12-04T11:57+09:00",
       "reason": null,
       "unit_cost": 0.0,
       "days": null,
       "order_rate": null,
-      "status": "accepted",
-      "last_seen": null
+      "status": "filled",
+      "last_seen": "2026-12-04T12:07+09:00"
     }
   },
   "watch": {
@@ -1037,8 +1037,8 @@
       "state": "above"
     },
     "047050": {
-      "price": 51900,
-      "checked": "2026-12-04T11:57+09:00",
+      "price": 52300,
+      "checked": "2026-12-04T12:07+09:00",
       "state": "ordered"
     },
     "042700": {
@@ -1047,8 +1047,8 @@
       "state": "ordered"
     },
     "114800": {
-      "price": 1205,
-      "checked": "2026-12-04T11:57+09:00",
+      "price": 1202,
+      "checked": "2026-12-04T12:07+09:00",
       "state": "ordered"
     }
   },
@@ -1182,10 +1182,11 @@
   "half_done": {},
   "max_version": 103,
   "maxrate": {
-    "047050": 1.73
+    "047050": 1.73,
+    "114800": 0.32
   },
   "news_exit": {},
-  "auto_plan_at": "2026-12-04T10:07+09:00",
+  "auto_plan_at": "2026-12-04T12:04+09:00",
   "entry": {
     "001440": {
       "at": "2026-12-03T09:40+09:00",
@@ -1438,11 +1439,5 @@
       "open": 365500.0,
       "at": "2026-12-04T10:09+09:00"
     }
-  },
-  "need_plan": {
-    "since": "2026-12-04T11:56+09:00",
-    "sold": [
-      "GS건설"
-    ]
   }
 }
