@@ -306,6 +306,10 @@ def us_change(kis, sector):
                              params={"AUTH": "", "EXCD": excd, "SYMB": sym, "GUBN": "0", "BYMD": "", "MODP": "1"})
             rows = r.json().get("output2") or []
             rows = [x for x in rows if x.get("clos")]
+            from zoneinfo import ZoneInfo
+            et = bot.now().astimezone(ZoneInfo("America/New_York"))
+            if rows and str(rows[0].get("xymd")) == et.strftime("%Y%m%d") and et.hour < 16:
+                rows = rows[1:]  # 아직 안 끝난 오늘 미국장 줄은 빼고, 마지막으로 끝난 장 기준
             if len(rows) >= 2:
                 c0, c1 = float(rows[0]["clos"]), float(rows[1]["clos"])
                 US_CACHE[sym] = round((c0 / c1 - 1) * 100, 2) if c1 else None
