@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-04T15:15+09:00",
+  "updated": "2026-12-04T15:17+09:00",
   "mode": "demo",
   "manual_done": {},
   "api": {
     "ok": true,
     "message": "계좌 잔고 조회 정상",
-    "checked": "2026-12-04T15:15:54+09:00",
+    "checked": "2026-12-04T15:17:34+09:00",
     "mode": "demo"
   },
   "positions": [
@@ -28,23 +28,23 @@
       "name": "KODEX 인버스",
       "qty": 232,
       "avg": 1204.107,
-      "now": 1244.0,
-      "rate": 3.31,
+      "now": 1247.0,
+      "rate": 3.56,
       "days": 0,
       "cost": 279353,
-      "value": 288608,
-      "pnl": 9255,
+      "value": 289304,
+      "pnl": 9951,
       "tracked": true,
       "buy_date": "2026-12-04"
     }
   ],
   "total": {
     "cost": 904553,
-    "value": 905408,
-    "pnl": 855,
-    "rate": 0.09,
+    "value": 906104,
+    "pnl": 1551,
+    "rate": 0.17,
     "cash": 8673053,
-    "assets": 9932484,
+    "assets": 9933180,
     "limit": 1892225,
     "invested": 904553,
     "reserved": 0,
