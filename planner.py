@@ -300,10 +300,18 @@ def us_change(kis, sector):
     sym, excd, label = bench
     if sym not in US_CACHE:
         try:
-            r = kis.get_read(f"{kis.base}/uapi/overseas-price/v1/quotations/price", timeout=10,
-                             headers=kis._h("HHDFS00000300"), params={"AUTH": "", "EXCD": excd, "SYMB": sym})
-            o = r.json().get("output") or {}
-            US_CACHE[sym] = float(o.get("rate")) if o.get("rate") not in (None, "") else None
+            # 가장 최근에 끝난 미국 정규장 하루 등락률 (일별 시세 첫 줄)
+            r = kis.get_read(f"{kis.base}/uapi/overseas-price/v1/quotations/dailyprice", timeout=10,
+                             headers=kis._h("HHDFS76240000"),
+                             params={"AUTH": "", "EXCD": excd, "SYMB": sym, "GUBN": "0", "BYMD": "", "MODP": "1"})
+            rows = r.json().get("output2") or []
+            rows = [x for x in rows if x.get("clos")]
+            if len(rows) >= 2:
+                c0, c1 = float(rows[0]["clos"]), float(rows[1]["clos"])
+                US_CACHE[sym] = round((c0 / c1 - 1) * 100, 2) if c1 else None
+                print("해외", sym, rows[0].get("xymd"), c0, US_CACHE[sym])
+            else:
+                US_CACHE[sym] = None
         except Exception as e:
             print("해외 시세 실패", sym, e)
             US_CACHE[sym] = None
