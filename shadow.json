@@ -41,7 +41,7 @@
       "group": "탈락:돈이 들어오는 중",
       "features": null,
       "market": null,
-      "last": 1.69,
+      "last": 1.84,
       "sim": {
         "A_현재": {
           "max": 3.527607361963181,
@@ -75,7 +75,7 @@
       "group": "탈락:모멘텀 미달",
       "features": null,
       "market": null,
-      "last": -3.6,
+      "last": -3.06,
       "sim": {
         "A_현재": {
           "max": 3.2432432432432323,
@@ -108,7 +108,7 @@
       "group": "탈락:돈이 들어오는 중",
       "features": null,
       "market": null,
-      "last": -2.56,
+      "last": -2.16,
       "sim": {
         "A_현재": {
           "max": 3.373819163292846,
@@ -141,7 +141,7 @@
       "group": "탈락:돈이 들어오는 중",
       "features": null,
       "market": null,
-      "last": -3.38,
+      "last": -2.62,
       "sim": {
         "A_현재": {
           "max": 2.4844720496894457,
@@ -185,7 +185,7 @@
         "wk5": 16.2,
         "m20": 12.8
       },
-      "last": -1.72,
+      "last": -2.11,
       "sim": {
         "A_현재": {
           "max": 1.3409961685823646
@@ -210,7 +210,7 @@
       "group": "탈락:거래대금 하한",
       "features": null,
       "market": null,
-      "last": -4.39,
+      "last": -3.64,
       "sim": {
         "A_현재": {
           "max": 0.0,
@@ -241,7 +241,7 @@
       "group": "탈락:돈이 들어오는 중",
       "features": null,
       "market": null,
-      "last": -1.63,
+      "last": -1.34,
       "sim": {
         "A_현재": {
           "max": 2.526002971768193,
@@ -271,7 +271,7 @@
       "group": "탈락:장중 밀림 제외",
       "features": null,
       "market": null,
-      "last": 7.12,
+      "last": 4.65,
       "sim": {
         "A_현재": {
           "max": 6.83139534883721,
@@ -305,7 +305,7 @@
       "group": "탈락:거래대금 하한",
       "features": null,
       "market": null,
-      "last": 0.23,
+      "last": 0.0,
       "sim": {
         "A_현재": {
           "max": 1.1286681715575675
@@ -330,7 +330,7 @@
       "group": "탈락:과열 이력",
       "features": null,
       "market": null,
-      "last": 3.86,
+      "last": 0.0,
       "sim": {
         "A_현재": {
           "max": 2.4096385542168752,
@@ -3148,5 +3148,6 @@
       }
     }
   },
-  "updated": "2026-12-04T15:07+09:00"
+  "updated": "2026-12-04T15:21+09:00",
+  "tuned_week": "2026-W49"
 }
