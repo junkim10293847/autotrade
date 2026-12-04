@@ -9,7 +9,7 @@
       "group": "탈락:장중 밀림 제외",
       "features": null,
       "market": null,
-      "last": -2.33,
+      "last": -2.54,
       "sim": {
         "A_현재": {
           "max": 3.0687830687830653,
@@ -75,7 +75,7 @@
       "group": "탈락:모멘텀 미달",
       "features": null,
       "market": null,
-      "last": -1.44,
+      "last": -1.62,
       "sim": {
         "A_현재": {
           "max": 3.2432432432432323,
@@ -108,7 +108,7 @@
       "group": "탈락:돈이 들어오는 중",
       "features": null,
       "market": null,
-      "last": -1.42,
+      "last": -1.48,
       "sim": {
         "A_현재": {
           "max": 3.373819163292846,
@@ -141,7 +141,7 @@
       "group": "탈락:돈이 들어오는 중",
       "features": null,
       "market": null,
-      "last": -3.82,
+      "last": -4.04,
       "sim": {
         "A_현재": {
           "max": 2.894593118514477,
@@ -158,7 +158,9 @@
           "exit": "지킴"
         },
         "D_추적만": {
-          "max": 2.894593118514477
+          "max": 2.894593118514477,
+          "result": -4.04,
+          "exit": "손절"
         }
       }
     },
@@ -171,7 +173,7 @@
       "group": "탈락:돈이 들어오는 중",
       "features": null,
       "market": null,
-      "last": -2.9,
+      "last": -3.24,
       "sim": {
         "A_현재": {
           "max": 2.4844720496894457
@@ -199,7 +201,7 @@
       "group": "탈락:사고 이력",
       "features": null,
       "market": null,
-      "last": -3.9,
+      "last": -4.5,
       "sim": {
         "A_현재": {
           "max": 2.0989505247376306,
@@ -231,7 +233,7 @@
       "group": "탈락:돈이 들어오는 중",
       "features": null,
       "market": null,
-      "last": -4.22,
+      "last": -4.59,
       "sim": {
         "A_현재": {
           "max": 3.4862385321100975,
@@ -301,7 +303,7 @@
       "group": "탈락:장중 밀림 제외",
       "features": null,
       "market": null,
-      "last": -4.37,
+      "last": -4.55,
       "sim": {
         "A_현재": {
           "max": 0.17482517482516613,
@@ -332,7 +334,7 @@
       "group": "탈락:거래대금 하한",
       "features": null,
       "market": null,
-      "last": -2.25,
+      "last": -2.68,
       "sim": {
         "A_현재": {
           "max": 0.0
@@ -357,7 +359,7 @@
       "group": "탈락:돈이 들어오는 중",
       "features": null,
       "market": null,
-      "last": 0.15,
+      "last": 0.0,
       "sim": {
         "A_현재": {
           "max": 2.526002971768193,
@@ -387,7 +389,7 @@
       "group": "탈락:돈이 들어오는 중",
       "features": null,
       "market": null,
-      "last": -4.59,
+      "last": -4.79,
       "sim": {
         "A_현재": {
           "max": 1.1976047904191711,
@@ -418,7 +420,7 @@
       "group": "탈락:장중 밀림 제외",
       "features": null,
       "market": null,
-      "last": 4.22,
+      "last": 5.96,
       "sim": {
         "A_현재": {
           "max": 6.83139534883721,
@@ -452,7 +454,7 @@
       "group": "탈락:거래대금 하한",
       "features": null,
       "market": null,
-      "last": 0.23,
+      "last": 0.45,
       "sim": {
         "A_현재": {
           "max": 1.1286681715575675
@@ -477,7 +479,7 @@
       "group": "탈락:거래대금 하한",
       "features": null,
       "market": null,
-      "last": -4.21,
+      "last": -4.38,
       "sim": {
         "A_현재": {
           "max": 0.16835016835017313,
@@ -520,7 +522,7 @@
         "wk5": 17.1,
         "m20": 13.7
       },
-      "last": -4.35,
+      "last": -4.95,
       "sim": {
         "A_현재": {
           "max": -0.15015015015015232,
@@ -551,7 +553,7 @@
       "group": "탈락:사고 이력",
       "features": null,
       "market": null,
-      "last": -2.71,
+      "last": -2.84,
       "sim": {
         "A_현재": {
           "max": -0.3382949932341006
@@ -578,7 +580,7 @@
       "group": "탈락:장중 밀림 제외",
       "features": null,
       "market": null,
-      "last": -3.6,
+      "last": -3.46,
       "sim": {
         "A_현재": {
           "max": 0.2766251728907321
@@ -605,7 +607,7 @@
       "group": "탈락:과열 이력",
       "features": null,
       "market": null,
-      "last": -0.24,
+      "last": 1.2,
       "sim": {
         "A_현재": {
           "max": 2.4096385542168752,
@@ -3095,5 +3097,5 @@
       }
     }
   },
-  "updated": "2026-12-04T13:47+09:00"
+  "updated": "2026-12-04T13:57+09:00"
 }
