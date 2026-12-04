@@ -20,6 +20,7 @@ from datetime import timedelta
 import requests
 
 import bot
+import market
 
 # 코스피 대형 우량주 약 100개 (plan.json 의 "universe" 로 바꿀 수 있음)
 UNIVERSE = {
@@ -279,6 +280,39 @@ def sector_heat(kis, pool):
 
 def hot(code):
     return SECTOR.get(code) in HOT
+
+
+US_BENCH = [  # 국내 업종 → 미국 동종 ETF (밤사이 해외 흐름 확인용)
+    (("반도체", "전기·전자", "전기전자"), ("SOXX", "NAS", "미국 반도체")),
+    (("IT", "소프트웨어", "통신", "서비스"), ("CIBR", "NAS", "미국 사이버보안")),
+    (("의약", "제약", "바이오", "의료"), ("XBI", "AMS", "미국 바이오")),
+    (("화학",), ("LIT", "AMS", "미국 2차전지")),
+    (("전기장비", "기계", "전기가스", "전력"), ("GRID", "NAS", "미국 전력망")),
+]
+US_CACHE = {}
+
+
+def us_change(kis, sector):
+    """그 업종과 비슷한 미국 ETF의 전날 밤 등락률(%). 못 구하면 None"""
+    bench = next((b for keys, b in US_BENCH if any(k in (sector or "") for k in keys)), None)
+    if not bench:
+        return None, None
+    sym, excd, label = bench
+    if sym not in US_CACHE:
+        try:
+            r = kis.get_read(f"{kis.base}/uapi/overseas-price/v1/quotations/price", timeout=10,
+                             headers=kis._h("HHDFS00000300"), params={"AUTH": "", "EXCD": excd, "SYMB": sym})
+            o = r.json().get("output") or {}
+            US_CACHE[sym] = float(o.get("rate")) if o.get("rate") not in (None, "") else None
+        except Exception as e:
+            print("해외 시세 실패", sym, e)
+            US_CACHE[sym] = None
+    return US_CACHE[sym], f"{label}({sym})"
+
+
+def peers_of(code, sector, n=5):
+    """같은 업종으로 확인된 다른 종목들 (지금 돈이 몰리는 후보군 안에서)"""
+    return [c for c, s in SECTOR.items() if s == sector and c != code][:n]
 
 
 def mom_score(code, closes):
@@ -569,6 +603,33 @@ def make(plan, state, kis):
                 REJ_LIST.append((c["code"], c["name"], c.get("close"), "악재 뉴스"))
                 print("악재 뉴스로 제외", c["name"], hit)
                 continue  # 최근 뉴스에 수사·횡령·반대매매·거래정지 같은 악재가 있으면 사지 않는다
+            # 2단계 확인: 52주 위치 · 국내 관련주 · 해외 동종 흐름
+            try:
+                q = market.quote(nk, c["code"]) or {}
+            except Exception:
+                q = {}
+            time.sleep(0.08)
+            sector = q.get("sector") or SECTOR.get(c["code"], "")
+            if sector:
+                SECTOR.setdefault(c["code"], sector)
+            if q.get("w52_high") and c.get("close") and c["close"] < q["w52_high"] * 0.4:
+                REJ["죽은 주식"] = REJ.get("죽은 주식", 0) + 1
+                REJ_LIST.append((c["code"], c["name"], c.get("close"), "죽은 주식"))
+                continue  # 52주 고점 대비 -60% 넘게 빠진 종목: 위에 물린 매물이 많아 오르기 어렵다
+            peers = peers_of(c["code"], sector)
+            prs = [RANK_RATE[p] for p in peers if p in RANK_RATE]
+            peer_avg = round(sum(prs) / len(prs), 1) if prs else None
+            if peer_avg is not None and len(prs) >= 2 and peer_avg < 0 and not hot(c["code"]):
+                REJ["관련주 약세"] = REJ.get("관련주 약세", 0) + 1
+                REJ_LIST.append((c["code"], c["name"], c.get("close"), "관련주 약세"))
+                continue  # 같은 업종이 다 빠지는데 혼자 오름 → 개별 수급·흔들기일 가능성
+            us, us_label = us_change(nk, sector)
+            if us is not None and us <= -2 and not hot(c["code"]):
+                REJ["해외 동종 약세"] = REJ.get("해외 동종 약세", 0) + 1
+                REJ_LIST.append((c["code"], c["name"], c.get("close"), "해외 동종 약세"))
+                continue  # 밤사이 미국 동종 업종이 -2% 이하로 빠졌으면 국내도 이어서 밀리기 쉽다
+            c["ctx"] = {"sector": sector, "peers": peers, "peer_avg": peer_avg, "us": us, "us_label": us_label,
+                        "w52_pos": round(c["close"] / q["w52_high"] * 100) if q.get("w52_high") and c.get("close") else None}
             used.add(sec)
             out.append(c)
             if len(out) >= n:
@@ -600,11 +661,16 @@ def make(plan, state, kis):
                 "max_buy_price": bot.round_up_tick(p["close"] * 1.01), "style": "attack" if a else "core",
                 "why": (f"{'테마 ' + p['theme'] + ' 동반 급등 · ' if p.get('theme') else ''}{'고가 재돌파 · ' if p.get('rebreak') else ''}{'차선 ' if p.get('loose') else ''}{'역행 강세 ' if p.get('defensive') else ''}모멘텀 · 오늘 {p['day']:+.1f}%, 거래 속도 평소의 {p['vr']}배, 고가 근처"
                         if p["tier"] == "mom" else f"{label[p['tier']]} · 60일 고점 대비 {p['dd']}%, 60일선 {p['above60']:+}%"),
-                "reasons": reasons(p), "news": p.get("news"),
+                "reasons": reasons(p) + ([f"관련주·해외 확인: 같은 업종({p['ctx'].get('sector')}) 관련주 평균 "
+                                          f"{p['ctx']['peer_avg']:+.1f}%" if p['ctx'].get('peer_avg') is not None else
+                                          f"관련주·해외 확인: 업종 {p['ctx'].get('sector') or '미상'}"]
+                                         + ([f"밤사이 {p['ctx']['us_label']} {p['ctx']['us']:+.1f}%"] if p['ctx'].get('us') is not None else [])
+                                         if p.get("ctx") else []),
+                "news": p.get("news"),
                 # 매매 일지용 선정 근거 수치 (나중에 어떤 조건이 수익을 냈는지 분석)
                 "features": {k: p.get(k) for k in ("tier", "score", "day", "vr", "dd", "above60", "theme", "rebreak", "loose") if p.get(k) is not None}
                             | {"value_avg20_eok": round(avg_value(p["code"]) / 1e8), "market": minfo,
-                               "signal_price": p.get("close"),  # 고를 때 가격 → 실제 체결가와 비교해 미끄러짐(슬리피지) 측정
+                               "signal_price": p.get("close"), **(p.get("ctx") or {}),  # 고를 때 가격 → 실제 체결가와 비교해 미끄러짐(슬리피지) 측정
                                "picked_at": bot.now().isoformat(timespec="minutes")}}
         if a:
             item["rules"] = ar
@@ -664,6 +730,13 @@ def evaluate():
     k = bot.KIS("real", plan.get("accounts"))
     mode, minfo = regime(k)
     print("시장", mode, minfo)
+    for keys, b in US_BENCH:
+        print("해외 동종", keys[0], us_change(k, keys[0]))
+    try:
+        q = market.quote(k, "005930")
+        print("업종 확인 삼성전자", q.get("sector"), "52주 고가", q.get("w52_high"))
+    except Exception as e:
+        print("업종 확인 실패", e)
     for st in plan.get("stocks", []):
         c = daily(k, st["code"])
         print("보유", st["name"], st.get("style"), f"오늘 {(c[0] / c[1] - 1) * 100:+.1f}%", f"이틀 {(c[0] / c[2] - 1) * 100:+.1f}%",

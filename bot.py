@@ -651,8 +651,24 @@ def run(plan, state, kis):
         lock_at = float(rule.get("lock_at", plan.get("lock_at", 0)) or 0)
         if lock_at and mx[code] >= lock_at:
             sl_c = max(sl_c, float(rule.get("lock_floor", plan.get("lock_floor", 0.5))))
+        if h["rate"] <= sl_c and sl_c < 0 and h["rate"] > float(plan.get("peer_grace_floor", -6)) and plan.get("peer_grace", True):
+            # 흔들기인지 추세가 꺾인 건지: 같은 업종 관련주가 오늘 +1% 이상 버티면 하루 한 번 손절을 -6%까지 미룬다
+            g = state.setdefault("peer_grace", {})
+            if g.get(code) != now().date().isoformat():
+                pa = peer_avg_now(kis, state, code)
+                if pa is not None and pa >= 1.0:
+                    g[code] = now().date().isoformat()
+                    log(f"{h['name']} 손절선({sl_c:+.1f}%) 도달 · 관련주 평균 {pa:+.1f}%로 업종은 살아 있어 흔들기로 보고 -6%까지 유예")
+                    sl_c = float(plan.get("peer_grace_floor", -6))
+            elif g.get(code) == now().date().isoformat():
+                sl_c = float(plan.get("peer_grace_floor", -6))
         if h["rate"] <= sl_c:
             cut = (f"수익 지키기 {h['rate']:+.1f}% (최고 {mx[code]:+.1f}%)" if sl_c > 0 else f"손절 {h['rate']:+.1f}%")
+        elif plan.get("theme_fade_exit", True) and h["rate"] < 1 and now().minute % 5 == 0:
+            # 테마 이탈: 관련주들이 평균 -2% 이하로 함께 무너지는데 이 종목도 수익이 없으면 미리 정리
+            pa = peer_avg_now(kis, state, code)
+            if pa is not None and pa <= -2:
+                cut = f"테마 이탈 {h['rate']:+.1f}% (관련주 평균 {pa:+.1f}%)"
         elif days is not None and days >= hold_days:
             cut = f"{hold_days}일 경과 정리 {h['rate']:+.1f}%"
         elif d and plan.get("stall_days") and now().hour >= int(plan.get("stall_hour", 14)) and code not in peaks \
@@ -1111,7 +1127,8 @@ def apply_compound(plan, state):
 
 RISK_WORDS = ("압수수색", "수사", "검찰", "기소", "구속", "횡령", "배임", "부당이득", "불공정거래", "주가조작", "시세조종",
               "미공개", "상장폐지", "상폐", "관리종목", "거래정지", "매매정지", "불성실공시", "감사의견", "의견거절", "한정의견",
-              "반대매매", "주식담보", "유상증자", "감자", "투자경고", "투자위험", "투자주의", "소송", "분식", "제재", "영업정지")
+              "반대매매", "주식담보", "유상증자", "감자", "투자경고", "투자위험", "투자주의", "소송", "분식", "제재", "영업정지",
+              "특허 침해", "특허침해", "사임", "퇴사", "대표이사 변경", "최대주주 변경", "경영권 분쟁", "CB 발행", "전환사채")
 
 
 def risk_news(kis, code, today_only=False, n=20):
@@ -1136,6 +1153,25 @@ def risk_news(kis, code, today_only=False, n=20):
         if any(w in t for w in RISK_WORDS) and not any(w in t for w in ("무혐의", "해소", "해제", "철회", "기각")):
             return t, d
     return None
+
+
+def peer_avg_now(kis, state, code):
+    """산 종목의 관련주(살 때 기록) 오늘 평균 등락률. 관련주가 2개 미만이거나 못 구하면 None"""
+    feats = ((state.get("entry") or {}).get(code) or {}).get("features") or {}
+    peers = feats.get("peers") or []
+    if len(peers) < 2:
+        return None
+    import market
+    rs = []
+    for p in peers[:5]:
+        try:
+            q = market.quote(kis, p)
+            if q and q.get("rate") is not None:
+                rs.append(q["rate"])
+        except Exception:
+            pass
+        time.sleep(0.1)
+    return round(sum(rs) / len(rs), 1) if len(rs) >= 2 else None
 
 
 def weekend_hedge_exit(plan, state, kis):

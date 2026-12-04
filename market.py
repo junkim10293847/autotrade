@@ -117,7 +117,8 @@ def quote(kis, code):
     return {"now": now, "chg": chg, "rate": pct(now), "prev": prev, "open": num(o, "stck_oprc"),
             "high": hi, "low": lo, "high_rate": pct(hi), "low_rate": pct(lo),
             "w52_high": num(o, "w52_hgpr"), "w52_low": num(o, "w52_lwpr"), "vol": int(num(o, "acml_vol")),
-            "vol_ratio": num(o, "prdy_vrss_vol_rate")}  # 전일 대비 거래량 (%)
+            "vol_ratio": num(o, "prdy_vrss_vol_rate"),  # 전일 대비 거래량 (%)
+            "sector": o.get("bstp_kor_isnm") or ""}
 
 
 def strong(kis, idx_rate, n=5):
