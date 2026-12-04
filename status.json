@@ -1,25 +1,54 @@
 {
-  "updated": "2026-12-04T09:28+09:00",
+  "updated": "2026-12-04T09:40+09:00",
   "mode": "demo",
   "manual_done": {},
   "api": {
     "ok": true,
     "message": "계좌 잔고 조회 정상",
-    "checked": "2026-12-04T09:28:13+09:00",
+    "checked": "2026-12-04T09:40:34+09:00",
     "mode": "demo"
   },
-  "positions": [],
+  "positions": [
+    {
+      "code": "042700",
+      "name": "한미반도체",
+      "qty": 3,
+      "avg": 187933.333,
+      "now": 186100.0,
+      "rate": -0.98,
+      "days": 0,
+      "cost": 563800,
+      "value": 558300,
+      "pnl": -5500,
+      "tracked": true,
+      "buy_date": "2026-12-04"
+    },
+    {
+      "code": "047050",
+      "name": "포스코인터내셔널",
+      "qty": 12,
+      "avg": 52100.0,
+      "now": 52500.0,
+      "rate": 0.77,
+      "days": 0,
+      "cost": 625200,
+      "value": 630000,
+      "pnl": 4800,
+      "tracked": true,
+      "buy_date": "2026-12-04"
+    }
+  ],
   "total": {
-    "cost": 0,
-    "value": 0,
-    "pnl": 0,
-    "rate": 0,
+    "cost": 1189000,
+    "value": 1188300,
+    "pnl": -700,
+    "rate": -0.06,
     "cash": 8673053,
-    "assets": 9952886,
-    "limit": 1885025,
-    "invested": 0,
+    "assets": 9952026,
+    "limit": 1911175,
+    "invested": 1189000,
     "reserved": 0,
-    "remaining": 1885025
+    "remaining": 722175
   },
   "history": [
     {
@@ -233,21 +262,15 @@
     }
   ],
   "watch": {
-    "010120": {
-      "price": 168900,
-      "checked": "2026-12-04T09:27+09:00",
-      "state": "ordered",
-      "room": 1219450
+    "047050": {
+      "price": 52000,
+      "checked": "2026-12-04T09:40+09:00",
+      "state": "done"
     },
-    "203650": {
-      "price": 3875,
-      "checked": "2026-12-04T09:27+09:00",
-      "state": "ordered"
-    },
-    "069540": {
-      "price": 4035,
-      "checked": "2026-12-04T09:27+09:00",
-      "state": "above"
+    "042700": {
+      "price": 187900,
+      "checked": "2026-12-04T09:40+09:00",
+      "state": "done"
     }
   },
   "trail": {
@@ -297,6 +320,42 @@
   },
   "orders": [
     {
+      "order_no": "0000011225",
+      "side": "buy",
+      "code": "047050",
+      "name": "포스코인터내셔널",
+      "ordered_qty": 12,
+      "filled_qty": 12,
+      "filled_amount": 625200,
+      "avg_fill_price": 52100.0,
+      "remaining_qty": 0,
+      "status": "filled",
+      "reason": null,
+      "balance_qty": 12,
+      "balance_avg": 52100.0,
+      "limit_price": 52800.0,
+      "created": "2026-12-04T09:34+09:00",
+      "last_seen": "2026-12-04T09:40+09:00"
+    },
+    {
+      "order_no": "0000011245",
+      "side": "buy",
+      "code": "042700",
+      "name": "한미반도체",
+      "ordered_qty": 3,
+      "filled_qty": 3,
+      "filled_amount": 563800,
+      "avg_fill_price": 187933.33,
+      "remaining_qty": 0,
+      "status": "filled",
+      "reason": null,
+      "balance_qty": 3,
+      "balance_avg": 187933.333,
+      "limit_price": 189000.0,
+      "created": "2026-12-04T09:34+09:00",
+      "last_seen": "2026-12-04T09:40+09:00"
+    },
+    {
       "order_no": "0000031243",
       "side": "sell",
       "code": "010120",
@@ -312,7 +371,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-12-03T14:54+09:00",
-      "last_seen": "2026-12-04T09:27+09:00"
+      "last_seen": "2026-12-04T09:40+09:00"
     },
     {
       "order_no": "0000020118",
@@ -330,7 +389,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-12-03T11:12+09:00",
-      "last_seen": "2026-12-04T09:27+09:00"
+      "last_seen": "2026-12-04T09:40+09:00"
     },
     {
       "order_no": "0000017985",
@@ -348,7 +407,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-12-03T10:42+09:00",
-      "last_seen": "2026-12-04T09:27+09:00"
+      "last_seen": "2026-12-04T09:40+09:00"
     },
     {
       "order_no": "0000016264",
@@ -366,7 +425,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-12-03T10:22+09:00",
-      "last_seen": "2026-12-04T09:27+09:00"
+      "last_seen": "2026-12-04T09:40+09:00"
     },
     {
       "order_no": "0000011857",
@@ -384,7 +443,7 @@
       "balance_avg": 0.0,
       "limit_price": 22600.0,
       "created": "2026-12-03T09:40+09:00",
-      "last_seen": "2026-12-04T09:27+09:00"
+      "last_seen": "2026-12-04T09:40+09:00"
     },
     {
       "order_no": "0000011867",
@@ -402,7 +461,7 @@
       "balance_avg": 0.0,
       "limit_price": 163900.0,
       "created": "2026-12-03T09:40+09:00",
-      "last_seen": "2026-12-04T09:27+09:00"
+      "last_seen": "2026-12-04T09:40+09:00"
     },
     {
       "order_no": "0000011878",
@@ -420,7 +479,7 @@
       "balance_avg": 0.0,
       "limit_price": 31100.0,
       "created": "2026-12-03T09:40+09:00",
-      "last_seen": "2026-12-04T09:27+09:00"
+      "last_seen": "2026-12-04T09:40+09:00"
     },
     {
       "order_no": "0000001983",
@@ -438,7 +497,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-12-03T09:00+09:00",
-      "last_seen": "2026-12-04T09:27+09:00"
+      "last_seen": "2026-12-04T09:40+09:00"
     },
     {
       "order_no": "0000033933",
@@ -456,7 +515,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-12-02T15:00+09:00",
-      "last_seen": "2026-12-04T09:27+09:00"
+      "last_seen": "2026-12-04T09:40+09:00"
     },
     {
       "order_no": "0000017721",
@@ -474,7 +533,7 @@
       "balance_avg": 0.0,
       "limit_price": 163500.0,
       "created": "2026-12-02T10:30+09:00",
-      "last_seen": "2026-12-04T09:27+09:00"
+      "last_seen": "2026-12-04T09:40+09:00"
     },
     {
       "order_no": "0000017032",
@@ -492,7 +551,7 @@
       "balance_avg": 0.0,
       "limit_price": 26650.0,
       "created": "2026-12-02T10:26+09:00",
-      "last_seen": "2026-12-04T09:27+09:00"
+      "last_seen": "2026-12-04T09:40+09:00"
     },
     {
       "order_no": "0000017043",
@@ -510,7 +569,7 @@
       "balance_avg": 0.0,
       "limit_price": 36950.0,
       "created": "2026-12-02T10:26+09:00",
-      "last_seen": "2026-12-04T09:27+09:00"
+      "last_seen": "2026-12-04T09:40+09:00"
     },
     {
       "order_no": "0000015583",
@@ -528,7 +587,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-12-02T10:12+09:00",
-      "last_seen": "2026-12-04T09:27+09:00"
+      "last_seen": "2026-12-04T09:40+09:00"
     },
     {
       "order_no": "0000015591",
@@ -546,7 +605,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-12-02T10:12+09:00",
-      "last_seen": "2026-12-04T09:27+09:00"
+      "last_seen": "2026-12-04T09:40+09:00"
     },
     {
       "order_no": "0000015597",
@@ -564,7 +623,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-12-02T10:12+09:00",
-      "last_seen": "2026-12-04T09:27+09:00"
+      "last_seen": "2026-12-04T09:40+09:00"
     },
     {
       "order_no": "0000025095",
@@ -582,7 +641,7 @@
       "balance_avg": 0.0,
       "limit_price": 61500.0,
       "created": "2026-11-30T13:47+09:00",
-      "last_seen": "2026-12-04T09:27+09:00"
+      "last_seen": "2026-12-04T09:40+09:00"
     },
     {
       "order_no": "0000025100",
@@ -600,7 +659,7 @@
       "balance_avg": 0.0,
       "limit_price": 40500.0,
       "created": "2026-11-30T13:47+09:00",
-      "last_seen": "2026-12-04T09:27+09:00"
+      "last_seen": "2026-12-04T09:40+09:00"
     },
     {
       "order_no": "0000025106",
@@ -618,7 +677,7 @@
       "balance_avg": 0.0,
       "limit_price": 23450.0,
       "created": "2026-11-30T13:47+09:00",
-      "last_seen": "2026-12-04T09:27+09:00"
+      "last_seen": "2026-12-04T09:40+09:00"
     },
     {
       "order_no": "0000024739",
@@ -636,7 +695,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-11-30T13:40+09:00",
-      "last_seen": "2026-12-04T09:27+09:00"
+      "last_seen": "2026-12-04T09:40+09:00"
     },
     {
       "order_no": "0000024744",
@@ -654,7 +713,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-11-30T13:40+09:00",
-      "last_seen": "2026-12-04T09:27+09:00"
+      "last_seen": "2026-12-04T09:40+09:00"
     },
     {
       "order_no": "0000024752",
@@ -672,7 +731,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-11-30T13:40+09:00",
-      "last_seen": "2026-12-04T09:27+09:00"
+      "last_seen": "2026-12-04T09:40+09:00"
     },
     {
       "order_no": "0000024757",
@@ -690,7 +749,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-11-30T13:40+09:00",
-      "last_seen": "2026-12-04T09:27+09:00"
+      "last_seen": "2026-12-04T09:40+09:00"
     },
     {
       "order_no": "0000024762",
@@ -708,7 +767,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-11-30T13:40+09:00",
-      "last_seen": "2026-12-04T09:27+09:00"
+      "last_seen": "2026-12-04T09:40+09:00"
     }
   ]
 }
