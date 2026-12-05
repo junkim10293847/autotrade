@@ -50,8 +50,11 @@ def notify(title, body):
     try:
         topic = open(os.path.join(ROOT, "notify.txt"), encoding="utf-8").read().strip()
         if topic:
-            requests.post(f"https://ntfy.sh/{topic}", data=str(body).encode("utf-8"), timeout=10,
-                          headers={"Title": str(title), "Tags": "chart_with_upwards_trend"})
+            # 한글 제목은 HTTP 머리글로 못 보내서 JSON 방식으로 보낸다
+            r = requests.post("https://ntfy.sh/", timeout=10,
+                              json={"topic": topic, "title": str(title), "message": str(body), "tags": ["chart_with_upwards_trend"]})
+            if r.status_code >= 300:
+                print("알림 실패", r.status_code, r.text[:200])
     except Exception as e:
         print("알림 실패", e)
 
