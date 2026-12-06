@@ -627,11 +627,22 @@ def run(plan, state, kis):
     for c in list(state.get("maxrate", {})):
         if c not in held:
             state["maxrate"].pop(c, None)
+    for c in list(state.get("theme_peak", {})):
+        if c not in held:
+            state["theme_peak"].pop(c, None)
     # 모든 계좌 보유 종목을 감시한다. 과거 매수일이 저장되지 않은 종목은 14일 조건만 적용하지 않는다.
     #  - 익절: 증권사에 +익절가 지정가 매도 주문을 미리 걸어 둔다 (닿는 순간 체결)
     #  - 손절·기간 정리: 봇이 확인할 때 걸어 둔 익절 주문을 취소하고 시장가로 판다
     for code, h in held.items():
         rule = rules_by_code.get(code) or {}  # 공격 슬롯 종목은 따로 정한 손절·익절 폭
+        feats = ((state.get("entry") or {}).get(code) or {}).get("features") or {}
+        is_theme = bool(feats.get("theme")) and plan.get("theme_hold", True)
+        if is_theme:
+            # 테마 보유 모드: 테마주는 작게 팔지 않고 테마가 살아 있는 동안 크게 따라간다
+            #  - +3% 절반 익절 없음, +5% 찍은 뒤에야 +1.5% 아래로 안 내줌, 추적은 +5%부터 최고가 대비 -3%
+            #  - 매도 시점은 '테마 건강'(관련주 흐름)으로 판단 (아래 테마 점검)
+            rule = {**rule, "half_at": None, "lock_at": 5, "lock_floor": 1.5, "take_profit_pct": 5, "trail_pct": 3,
+                    "tp_mode": "trail", **(plan.get("theme_hold_rules") or {})}
         sl_c = float(rule.get("stop_loss_pct", sl))
         half_done = state.setdefault("half_done", {})
         if code in half_done:
@@ -667,6 +678,20 @@ def run(plan, state, kis):
                 sl_c = float(plan.get("peer_grace_floor", -6))
         if h["rate"] <= sl_c:
             cut = (f"수익 지키기 {h['rate']:+.1f}% (최고 {mx[code]:+.1f}%)" if sl_c > 0 else f"손절 {h['rate']:+.1f}%")
+        elif is_theme and (now().minute % 3 == 0 or now().strftime("%H:%M") >= "15:10"):
+            # 테마 점검 (3분마다): 매도 시점은 테마가 꺾이는 신호로 판단
+            pa = peer_avg_now(kis, state, code)
+            th = state.setdefault("theme_peak", {})
+            if pa is not None:
+                th[code] = max(float(th.get(code, pa)), pa)
+                drop = th[code] - pa
+                if pa <= -2:
+                    cut = f"테마 붕괴 {h['rate']:+.1f}% (관련주 평균 {pa:+.1f}%)"
+                elif drop >= 4 and h["rate"] > 0:
+                    cut = f"테마 꺾임 {h['rate']:+.1f}% (관련주 평균 최고 {th[code]:+.1f}% → {pa:+.1f}%)"
+                elif now().strftime("%H:%M") >= "15:10" and pa < 0 and state.get("theme_eod", {}).get(code) != now().date().isoformat():
+                    state.setdefault("theme_eod", {})[code] = now().date().isoformat()
+                    cut = f"테마 약화 마감 정리 {h['rate']:+.1f}% (관련주 평균 {pa:+.1f}%, 하룻밤 넘기지 않음)"
         elif plan.get("theme_fade_exit", True) and h["rate"] < 1 and now().minute % 5 == 0:
             # 테마 이탈: 관련주들이 평균 -2% 이하로 함께 무너지는데 이 종목도 수익이 없으면 미리 정리
             pa = peer_avg_now(kis, state, code)
@@ -681,7 +706,11 @@ def run(plan, state, kis):
             tdays = sum(1 for i in range(1, (now().date() - bd).days + 1)
                         if (bd + timedelta(days=i)).weekday() < 5)
             if tdays >= int(plan["stall_days"]) and h["rate"] < float(plan.get("stall_pct", 2)):
-                cut = f"횡보 정리 {tdays}거래일 {h['rate']:+.1f}%"
+                pa = peer_avg_now(kis, state, code) if is_theme else None
+                if is_theme and pa is not None and pa >= 0 and tdays < 3:
+                    pass  # 테마가 살아 있으면(관련주 평균 플러스) 3거래일까지는 횡보로 정리하지 않는다
+                else:
+                    cut = f"횡보 정리 {tdays}거래일 {h['rate']:+.1f}%"
         if cut and cut.startswith("손절") and str(plan.get("stop_hold_until", "")) >= now().date().isoformat():
             # 급락장 손절 보류: 앱에서 정한 날까지 손절 매도를 하지 않고 지켜본다 (익절은 그대로)
             held_log = state.setdefault("stop_hold_logged", {})

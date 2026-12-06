@@ -30,6 +30,7 @@ VARIANTS = {
     "B_넓게": {"sl": -5, "half": 5, "tp": 7, "trail": 2.5, "lock": 4, "floor": 1},
     "C_짧게": {"sl": -3, "half": 2, "tp": 3, "trail": 1, "lock": 1.5, "floor": 0.3},
     "D_추적만": {"sl": -4, "half": None, "tp": 4, "trail": 2, "lock": 3, "floor": 1},
+    "E_테마보유": {"sl": -4, "half": None, "tp": 5, "trail": 3, "lock": 5, "floor": 1.5},
 }
 
 
