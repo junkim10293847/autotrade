@@ -213,6 +213,44 @@ def auto_tune(d):
     bot.save(FILE, d)
 
 
+def after_sell(kis, d):
+    """매도 타이밍 채점: 판 뒤 그날 종가·다음 날 종가가 매도가보다 얼마나 갔는지 (판 뒤 더 올랐으면 너무 일찍 판 것)
+    + 종목 선정 채점: 산 뒤 최고 수익률(max_rate) 대비 실제로 챙긴 수익률(포착률)"""
+    j = bot.load(bot.JOURNAL, {"trades": []})
+    a = d.setdefault("after_sell", {})
+    today = bot.now().date().isoformat()
+    for t in j.get("trades", [])[-60:]:
+        sold = str(t.get("sold_at") or "")[:10]
+        if not sold or not t.get("sell_price") or (bot.now().date() - __import__("datetime").date.fromisoformat(sold)).days > 4:
+            continue
+        rec = a.setdefault(t["id"], {"name": t.get("name"), "code": t.get("code"), "sold": sold, "sell": t["sell_price"],
+                                      "rate": t.get("rate"), "max_rate": t.get("max_rate"), "reason": t.get("reason")})
+        if "d1" in rec:
+            continue
+        try:
+            p = kis.price(t["code"])
+        except Exception:
+            p = None
+        time.sleep(0.06)
+        if not p:
+            continue
+        after = round((p / float(t["sell_price"]) - 1) * 100, 2)
+        if sold == today:
+            rec["d0"] = after   # 판 날 마지막 확인 가격 기준
+        elif bot.now().strftime("%H:%M") >= "15:15":
+            rec["d1"] = after   # 다음 거래일 마감 무렵 기준
+    vals = [v for v in a.values() if "d0" in v or "d1" in v]
+    early = [v for v in vals if (v.get("d1", v.get("d0")) or 0) >= 2]
+    cap = [v["rate"] / v["max_rate"] for v in vals if v.get("rate") is not None and (v.get("max_rate") or 0) > 0.5]
+    recent = [t for t in j.get("trades", []) if str(t.get("sold_at") or "")[:10] >= "2026-12-07" and t.get("max_rate") is not None]
+    d["pick_score"] = {"n": len(recent),
+                       "hit3": round(sum(1 for t in recent if t["max_rate"] >= 3) / len(recent) * 100) if recent else None,
+                       "hit_minus4_first": None}
+    d["timing_score"] = {"n": len(vals), "too_early": len(early),
+                         "avg_after": round(sum(v.get("d1", v.get("d0")) for v in vals) / len(vals), 2) if vals else None,
+                         "capture": round(sum(cap) / len(cap) * 100) if cap else None}
+
+
 def main():
     if not bot.market_open() and "--force" not in sys.argv:
         n = bot.now()
@@ -225,6 +263,11 @@ def main():
     except Exception:
         kis = bot.KIS(plan.get("mode", "demo"), plan.get("accounts"))
     d = update(kis)
+    try:
+        after_sell(kis, d)
+        bot.save(FILE, d)
+    except Exception as e:
+        print("매도 타이밍 채점 실패", e)
     auto_tune(d)
 
 
