@@ -241,7 +241,9 @@ def after_sell(kis, d):
             rec["d1"] = after   # 다음 거래일 마감 무렵 기준
     vals = [v for v in a.values() if "d0" in v or "d1" in v]
     early = [v for v in vals if (v.get("d1", v.get("d0")) or 0) >= 2]
-    cap = [v["rate"] / v["max_rate"] for v in vals if v.get("rate") is not None and (v.get("max_rate") or 0) > 0.5]
+    # 포착률: 한 번이라도 +2% 이상 갔던 매매만, 최고 수익 중 실제로 챙긴 비율 (-100%~100%로 자름)
+    cap = [max(-1.0, min(1.0, v["rate"] / v["max_rate"])) for v in vals
+           if v.get("rate") is not None and (v.get("max_rate") or 0) >= 2]
     recent = [t for t in j.get("trades", []) if str(t.get("sold_at") or "")[:10] >= "2026-12-07" and t.get("max_rate") is not None]
     d["pick_score"] = {"n": len(recent),
                        "hit3": round(sum(1 for t in recent if t["max_rate"] >= 3) / len(recent) * 100) if recent else None,
