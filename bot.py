@@ -1698,6 +1698,9 @@ def rebreak_check(state, kis):
             hits.append(code)
             log(f"재돌파 감지 · {v['name']} 오늘 고가 {won(v['high'])} 다시 돌파 ({won(p)}) → 바로 다시 평가")
             rb.pop(code, None)
+            # v111: 한 종목은 하루 한 번만 재돌파로 다시 평가 (다시 탈락하면 감시 목록에 또 들어가 반복되던 문제)
+            state.setdefault("rebreak_done", {})[code] = today
+    state["rebreak_done"] = {c: d for c, d in (state.get("rebreak_done") or {}).items() if d == today}
     if hits:
         need = state.setdefault("need_plan", {"since": now().isoformat(timespec="minutes"), "sold": []})
         if isinstance(need, dict):
@@ -1721,6 +1724,7 @@ def watch(plan, state, kis, mode):
         except Exception as e:
             print("재돌파 확인 실패", e)
         if state.get("need_plan") and now().strftime("%H:%M") < "14:30":
+            save(STATE, state)  # v111: 재돌파 감지 결과를 저장한 뒤 플래너 실행 (안 하면 플래너가 재돌파를 모르고 또 탈락시킴)
             subprocess.run([sys.executable, "planner.py", "--auto"], timeout=240)
         plan = load(PLAN, {})
         state = load(STATE, {})

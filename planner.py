@@ -528,6 +528,7 @@ def make(plan, state, kis):
             REJ_LIST.append((code, name, closes[0] if closes else None, "장중 밀림 제외"))
             t = TODAY.get(code) or {}
             if plan.get("selection") == "momentum" and t.get("high") and len(REBREAK) < 15 \
+                    and (state.get("rebreak_done") or {}).get(code) != bot.now().date().isoformat() \
                     and closes[0] > closes[1] and avg_value(code) >= float(plan.get("min_value_krw", 10_000_000_000)):
                 # 재돌파 감시: 오늘 오르다 밀린 종목은 바로 사지 않되, 오늘 고가를 다시 넘으면 그때 산다
                 REBREAK[code] = {"name": name, "high": t["high"], "open": t["open"], "at": bot.now().isoformat(timespec="minutes")}
