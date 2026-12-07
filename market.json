@@ -1,50 +1,50 @@
 {
-  "updated": "2026-12-07T10:38+09:00",
+  "updated": "2026-12-07T10:47+09:00",
   "date": "2026-12-07",
   "src": "real",
   "kospi": {
-    "now": 5249.37,
-    "chg": 7.82,
-    "rate": 0.15,
+    "now": 5235.22,
+    "chg": -6.33,
+    "rate": -0.12,
     "open": 5341.38,
     "high": 5341.44,
     "low": 5128.12,
     "low_rate": -2.16,
     "high_rate": 1.91,
-    "up": 497,
-    "down": 366,
-    "flat": 44,
+    "up": 523,
+    "down": 357,
+    "flat": 27,
     "limit_up": 0,
     "limit_down": 0,
-    "amount_eok": 64958,
+    "amount_eok": 69106,
     "prev_amount_eok": 260457,
     "year_high": 9385.59,
-    "from_year_high": 44.07
+    "from_year_high": 44.22
   },
   "kosdaq": {
-    "now": 713.33,
-    "chg": 1.94,
-    "rate": 0.27,
+    "now": 712.62,
+    "chg": 1.23,
+    "rate": 0.17,
     "open": 723.38,
     "high": 728.71,
     "low": 699.57,
     "low_rate": -1.66,
     "high_rate": 2.43,
-    "up": 821,
-    "down": 833,
-    "flat": 95,
+    "up": 812,
+    "down": 861,
+    "flat": 76,
     "limit_up": 7,
     "limit_down": 0,
-    "amount_eok": 35182,
+    "amount_eok": 36606,
     "prev_amount_eok": 93437,
     "year_high": 1229.42,
-    "from_year_high": 41.98
+    "from_year_high": 42.04
   },
   "flows": {
     "kospi": {
-      "foreign": -768,
-      "inst": 945,
-      "person": -611
+      "foreign": -1398,
+      "inst": 1388,
+      "person": -432
     },
     "kosdaq": null
   },
@@ -57,22 +57,22 @@
       "rate": 4.31,
       "prev": 51100.0,
       "open": 51700.0,
-      "high": 53300.0,
+      "high": 53400.0,
       "low": 51700.0,
-      "high_rate": 4.31,
+      "high_rate": 4.5,
       "low_rate": 1.17,
       "w52_high": 91200.0,
       "w52_low": 44700.0,
-      "vol": 115997,
-      "vol_ratio": 21.51,
+      "vol": 125030,
+      "vol_ratio": 23.18,
       "sector": "유통"
     },
     "114800": {
       "name": "KODEX 인버스",
       "held": false,
-      "now": 1255.0,
-      "chg": 2.0,
-      "rate": 0.16,
+      "now": 1258.0,
+      "chg": 5.0,
+      "rate": 0.4,
       "prev": 1253.0,
       "open": 1228.0,
       "high": 1284.0,
@@ -81,41 +81,16 @@
       "low_rate": -2.08,
       "w52_high": 2640.0,
       "w52_low": 828.0,
-      "vol": 714054659,
-      "vol_ratio": 36.69,
+      "vol": 761748446,
+      "vol_ratio": 39.14,
       "sector": "ETF(실물복제/수익증권)"
     }
   },
   "news": [
     {
-      "time": "10:38",
-      "title": "반도체 호황에도 체감경기는 싸늘…예정처 \"파급 효과에 시차\"",
-      "src": "연합뉴스"
-    },
-    {
-      "time": "10:38",
-      "title": "오전장 기술적 분석 특징주 B(코스닥)",
-      "src": "인포스탁"
-    },
-    {
-      "time": "10:38",
-      "title": "오전장 기술적 분석 특징주 A(코스닥)",
-      "src": "인포스탁"
-    },
-    {
-      "time": "10:38",
-      "title": "대만 가권지수, 장중 5% 하락",
-      "src": "연합뉴스"
-    },
-    {
-      "time": "10:38",
-      "title": "오전장 기술적 분석 특징주 B(코스피)",
-      "src": "인포스탁"
-    },
-    {
-      "time": "10:38",
-      "title": "오전장 기술적 분석 특징주 A(코스피)",
-      "src": "인포스탁"
+      "time": "10:46",
+      "title": "국평 분양가 5억원대...'용인반도체클러스터 동일하이빌' 본격 공급",
+      "src": "파이낸셜"
     }
   ],
   "intraday": [
@@ -168,6 +143,11 @@
       "t": "10:38",
       "kospi": 0.15,
       "kosdaq": 0.27
+    },
+    {
+      "t": "10:47",
+      "kospi": -0.12,
+      "kosdaq": 0.17
     }
   ],
   "trails": {
@@ -211,6 +191,10 @@
       {
         "t": "10:38",
         "p": 53300.0
+      },
+      {
+        "t": "10:47",
+        "p": 53300.0
       }
     ],
     "114800": [
@@ -253,6 +237,10 @@
       {
         "t": "10:38",
         "p": 1255.0
+      },
+      {
+        "t": "10:47",
+        "p": 1258.0
       }
     ]
   },
@@ -392,82 +380,83 @@
     },
     {
       "date": "2026-12-07",
-      "kospi": 5249.37,
-      "kospi_rate": 0.15,
-      "kosdaq": 713.33,
-      "kosdaq_rate": 0.27
+      "kospi": 5235.22,
+      "kospi_rate": -0.12,
+      "kosdaq": 712.62,
+      "kosdaq_rate": 0.17
     }
   ],
   "strong": {
     "checked": 106,
-    "beat": 77,
+    "beat": 79,
     "top": [
       {
         "code": "018260",
         "name": "삼성에스디에스",
-        "now": 275500.0,
-        "rate": 15.76,
-        "rel": 15.61,
-        "vol_ratio": 69,
+        "now": 272000.0,
+        "rate": 14.29,
+        "rel": 14.41,
+        "vol_ratio": 76,
         "low_rate": 3.36,
         "high_rate": 16.39,
-        "score": 14.55,
+        "score": 13.6,
         "hot": true
       },
       {
         "code": "001040",
         "name": "CJ",
-        "now": 136800.0,
-        "rate": 6.96,
-        "rel": 6.81,
-        "vol_ratio": 150,
+        "now": 138100.0,
+        "rate": 7.97,
+        "rel": 8.09,
+        "vol_ratio": 170,
         "low_rate": -0.63,
-        "high_rate": 7.74,
-        "score": 7.99,
+        "high_rate": 7.97,
+        "score": 9.62,
         "hot": false
       },
       {
         "code": "004990",
         "name": "롯데지주",
-        "now": 23950.0,
-        "rate": 7.4,
-        "rel": 7.25,
-        "vol_ratio": 116,
+        "now": 24250.0,
+        "rate": 8.74,
+        "rel": 8.86,
+        "vol_ratio": 127,
         "low_rate": 0.67,
-        "high_rate": 7.62,
-        "score": 7.68,
+        "high_rate": 8.97,
+        "score": 9.54,
         "hot": false
       },
       {
         "code": "010130",
         "name": "고려아연",
-        "now": 981000.0,
-        "rate": 9.61,
-        "rel": 9.46,
-        "vol_ratio": 40,
+        "now": 987000.0,
+        "rate": 10.28,
+        "rel": 10.4,
+        "vol_ratio": 45,
         "low_rate": 1.23,
-        "high_rate": 9.83,
-        "score": 6.83,
-        "hot": false
+        "high_rate": 10.39,
+        "score": 8.07,
+        "hot": true
       },
       {
         "code": "003550",
         "name": "LG",
-        "now": 102900.0,
-        "rate": 6.85,
-        "rel": 6.7,
-        "vol_ratio": 75,
+        "now": 103800.0,
+        "rate": 7.79,
+        "rel": 7.91,
+        "vol_ratio": 85,
         "low_rate": 1.25,
-        "high_rate": 7.27,
-        "score": 5.88,
+        "high_rate": 7.89,
+        "score": 7.43,
         "hot": false
       }
     ]
   },
   "summary": [
-    "보합권 · 코스피 +0.15%, 코스닥 +0.27%",
-    "장중 저점 -2.2%에서 2.3%p 회복한 상태",
-    "코스피 907종목 중 상승 497 · 하락 366",
-    "수급: 외국인 -768억 · 기관 +945억 · 개인 -611억 → 기관 매수 주도"
+    "보합권 · 코스피 -0.12%, 코스닥 +0.17%",
+    "장중 저점 -2.2%에서 2.0%p 회복한 상태",
+    "장중 고점 +1.9%에서 2.0%p 밀린 상태",
+    "코스피 907종목 중 상승 523 · 하락 357",
+    "수급: 외국인 -1,398억 · 기관 +1,388억 · 개인 -432억 → 외국인 매도 주도"
   ]
 }
