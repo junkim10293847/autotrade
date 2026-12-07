@@ -60,7 +60,7 @@ def add(cands, rejected, minfo):
         per[reason] = per.get(reason, 0) + 1
         new.append({"code": code, "name": name, "entry": float(price), "at": t, "date": today,
                     "group": "탈락:" + reason, "features": None, "market": None})
-    room = MAX_OPEN - len(d["open"])
+    room = MAX_OPEN - sum(1 for e in d["open"] if not str(e.get("group", "")).startswith("실험"))
     d["open"] += new[:max(0, room)]
     bot.save(FILE, d)
     print("그림자 매매 추가", len(new[:max(0, room)]), "· 열린 기록", len(d["open"]))
@@ -174,6 +174,12 @@ def summarize(closed):
     for e in passed:
         g.setdefault("테마" if (e.get("features") or {}).get("theme") else "일반", []).append(e["sim"]["A_현재"].get("result"))
     s["by_theme"] = {b: _stat([x for x in xs if x is not None]) for b, xs in g.items()}
+    # 실험 B·C: 같은 종목을 여러 매도 규칙으로 (테마는 E_테마보유가 본 규칙)
+    s["experiments"] = {}
+    for gname in sorted({e["group"] for e in closed if str(e["group"]).startswith("실험")}):
+        es = [e for e in closed if e["group"] == gname]
+        s["experiments"][gname] = {k: _stat([e["sim"][k]["result"] for e in es if "result" in e["sim"].get(k, {})])
+                                   for k in ("A_현재", "D_추적만", "E_테마보유")}
     return s
 
 
@@ -253,6 +259,65 @@ def after_sell(kis, d):
                          "capture": round(sum(cap) / len(cap) * 100) if cap else None}
 
 
+EXP_MAX = 20  # 실험 기록은 일반 그림자 기록(MAX_OPEN)과 따로 센다
+
+
+def experiments(kis, d):
+    """실험 B·C (12/7 존박 결정 · 그림자로만 기록, 실제 주문 없음 · 12/18 평가 때 채택 여부 결정)
+    B 테마 대장 눌림: 뜨거운 테마에서 오늘 +12% 넘게 오른 대장주가 고점 대비 3~8% 눌렸지만 시가 위에서 버틸 때
+    C 테마 2등주: 같은 뜨거운 테마에서 아직 +3~8%만 오른 종목이 고가 근처(고점 대비 -3% 이내)·시가 위일 때"""
+    n = bot.now()
+    hm = n.strftime("%H:%M")
+    if n.weekday() >= 5 or not ("09:05" <= hm <= "14:30"):
+        return
+    import planner
+    pool = {**planner.ranked(kis, 40, "3"), **planner.ranked(kis, 40, "1")}
+    planner.sector_heat(kis, pool)
+    if not planner.HOT:
+        print("실험 B·C · 뜨거운 테마 없음")
+        return
+    today = n.date().isoformat()
+    have = {(e["code"], e["date"]) for e in d["open"]} | {(e["code"], e["date"]) for e in d["closed"][-300:]}
+    nexp = sum(1 for e in d["open"] if str(e.get("group", "")).startswith("실험"))
+    cnt = {"B": 0, "C": 0}
+    t = n.isoformat(timespec="minutes")
+    for code, name in sorted(pool.items(), key=lambda x: -planner.RANK_RATE.get(x[0], 0)):
+        if nexp >= EXP_MAX:
+            break
+        if not planner.hot(code) or (code, today) in have:
+            continue
+        r = planner.RANK_RATE.get(code, 0)
+        kind = "B" if 12 < r < 27 else "C" if 3 <= r <= 8 else None
+        if not kind or cnt[kind] >= 3:
+            continue
+        try:
+            closes = planner.daily(kis, code)
+        except Exception as ex:
+            print(name, "일봉 실패", ex)
+            continue
+        time.sleep(0.1)
+        td = planner.TODAY.get(code) or {}
+        if not closes or not td.get("high") or not td.get("open"):
+            continue
+        now = closes[0]
+        pb = (td["high"] - now) / td["high"] * 100
+        if kind == "B" and not (3 <= pb <= 8 and now >= td["open"]):
+            continue
+        if kind == "C" and not (pb <= 3 and now >= td["open"]):
+            continue
+        cnt[kind] += 1
+        nexp += 1
+        sec = planner.SECTOR.get(code)
+        d["open"].append({"code": code, "name": name, "entry": float(now), "at": t, "date": today,
+                          "group": "실험B:테마 대장 눌림" if kind == "B" else "실험C:테마 2등주",
+                          "features": {"day": round(r, 1), "pullback": round(pb, 1), "theme": sec,
+                                       "theme_avg": (planner.HOT.get(sec) or {}).get("avg"),
+                                       "value_avg20_eok": round(planner.avg_value(code) / 1e8)},
+                          "market": None})
+        print("실험", kind, name, f"오늘 {r:+.1f}% · 고점 대비 -{pb:.1f}%")
+    bot.save(FILE, d)
+
+
 def main():
     if not bot.market_open() and "--force" not in sys.argv:
         n = bot.now()
@@ -265,6 +330,11 @@ def main():
     except Exception:
         kis = bot.KIS(plan.get("mode", "demo"), plan.get("accounts"))
     d = update(kis)
+    try:
+        experiments(kis, d or load())
+        d = load()
+    except Exception as e:
+        print("실험 B·C 기록 실패", e)
     try:
         after_sell(kis, d)
         bot.save(FILE, d)
