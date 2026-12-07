@@ -1,50 +1,50 @@
 {
-  "updated": "2026-12-07T09:47+09:00",
+  "updated": "2026-12-07T09:56+09:00",
   "date": "2026-12-07",
   "src": "real",
   "kospi": {
-    "now": 5188.27,
-    "chg": -53.28,
-    "rate": -1.02,
+    "now": 5186.72,
+    "chg": -54.83,
+    "rate": -1.05,
     "open": 5341.38,
     "high": 5341.44,
-    "low": 5180.6,
-    "low_rate": -1.16,
+    "low": 5177.17,
+    "low_rate": -1.23,
     "high_rate": 1.91,
-    "up": 420,
-    "down": 432,
-    "flat": 48,
+    "up": 410,
+    "down": 435,
+    "flat": 55,
     "limit_up": 0,
     "limit_down": 0,
-    "amount_eok": 40258,
+    "amount_eok": 44662,
     "prev_amount_eok": 260457,
     "year_high": 9385.59,
-    "from_year_high": 44.72
+    "from_year_high": 44.74
   },
   "kosdaq": {
-    "now": 705.9,
-    "chg": -5.49,
-    "rate": -0.77,
+    "now": 706.63,
+    "chg": -4.76,
+    "rate": -0.67,
     "open": 723.38,
     "high": 728.71,
-    "low": 705.68,
-    "low_rate": -0.8,
+    "low": 705.04,
+    "low_rate": -0.89,
     "high_rate": 2.43,
-    "up": 627,
-    "down": 1014,
-    "flat": 105,
-    "limit_up": 5,
+    "up": 654,
+    "down": 1009,
+    "flat": 83,
+    "limit_up": 6,
     "limit_down": 0,
-    "amount_eok": 21363,
+    "amount_eok": 23687,
     "prev_amount_eok": 93437,
     "year_high": 1229.42,
-    "from_year_high": 42.58
+    "from_year_high": 42.52
   },
   "flows": {
     "kospi": {
-      "foreign": -4,
-      "inst": -158,
-      "person": -104
+      "foreign": -242,
+      "inst": 50,
+      "person": -77
     },
     "kosdaq": null
   },
@@ -52,9 +52,9 @@
     "047050": {
       "name": "포스코인터내셔널",
       "held": true,
-      "now": 52300.0,
-      "chg": 1200.0,
-      "rate": 2.35,
+      "now": 52400.0,
+      "chg": 1300.0,
+      "rate": 2.54,
       "prev": 51100.0,
       "open": 51700.0,
       "high": 53000.0,
@@ -63,8 +63,8 @@
       "low_rate": 1.17,
       "w52_high": 91200.0,
       "w52_low": 44700.0,
-      "vol": 60128,
-      "vol_ratio": 11.15,
+      "vol": 70144,
+      "vol_ratio": 13.01,
       "sector": "유통"
     },
     "114800": {
@@ -75,14 +75,14 @@
       "rate": 1.36,
       "prev": 1253.0,
       "open": 1228.0,
-      "high": 1271.0,
+      "high": 1272.0,
       "low": 1227.0,
-      "high_rate": 1.44,
+      "high_rate": 1.52,
       "low_rate": -2.08,
       "w52_high": 2640.0,
       "w52_low": 828.0,
-      "vol": 378690694,
-      "vol_ratio": 19.46,
+      "vol": 430845736,
+      "vol_ratio": 22.14,
       "sector": "ETF(실물복제/수익증권)"
     }
   },
@@ -118,6 +118,11 @@
       "t": "09:48",
       "kospi": -1.02,
       "kosdaq": -0.77
+    },
+    {
+      "t": "09:56",
+      "kospi": -1.05,
+      "kosdaq": -0.67
     }
   ],
   "trails": {
@@ -141,6 +146,10 @@
       {
         "t": "09:48",
         "p": 52300.0
+      },
+      {
+        "t": "09:56",
+        "p": 52400.0
       }
     ],
     "114800": [
@@ -162,6 +171,10 @@
       },
       {
         "t": "09:48",
+        "p": 1270.0
+      },
+      {
+        "t": "09:56",
         "p": 1270.0
       }
     ]
@@ -302,82 +315,82 @@
     },
     {
       "date": "2026-12-07",
-      "kospi": 5188.27,
-      "kospi_rate": -1.02,
-      "kosdaq": 705.9,
-      "kosdaq_rate": -0.77
+      "kospi": 5186.72,
+      "kospi_rate": -1.05,
+      "kosdaq": 706.63,
+      "kosdaq_rate": -0.67
     }
   ],
   "strong": {
     "checked": 106,
-    "beat": 78,
+    "beat": 77,
     "top": [
-      {
-        "code": "018260",
-        "name": "삼성에스디에스",
-        "now": 255000.0,
-        "rate": 7.14,
-        "rel": 8.16,
-        "vol_ratio": 38,
-        "low_rate": 3.36,
-        "high_rate": 10.92,
-        "score": 5.34,
-        "hot": false
-      },
       {
         "code": "001040",
         "name": "CJ",
-        "now": 134600.0,
-        "rate": 5.24,
-        "rel": 6.26,
-        "vol_ratio": 72,
+        "now": 135800.0,
+        "rate": 6.18,
+        "rel": 7.23,
+        "vol_ratio": 87,
         "low_rate": -0.63,
-        "high_rate": 5.55,
-        "score": 5.29,
-        "hot": false
-      },
-      {
-        "code": "003550",
-        "name": "LG",
-        "now": 101800.0,
-        "rate": 5.71,
-        "rel": 6.73,
-        "vol_ratio": 35,
-        "low_rate": 1.25,
-        "high_rate": 6.85,
-        "score": 3.66,
+        "high_rate": 6.57,
+        "score": 6.83,
         "hot": false
       },
       {
         "code": "004990",
         "name": "롯데지주",
-        "now": 23250.0,
-        "rate": 4.26,
-        "rel": 5.28,
-        "vol_ratio": 54,
+        "now": 23500.0,
+        "rate": 5.38,
+        "rel": 6.43,
+        "vol_ratio": 64,
         "low_rate": 0.67,
-        "high_rate": 5.16,
-        "score": 3.52,
+        "high_rate": 5.61,
+        "score": 5.15,
+        "hot": false
+      },
+      {
+        "code": "018260",
+        "name": "삼성에스디에스",
+        "now": 253000.0,
+        "rate": 6.3,
+        "rel": 7.35,
+        "vol_ratio": 39,
+        "low_rate": 3.36,
+        "high_rate": 10.92,
+        "score": 4.67,
         "hot": false
       },
       {
         "code": "003490",
         "name": "대한항공",
-        "now": 31900.0,
-        "rate": 4.08,
-        "rel": 5.1,
-        "vol_ratio": 51,
+        "now": 32150.0,
+        "rate": 4.89,
+        "rel": 5.94,
+        "vol_ratio": 60,
         "low_rate": 1.14,
         "high_rate": 5.71,
-        "score": 3.16,
+        "score": 4.45,
+        "hot": false
+      },
+      {
+        "code": "003550",
+        "name": "LG",
+        "now": 101000.0,
+        "rate": 4.88,
+        "rel": 5.93,
+        "vol_ratio": 41,
+        "low_rate": 1.25,
+        "high_rate": 6.85,
+        "score": 3.38,
         "hot": false
       }
     ]
   },
   "summary": [
-    "약세 · 코스피 -1.02%, 코스닥 -0.77%",
-    "장중 고점 +1.9%에서 2.9%p 밀린 상태",
-    "코스피 900종목 중 상승 420 · 하락 432",
-    "수급: 외국인 -4억 · 기관 -158억 · 개인 -104억 → 기관 매도 주도"
+    "약세 · 코스피 -1.05%, 코스닥 -0.67%",
+    "장중 고점 +1.9%에서 3.0%p 밀린 상태",
+    "코스피 900종목 중 상승 410 · 하락 435",
+    "수급: 외국인 -242억 · 기관 +50억 · 개인 -77억 → 외국인 매도 주도"
   ]
 }
