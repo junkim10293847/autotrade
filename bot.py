@@ -909,6 +909,8 @@ def run(plan, state, kis):
         if att:
             watch[code] = {**watch.get(code, {}), "state": "done", "checked": now().isoformat(timespec="minutes")}
             continue
+        if plan.get("selection") == "momentum" and code in held_now:
+            continue  # 이미 들고 있는 종목은 더 사지 않는다 (지난 계획이 새 계획에 남아 추가 매수되는 일 방지)
         # 같은 계획 안에서의 재매수는 위 attempt 기록이 막는다. 예전에 사고판 종목도 새 계획이면 다시 살 수 있다.
         eligible.append(item)
     if dropped:
@@ -929,7 +931,9 @@ def run(plan, state, kis):
                 state["stale_plan_day"] = now().date().isoformat()
                 log(f"어제({cd}) 고른 계획은 오늘 사지 않음 · 오늘 장중 흐름으로 새로 고름")
             eligible = []
-            state["need_plan"] = state.get("need_plan") or {"since": now().isoformat(timespec="minutes"), "sold": [], "note": "새 날"}
+            if state.get("stale_need_day") != now().date().isoformat():  # 새 계획 요청은 하루 한 번만 (반복 요청·기록 방지)
+                state["stale_need_day"] = now().date().isoformat()
+                state["need_plan"] = state.get("need_plan") or {"since": now().isoformat(timespec="minutes"), "sold": [], "note": "새 날"}
     for item in eligible:
         code, name = item["code"], item.get("name", item["code"])
         if code in state.get("half_done", {}):
