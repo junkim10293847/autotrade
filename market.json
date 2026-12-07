@@ -1,50 +1,50 @@
 {
-  "updated": "2026-12-07T11:48+09:00",
+  "updated": "2026-12-07T11:57+09:00",
   "date": "2026-12-07",
   "src": "real",
   "kospi": {
-    "now": 5252.67,
-    "chg": 11.12,
-    "rate": 0.21,
+    "now": 5271.96,
+    "chg": 30.41,
+    "rate": 0.58,
     "open": 5341.38,
     "high": 5341.44,
     "low": 5128.12,
     "low_rate": -2.16,
     "high_rate": 1.91,
-    "up": 576,
-    "down": 289,
-    "flat": 43,
+    "up": 615,
+    "down": 258,
+    "flat": 35,
     "limit_up": 0,
     "limit_down": 0,
-    "amount_eok": 88395,
+    "amount_eok": 90410,
     "prev_amount_eok": 260457,
     "year_high": 9385.59,
-    "from_year_high": 44.03
+    "from_year_high": 43.83
   },
   "kosdaq": {
-    "now": 709.03,
-    "chg": -2.36,
-    "rate": -0.33,
+    "now": 712.8,
+    "chg": 1.41,
+    "rate": 0.2,
     "open": 723.38,
     "high": 728.71,
     "low": 699.57,
     "low_rate": -1.66,
     "high_rate": 2.43,
-    "up": 818,
-    "down": 836,
-    "flat": 97,
+    "up": 880,
+    "down": 779,
+    "flat": 92,
     "limit_up": 7,
     "limit_down": 0,
-    "amount_eok": 43376,
+    "amount_eok": 43976,
     "prev_amount_eok": 93437,
     "year_high": 1229.42,
-    "from_year_high": 42.33
+    "from_year_high": 42.02
   },
   "flows": {
     "kospi": {
-      "foreign": -1948,
-      "inst": 2509,
-      "person": -1048
+      "foreign": -2177,
+      "inst": 2781,
+      "person": -1092
     },
     "kosdaq": null
   },
@@ -52,9 +52,9 @@
     "028260": {
       "name": "삼성물산",
       "held": true,
-      "now": 303500.0,
-      "chg": 15000.0,
-      "rate": 5.2,
+      "now": 306500.0,
+      "chg": 18000.0,
+      "rate": 6.24,
       "prev": 288500.0,
       "open": 298500.0,
       "high": 307500.0,
@@ -63,16 +63,16 @@
       "low_rate": -0.52,
       "w52_high": 565000.0,
       "w52_low": 234000.0,
-      "vol": 129369,
-      "vol_ratio": 43.31,
+      "vol": 134993,
+      "vol_ratio": 45.19,
       "sector": "유통"
     },
     "047050": {
       "name": "포스코인터내셔널",
       "held": true,
-      "now": 53600.0,
-      "chg": 2500.0,
-      "rate": 4.89,
+      "now": 53900.0,
+      "chg": 2800.0,
+      "rate": 5.48,
       "prev": 51100.0,
       "open": 51700.0,
       "high": 54000.0,
@@ -81,16 +81,21 @@
       "low_rate": 1.17,
       "w52_high": 91200.0,
       "w52_low": 44700.0,
-      "vol": 171200,
-      "vol_ratio": 31.74,
+      "vol": 177757,
+      "vol_ratio": 32.96,
       "sector": "유통"
     }
   },
   "news": [
     {
-      "time": "11:41",
-      "title": "대만 엔비디아 직원들, 對中 반도체 밀수 혐의로 기소",
-      "src": "연합뉴스"
+      "time": "11:50",
+      "title": "전일대비 거래량 증가 종목(코스닥)",
+      "src": "인포스탁"
+    },
+    {
+      "time": "11:50",
+      "title": "전일대비 거래량 증가 종목(코스피)",
+      "src": "인포스탁"
     }
   ],
   "intraday": [
@@ -178,6 +183,11 @@
       "t": "11:48",
       "kospi": 0.21,
       "kosdaq": -0.33
+    },
+    {
+      "t": "11:57",
+      "kospi": 0.58,
+      "kosdaq": 0.2
     }
   ],
   "trails": {
@@ -249,12 +259,20 @@
       {
         "t": "11:48",
         "p": 53600.0
+      },
+      {
+        "t": "11:57",
+        "p": 53900.0
       }
     ],
     "028260": [
       {
         "t": "11:48",
         "p": 303500.0
+      },
+      {
+        "t": "11:57",
+        "p": 306500.0
       }
     ]
   },
@@ -394,82 +412,82 @@
     },
     {
       "date": "2026-12-07",
-      "kospi": 5252.67,
-      "kospi_rate": 0.21,
-      "kosdaq": 709.03,
-      "kosdaq_rate": -0.33
+      "kospi": 5271.96,
+      "kospi_rate": 0.58,
+      "kosdaq": 712.8,
+      "kosdaq_rate": 0.2
     }
   ],
   "strong": {
     "checked": 106,
-    "beat": 77,
+    "beat": 79,
     "top": [
       {
         "code": "078930",
         "name": "GS",
-        "now": 91400.0,
-        "rate": 14.25,
-        "rel": 14.04,
-        "vol_ratio": 86,
+        "now": 91900.0,
+        "rate": 14.87,
+        "rel": 14.29,
+        "vol_ratio": 91,
         "low_rate": 1.75,
-        "high_rate": 14.62,
-        "score": 13.6,
+        "high_rate": 15.13,
+        "score": 14.02,
         "hot": true
       },
       {
         "code": "004990",
         "name": "롯데지주",
-        "now": 24800.0,
-        "rate": 11.21,
-        "rel": 11.0,
-        "vol_ratio": 212,
+        "now": 25000.0,
+        "rate": 12.11,
+        "rel": 11.53,
+        "vol_ratio": 222,
         "low_rate": 0.67,
         "high_rate": 12.33,
-        "score": 13.17,
+        "score": 13.84,
         "hot": true
       },
       {
         "code": "010130",
         "name": "고려아연",
-        "now": 1016000.0,
-        "rate": 13.52,
-        "rel": 13.31,
-        "vol_ratio": 90,
+        "now": 1019000.0,
+        "rate": 13.85,
+        "rel": 13.27,
+        "vol_ratio": 93,
         "low_rate": 1.23,
         "high_rate": 14.53,
-        "score": 13.01,
+        "score": 13.07,
         "hot": true
       },
       {
         "code": "001040",
         "name": "CJ",
-        "now": 140600.0,
-        "rate": 9.93,
-        "rel": 9.72,
-        "vol_ratio": 266,
+        "now": 141100.0,
+        "rate": 10.32,
+        "rel": 9.74,
+        "vol_ratio": 278,
         "low_rate": -0.63,
-        "high_rate": 10.24,
-        "score": 12.54,
-        "hot": false
+        "high_rate": 10.32,
+        "score": 12.69,
+        "hot": true
       },
       {
         "code": "018260",
         "name": "삼성에스디에스",
-        "now": 267000.0,
-        "rate": 12.18,
-        "rel": 11.97,
-        "vol_ratio": 90,
+        "now": 268000.0,
+        "rate": 12.61,
+        "rel": 12.03,
+        "vol_ratio": 91,
         "low_rate": 3.36,
         "high_rate": 16.39,
-        "score": 11.65,
+        "score": 11.75,
         "hot": true
       }
     ]
   },
   "summary": [
-    "보합권 · 코스피 +0.21%, 코스닥 -0.33%",
-    "장중 저점 -2.2%에서 2.4%p 회복한 상태",
-    "코스피 908종목 중 상승 576 · 하락 289",
-    "수급: 외국인 -1,948억 · 기관 +2,509억 · 개인 -1,048억 → 기관 매수 주도"
+    "보합권 · 코스피 +0.58%, 코스닥 +0.20%",
+    "장중 저점 -2.2%에서 2.7%p 회복한 상태",
+    "코스피 908종목 중 상승 615 · 하락 258",
+    "수급: 외국인 -2,177억 · 기관 +2,781억 · 개인 -1,092억 → 기관 매수 주도"
   ]
 }
