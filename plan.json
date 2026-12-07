@@ -221,6 +221,28 @@
         "lock_at": 2.5,
         "lock_floor": 0.5
       }
+    },
+    {
+      "code": "114800",
+      "name": "KODEX 인버스",
+      "budget_krw": 570000,
+      "max_buy_price": 1262,
+      "style": "hedge",
+      "why": "하락장 대응 · 지수 장중 고점 대비 -2.1%p 밀림 · 지수가 빠지면 오르는 ETF",
+      "rules": {
+        "stop_loss_pct": -2.5,
+        "half_at": 2,
+        "take_profit_pct": 3,
+        "trail_pct": 1,
+        "tp_mode": "trail",
+        "lock_at": 1.5,
+        "lock_floor": 0.3
+      },
+      "reasons": [
+        "하락장 대응: 지수 장중 고점 대비 -2.1%p 밀림. 지수가 빠지는 장에서는 개별 종목을 사도 같이 빠지기 쉬워, 코스피200과 반대로 움직이는 ETF로 하락에서 수익을 노립니다.",
+        "레버리지 없는 1배 상품이고, 한도의 절반만 씁니다. 손절 -2.5%, +2%에서 절반 익절, +1.5%를 찍으면 +0.3% 아래로는 내주지 않습니다.",
+        "주의: 지수가 반등하면 손실이 나므로 빠르게 손절합니다."
+      ]
     }
   ],
   "monitor_all_holdings": true,
@@ -229,7 +251,7 @@
     "sell_codes": [],
     "mode": "keep"
   },
-  "confirmed_at": "2026-12-07T03:43:51.953058Z",
+  "confirmed_at": "2026-12-07T04:11:20.240906Z",
   "trial": {
     "start": "2026-11-05",
     "days": 21
