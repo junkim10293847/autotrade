@@ -470,14 +470,21 @@ def make(plan, state, kis):
             down_trend = minfo.get("vs20", 0) < 0 and minfo.get("wk5", 0) <= -3      # 하락 추세: 20일선 아래 + 5일 -3% 이하
             down_today = today_idx <= -1.0 and fading(INDEX_PROXY, ic[0])           # 오늘 급락: -1% 이하 + 시가 아래로 밀림
             if plan.get("use_inverse", True) and (down_trend or down_today):
-                return inverse_plan(plan, kis, minfo, "하락 추세" if down_trend else f"오늘 지수 {today_idx:+.1f}% 밀림")
+                r = inverse_plan(plan, kis, minfo, "하락 추세" if down_trend else f"오늘 지수 {today_idx:+.1f}% 밀림")
+                if r:
+                    return r
+                # v110: 인버스를 오늘 이미 했으면 현금으로 쉬지 말고 역행 강세 종목을 찾는다
+                DEFENSIVE[0] = True
+                print("인버스는 오늘 이미 진행 → 역행 강세 종목 찾기로 넘어감")
             if ic and fading(INDEX_PROXY, ic[0]):
                 t = TODAY.get(INDEX_PROXY, {})
                 drop = (t.get("high", ic[0]) - ic[0]) / ic[1] * 100 if len(ic) > 1 else 0  # 장중 고점에서 밀린 폭(%p)
                 if plan.get("use_inverse", True) and drop >= 1.5 and today_idx <= 0.5:
                     # 지수가 장중 고점에서 크게 밀리며 보합 아래로 → 밀리는 흐름을 인버스로 (한도의 30%, 짧게)
-                    return inverse_plan(dict(plan, inverse_ratio=plan.get("fade_inverse_ratio", 0.3)), kis, minfo,
-                                        f"지수 장중 고점 대비 -{drop:.1f}%p 밀림")
+                    r = inverse_plan(dict(plan, inverse_ratio=plan.get("fade_inverse_ratio", 0.3)), kis, minfo,
+                                     f"지수 장중 고점 대비 -{drop:.1f}%p 밀림")
+                    if r:
+                        return r  # v110: 인버스를 이미 했으면 아래 역행 강세 종목 찾기로 계속
                 # 역행 강세: 지수가 밀려도 혼자 고점에서 버티는 종목만 산다 (더 엄격한 조건)
                 DEFENSIVE[0] = True
                 bot.log(f"시장 밀림 · 코스피200 장중 고점 대비 -{drop:.1f}%p → 지수와 반대로 버티는 역행 강세 종목만 찾음")
