@@ -799,6 +799,52 @@
    },
    "rules": null,
    "slippage_pct": -0.33
+  },
+  {
+   "id": "0000027637:9:55300",
+   "code": "047050",
+   "name": "포스코인터내셔널",
+   "bought_at": "2026-12-07T09:31+09:00",
+   "sold_at": "2026-12-08T13:02+09:00",
+   "held_min": 1651,
+   "buy_price": 52100.0,
+   "sell_price": 55300,
+   "qty": 9,
+   "pnl": 28800,
+   "rate": 6.14,
+   "max_rate": 7.87,
+   "reason": "추적 익절 (최고 +7.9% → +6.1%)",
+   "style": "attack",
+   "why": "차선 모멘텀 · 오늘 +2.8%, 거래 속도 평소의 5.0배, 고가 근처",
+   "features": {
+    "tier": "mom",
+    "score": 6.878630537120925,
+    "day": 2.8,
+    "vr": 5.0,
+    "dd": -10.0,
+    "above60": -0.6,
+    "rebreak": false,
+    "loose": true,
+    "value_avg20_eok": 151,
+    "market": {
+     "vs20": 10.9,
+     "wk5": 16.2,
+     "m20": 12.8,
+     "ma20_over_60": false
+    },
+    "signal_price": 52200.0,
+    "picked_at": "2026-12-04T09:33+09:00"
+   },
+   "rules": {
+    "stop_loss_pct": -4,
+    "take_profit_pct": 4.5,
+    "trail_pct": 1.5,
+    "tp_mode": "trail",
+    "half_at": 3,
+    "lock_at": 2.5,
+    "lock_floor": 0.5
+   },
+   "slippage_pct": -0.19
   }
  ],
  "lessons": [
