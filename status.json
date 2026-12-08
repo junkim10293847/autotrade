@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-08T15:20+09:00",
+  "updated": "2026-12-09T08:59+09:00",
   "mode": "demo",
   "manual_done": {},
   "api": {
     "ok": true,
     "message": "계좌 잔고 조회 정상",
-    "checked": "2026-12-08T15:20:02+09:00",
+    "checked": "2026-12-09T08:59:58+09:00",
     "mode": "demo"
   },
   "positions": [
@@ -14,12 +14,12 @@
       "name": "포스코퓨처엠",
       "qty": 2,
       "avg": 183250.0,
-      "now": 187600.0,
-      "rate": 2.37,
-      "days": 0,
+      "now": 188000.0,
+      "rate": 2.59,
+      "days": 1,
       "cost": 366500,
-      "value": 375200,
-      "pnl": 8700,
+      "value": 376000,
+      "pnl": 9500,
       "tracked": true,
       "buy_date": "2026-12-08"
     },
@@ -30,7 +30,7 @@
       "avg": 282500.0,
       "now": 289500.0,
       "rate": 2.48,
-      "days": 0,
+      "days": 1,
       "cost": 282500,
       "value": 289500,
       "pnl": 7000,
@@ -42,27 +42,27 @@
       "name": "삼성물산",
       "qty": 2,
       "avg": 308000.0,
-      "now": 314000.0,
-      "rate": 1.95,
-      "days": 1,
+      "now": 313000.0,
+      "rate": 1.62,
+      "days": 2,
       "cost": 616000,
-      "value": 628000,
-      "pnl": 12000,
+      "value": 626000,
+      "pnl": 10000,
       "tracked": true,
       "buy_date": "2026-12-07"
     }
   ],
   "total": {
     "cost": 1265000,
-    "value": 1292700,
-    "pnl": 27700,
-    "rate": 2.19,
-    "cash": 9027076,
-    "assets": 10015144,
+    "value": 1291500,
+    "pnl": 26500,
+    "rate": 2.09,
+    "cash": 8348945,
+    "assets": 10013944,
     "limit": 1953357,
     "invested": 1265000,
-    "reserved": 633600,
-    "remaining": 54757
+    "reserved": 0,
+    "remaining": 688357
   },
   "history": [
     {
