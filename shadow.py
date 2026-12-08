@@ -279,7 +279,10 @@ def experiments(kis, d):
     today = n.date().isoformat()
     have = {(e["code"], e["date"]) for e in d["open"]} | {(e["code"], e["date"]) for e in d["closed"][-300:]}
     nexp = sum(1 for e in d["open"] if str(e.get("group", "")).startswith("실험"))
-    cnt = {"B": 0, "C": 0}
+    # v113: 하루 B·C 각각 3건까지 (12/8 실행마다 3건씩 쌓여 29건이 된 문제)
+    cnt = {k: sum(1 for e in d["open"] + d["closed"][-300:]
+                  if e.get("date") == today and str(e.get("group", "")).startswith("실험" + k)) for k in ("B", "C")}
+    min_value = float((bot.load(bot.PLAN, {}) or {}).get("min_value_krw", 10_000_000_000))
     t = n.isoformat(timespec="minutes")
     for code, name in sorted(pool.items(), key=lambda x: -planner.RANK_RATE.get(x[0], 0)):
         if nexp >= EXP_MAX:
@@ -305,6 +308,8 @@ def experiments(kis, d):
             continue
         if kind == "C" and not (pb <= 3 and now >= td["open"]):
             continue
+        if planner.avg_value(code) < min_value:
+            continue  # v113: 봇이 실제로 살 수 있는 종목만 (20일 평균 거래대금 100억 이상) — 결과를 실제 규칙에 옮길 수 있게
         cnt[kind] += 1
         nexp += 1
         sec = planner.SECTOR.get(code)

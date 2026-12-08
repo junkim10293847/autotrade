@@ -911,6 +911,15 @@ def run(plan, state, kis):
             continue
         if plan.get("selection") == "momentum" and code in held_now:
             continue  # 이미 들고 있는 종목은 더 사지 않는다 (지난 계획이 새 계획에 남아 추가 매수되는 일 방지)
+        if plan.get("selection") == "momentum":
+            # v113: 오늘 판 종목은 같은 날 다시 사지 않는다 (12/8 삼성물산 횡보 정리 직후 재매수)
+            if any(t.get("code") == code and t.get("side") == "sell" and str(t.get("date", ""))[:10] == today
+                   for t in state.get("trades", [])):
+                continue
+            # v113: 예전 날 고른 종목이 새 계획에 남아 있으면 사지 않는다 (12/8 포스코인터 금요일 가격으로 재주문)
+            picked = str((item.get("features") or {}).get("picked_at") or "")[:10]
+            if picked and picked < today:
+                continue
         # 같은 계획 안에서의 재매수는 위 attempt 기록이 막는다. 예전에 사고판 종목도 새 계획이면 다시 살 수 있다.
         eligible.append(item)
     if dropped:
