@@ -1,50 +1,50 @@
 {
-  "updated": "2026-12-08T09:17+09:00",
+  "updated": "2026-12-08T09:28+09:00",
   "date": "2026-12-08",
   "src": "real",
   "kospi": {
-    "now": 5204.56,
-    "chg": -19.38,
-    "rate": -0.37,
+    "now": 5220.37,
+    "chg": -3.57,
+    "rate": -0.07,
     "open": 5113.64,
-    "high": 5210.71,
+    "high": 5220.37,
     "low": 5105.98,
     "low_rate": -2.26,
-    "high_rate": -0.25,
-    "up": 359,
-    "down": 475,
-    "flat": 53,
-    "limit_up": 0,
+    "high_rate": -0.07,
+    "up": 363,
+    "down": 471,
+    "flat": 62,
+    "limit_up": 1,
     "limit_down": 0,
-    "amount_eok": 16177,
+    "amount_eok": 21980,
     "prev_amount_eok": 156483,
     "year_high": 9385.59,
-    "from_year_high": 44.55
+    "from_year_high": 44.38
   },
   "kosdaq": {
-    "now": 697.22,
-    "chg": -10.05,
-    "rate": -1.42,
+    "now": 697.66,
+    "chg": -9.61,
+    "rate": -1.36,
     "open": 695.84,
     "high": 698.53,
     "low": 690.22,
     "low_rate": -2.41,
     "high_rate": -1.24,
-    "up": 476,
-    "down": 1151,
-    "flat": 90,
-    "limit_up": 3,
+    "up": 472,
+    "down": 1179,
+    "flat": 82,
+    "limit_up": 4,
     "limit_down": 1,
-    "amount_eok": 11376,
+    "amount_eok": 15170,
     "prev_amount_eok": 72203,
     "year_high": 1229.42,
-    "from_year_high": 43.29
+    "from_year_high": 43.25
   },
   "flows": {
     "kospi": {
-      "foreign": 214,
-      "inst": -124,
-      "person": -115
+      "foreign": -79,
+      "inst": 190,
+      "person": -140
     },
     "kosdaq": null
   },
@@ -52,45 +52,45 @@
     "003550": {
       "name": "LG",
       "held": true,
-      "now": 104350.0,
-      "chg": 1150.0,
-      "rate": 1.11,
+      "now": 105700.0,
+      "chg": 2500.0,
+      "rate": 2.42,
       "prev": 103200.0,
       "open": 103200.0,
-      "high": 105500.0,
+      "high": 105800.0,
       "low": 102100.0,
-      "high_rate": 2.23,
+      "high_rate": 2.52,
       "low_rate": -1.07,
       "w52_high": 185900.0,
       "w52_low": 78600.0,
-      "vol": 23552,
-      "vol_ratio": 3.39,
+      "vol": 34463,
+      "vol_ratio": 4.96,
       "sector": "금융"
     },
     "028260": {
       "name": "삼성물산",
       "held": true,
-      "now": 299500.0,
-      "chg": 3500.0,
-      "rate": 1.18,
+      "now": 302500.0,
+      "chg": 6500.0,
+      "rate": 2.2,
       "prev": 296000.0,
       "open": 293000.0,
-      "high": 300500.0,
+      "high": 302500.0,
       "low": 288000.0,
-      "high_rate": 1.52,
+      "high_rate": 2.2,
       "low_rate": -2.7,
       "w52_high": 565000.0,
       "w52_low": 234000.0,
-      "vol": 17489,
-      "vol_ratio": 5.58,
+      "vol": 28244,
+      "vol_ratio": 9.01,
       "sector": "유통"
     },
     "047050": {
       "name": "포스코인터내셔널",
       "held": true,
-      "now": 54900.0,
-      "chg": 1700.0,
-      "rate": 3.2,
+      "now": 55100.0,
+      "chg": 1900.0,
+      "rate": 3.57,
       "prev": 53200.0,
       "open": 53500.0,
       "high": 55200.0,
@@ -99,39 +99,49 @@
       "low_rate": 0.0,
       "w52_high": 91200.0,
       "w52_low": 44700.0,
-      "vol": 48937,
-      "vol_ratio": 13.71,
+      "vol": 66108,
+      "vol_ratio": 18.52,
       "sector": "유통"
     },
     "114800": {
       "name": "KODEX 인버스",
       "held": false,
-      "now": 1268.0,
-      "chg": 5.0,
-      "rate": 0.4,
+      "now": 1264.0,
+      "chg": 1.0,
+      "rate": 0.08,
       "prev": 1263.0,
       "open": 1291.0,
       "high": 1294.0,
-      "low": 1265.0,
+      "low": 1262.0,
       "high_rate": 2.45,
-      "low_rate": 0.16,
+      "low_rate": -0.08,
       "w52_high": 2640.0,
       "w52_low": 828.0,
-      "vol": 163526534,
-      "vol_ratio": 10.62,
+      "vol": 209068798,
+      "vol_ratio": 13.57,
       "sector": "ETF(실물복제/수익증권)"
     }
   },
   "news": [
     {
-      "time": "09:16",
-      "title": "NH-아문디운용, '글로벌AI반도체파운드리TOP3+' ETF 상장",
-      "src": "연합뉴스"
+      "time": "09:28",
+      "title": "코스피, 장중 약보합…코스닥은 1%대↓",
+      "src": "아시아 경제"
     },
     {
-      "time": "09:15",
-      "title": "달러 쌓아둔 삼양식품 환율 따라 순이익 출렁…美 가격 인상 주목",
-      "src": "연합뉴스"
+      "time": "09:28",
+      "title": "[포토] 코스피, 삼전닉스 하락 출발",
+      "src": "아시아 경제"
+    },
+    {
+      "time": "09:26",
+      "title": "멈췄던 공장 속속 재가동…LG엔솔, 코스피 하락 속 홀로 상승",
+      "src": "한국경제신문"
+    },
+    {
+      "time": "09:25",
+      "title": "[스타트UP] 소재 개발부터 도금·검사까지… 큐프럼머티리얼즈, 반도체 소재 국산화 도전",
+      "src": "조선경제i"
     }
   ],
   "intraday": [
@@ -139,6 +149,11 @@
       "t": "09:17",
       "kospi": -0.37,
       "kosdaq": -1.42
+    },
+    {
+      "t": "09:28",
+      "kospi": -0.07,
+      "kosdaq": -1.36
     }
   ],
   "trails": {
@@ -146,24 +161,40 @@
       {
         "t": "09:17",
         "p": 104350.0
+      },
+      {
+        "t": "09:28",
+        "p": 105700.0
       }
     ],
     "028260": [
       {
         "t": "09:17",
         "p": 299500.0
+      },
+      {
+        "t": "09:28",
+        "p": 302500.0
       }
     ],
     "047050": [
       {
         "t": "09:17",
         "p": 54900.0
+      },
+      {
+        "t": "09:28",
+        "p": 55100.0
       }
     ],
     "114800": [
       {
         "t": "09:17",
         "p": 1268.0
+      },
+      {
+        "t": "09:28",
+        "p": 1264.0
       }
     ]
   },
@@ -303,81 +334,82 @@
     },
     {
       "date": "2026-12-08",
-      "kospi": 5204.56,
-      "kospi_rate": -0.37,
-      "kosdaq": 697.22,
-      "kosdaq_rate": -1.42
+      "kospi": 5220.37,
+      "kospi_rate": -0.07,
+      "kosdaq": 697.66,
+      "kosdaq_rate": -1.36
     }
   ],
   "strong": {
     "checked": 106,
-    "beat": 60,
+    "beat": 56,
     "top": [
       {
         "code": "004020",
         "name": "현대제철",
-        "now": 30200.0,
-        "rate": 7.28,
-        "rel": 7.65,
-        "vol_ratio": 32,
+        "now": 30750.0,
+        "rate": 9.24,
+        "rel": 9.31,
+        "vol_ratio": 60,
         "low_rate": 0.36,
-        "high_rate": 7.28,
-        "score": 4.4,
+        "high_rate": 9.41,
+        "score": 7.86,
         "hot": false
       },
       {
         "code": "004990",
         "name": "롯데지주",
-        "now": 26950.0,
-        "rate": 6.52,
-        "rel": 6.89,
-        "vol_ratio": 23,
+        "now": 27450.0,
+        "rate": 8.5,
+        "rel": 8.57,
+        "vol_ratio": 37,
         "low_rate": -0.2,
         "high_rate": 8.89,
-        "score": 2.89,
+        "score": 5.7,
         "hot": false
       },
       {
-        "code": "001040",
-        "name": "CJ",
-        "now": 145900.0,
-        "rate": 4.29,
-        "rel": 4.66,
-        "vol_ratio": 11,
-        "low_rate": -0.86,
-        "high_rate": 4.72,
-        "score": 0.66,
-        "hot": false
-      },
-      {
-        "code": "267250",
-        "name": "HD현대",
-        "now": 149500.0,
-        "rate": 4.25,
-        "rel": 4.62,
-        "vol_ratio": 15,
-        "low_rate": -1.46,
-        "high_rate": 6.97,
-        "score": 0.62,
+        "code": "011170",
+        "name": "롯데케미칼",
+        "now": 48050.0,
+        "rate": 5.6,
+        "rel": 5.67,
+        "vol_ratio": 37,
+        "low_rate": -0.44,
+        "high_rate": 5.71,
+        "score": 2.79,
         "hot": false
       },
       {
         "code": "002380",
         "name": "KCC",
-        "now": 421000.0,
-        "rate": 4.21,
-        "rel": 4.58,
-        "vol_ratio": 9,
+        "now": 431000.0,
+        "rate": 6.68,
+        "rel": 6.75,
+        "vol_ratio": 14,
         "low_rate": -0.99,
-        "high_rate": 5.45,
-        "score": 0.58,
+        "high_rate": 7.18,
+        "score": 2.75,
+        "hot": false
+      },
+      {
+        "code": "005490",
+        "name": "POSCO홀딩스",
+        "now": 280750.0,
+        "rate": 5.15,
+        "rel": 5.22,
+        "vol_ratio": 37,
+        "low_rate": -0.19,
+        "high_rate": 5.62,
+        "score": 2.38,
         "hot": false
       }
     ]
   },
   "summary": [
-    "보합권 · 코스피 -0.37%, 코스닥 -1.42%",
-    "코스피 887종목 중 상승 359 · 하락 475",
-    "수급: 외국인 +214억 · 기관 -124억 · 개인 -115억 → 외국인 매수 주도"
+    "보합권 · 코스피 -0.07%, 코스닥 -1.36%",
+    "장중 저점 -2.3%에서 2.2%p 회복한 상태",
+    "코스피 896종목 중 상승 363 · 하락 471 (상한가 1)",
+    "수급: 외국인 -79억 · 기관 +190억 · 개인 -140억 → 기관 매수 주도"
   ]
 }
