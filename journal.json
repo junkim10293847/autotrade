@@ -759,6 +759,46 @@
     "lock_floor": 0.5
    },
    "slippage_pct": -0.36
+  },
+  {
+   "id": "0000019995:2:308500",
+   "code": "028260",
+   "name": "삼성물산",
+   "bought_at": "2026-12-08T11:01+09:00",
+   "sold_at": "2026-12-08T11:02+09:00",
+   "held_min": 1,
+   "buy_price": 303000.0,
+   "sell_price": 308500,
+   "qty": 2,
+   "pnl": 11000,
+   "rate": 1.82,
+   "max_rate": 2.48,
+   "reason": "횡보 정리 1거래일 +1.5%",
+   "style": "core",
+   "why": "조정 초입 · 60일 고점 대비 -19.9%, 60일선 -0.9%",
+   "features": {
+    "tier": 2,
+    "score": 19.03580915666351,
+    "dd": -19.9,
+    "above60": -0.9,
+    "value_avg20_eok": 746,
+    "market": {
+     "vs20": 2.6,
+     "wk5": 0.8,
+     "m20": 4.9,
+     "ma20_over_60": false
+    },
+    "signal_price": 304000.0,
+    "sector": "유통",
+    "peers": [],
+    "peer_avg": null,
+    "us": null,
+    "us_label": null,
+    "w52_pos": 54,
+    "picked_at": "2026-12-07T11:42+09:00"
+   },
+   "rules": null,
+   "slippage_pct": -0.33
   }
  ],
  "lessons": [
