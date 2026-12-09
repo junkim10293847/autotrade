@@ -462,6 +462,10 @@ def make(plan, state, kis):
         n = bot.now()
         start = "09:30" if HOT else "10:00"  # 뜨거운 테마가 있으면 9시 30분부터 (테마는 아침에 움직임)
         if n.weekday() < 5 and n.strftime("%H:%M") < start:
+            if HOT and n.strftime("%H:%M") >= "09:05":
+                r = theme_early(plan, kis, universe, busy, minfo, "장 초반")  # v115: 테마 2등주는 9:05부터
+                if r:
+                    return r
             print(f"{start} 전에는 새로 사지 않음 (장 초반 출렁임 회피)")
             return None
         try:
@@ -490,6 +494,10 @@ def make(plan, state, kis):
                 bot.log(f"시장 밀림 · 코스피200 장중 고점 대비 -{drop:.1f}%p → 지수와 반대로 버티는 역행 강세 종목만 찾음")
         except Exception as e:
             print("지수 장중 확인 실패", e)
+        if DEFENSIVE[0] and HOT:
+            r = theme_early(plan, kis, universe, busy, minfo, "지수 밀림에도 테마 강세")  # v115: 방어 모드에서도 테마 2등주 허용
+            if r:
+                return r
     if plan.get("market_filter") and minfo and minfo.get("vs20", 0) < 0:
         # 시장 필터: 코스피(KODEX 200)가 20일 평균선 아래면 새로 사지 않고 현금으로 쉰다
         bot.log(f"시장 필터 · 코스피가 20일선 아래({minfo['vs20']:+.1f}%)라 새 매수 쉬어감")
@@ -705,6 +713,72 @@ def make(plan, state, kis):
         "regime": mode, "regime_info": minfo,
         "stocks": stocks,
     }
+
+
+def theme_early(plan, kis, universe, busy, minfo, why):
+    """v115 테마 조기 진입 (12/9 존박 결정 · 실험 C를 실제 모의에 적용)
+    뜨거운 테마(같은 업종 3종목 이상 동반 상승)의 '2등주'를 일찍 산다: 오늘 +3~8%, 고점 대비 -3% 이내, 시가 위,
+    20일 평균 거래대금 100억 이상, 사고·과열 이력·악재 뉴스 없음. 한 번에 1종목, 한 종목 몫(한도의 1/3).
+    매도는 테마 보유 모드(관련주 흐름으로 판단)."""
+    if not HOT or not plan.get("theme_early", True):
+        return None
+    min_value = float(plan.get("min_value_krw", 10_000_000_000))
+    cands = []
+    for code, name in universe.items():
+        if code in busy or not hot(code):
+            continue
+        r = RANK_RATE.get(code, 0)
+        if not (3 <= r <= 8):
+            continue
+        try:
+            closes = daily(kis, code)
+        except Exception as e:
+            print(name, "조회 실패", e)
+            continue
+        time.sleep(0.1)
+        td = TODAY.get(code) or {}
+        if len(closes) < 21 or not td.get("high") or not td.get("open"):
+            continue
+        now = closes[0]
+        if min(closes[i] / closes[i + 1] - 1 for i in range(len(closes) - 1)) <= -0.15:
+            print("조기 진입 제외 · 사고 이력", name); continue
+        if max(closes) / min(closes) >= 5:
+            print("조기 진입 제외 · 과열 이력", name); continue
+        if avg_value(code) < min_value:
+            continue
+        pb = (td["high"] - now) / td["high"] * 100
+        if pb > 3 or now < td["open"]:
+            continue
+        sec = SECTOR.get(code)
+        cands.append({"code": code, "name": name, "close": now, "day": round(r, 1), "pb": round(pb, 1), "theme": sec,
+                      "theme_avg": (HOT.get(sec) or {}).get("avg", 0)})
+    cands.sort(key=lambda c: (-c["theme_avg"], -c["day"]))
+    for c in cands[:5]:
+        hit = bot.risk_news(kis, c["code"])
+        time.sleep(0.12)
+        if hit:
+            print("조기 진입 제외 · 악재 뉴스", c["name"], hit)
+            continue
+        cap = float(plan.get("max_total_krw", 2000000))
+        budget = int((cap / 3) // 10000 * 10000)
+        bot.log(f"테마 조기 진입 · {why} · {c['theme']} 테마(관련주 평균 {c['theme_avg']:+.1f}%) 2등주 {c['name']} "
+                f"오늘 {c['day']:+.1f}%, 고점 대비 -{c['pb']}%")
+        return {
+            "created": bot.now().isoformat(timespec="minutes"),
+            "note": f"테마 조기 진입 · {c['theme']} 테마 2등주",
+            "regime": "theme", "regime_info": minfo,
+            "stocks": [{"code": c["code"], "name": c["name"], "budget_krw": budget,
+                        "max_buy_price": bot.round_up_tick(c["close"] * 1.01), "style": "attack",
+                        "why": f"테마 {c['theme']} 동반 급등 · 2등주 조기 진입 · 오늘 {c['day']:+.1f}%, 고점 근처",
+                        "reasons": [f"{c['theme']} 업종이 함께 오르는 중(관련주 평균 {c['theme_avg']:+.1f}%). 대장주 추격 대신 아직 덜 오른 종목을 일찍 삽니다.",
+                                    "고점 대비 3% 안쪽, 시가 위에서 버티는 중이고 20일 평균 거래대금 100억 이상입니다.",
+                                    "매도는 테마 보유 모드: 관련주 흐름이 꺾이면 정리, 손절 -4%."],
+                        "features": {"tier": "mom", "day": c["day"], "theme": c["theme"], "early": True, "pullback": c["pb"],
+                                     "theme_avg": c["theme_avg"], "value_avg20_eok": round(avg_value(c["code"]) / 1e8),
+                                     "market": minfo, "signal_price": c["close"],
+                                     "picked_at": bot.now().isoformat(timespec="minutes")}}],
+        }
+    return None
 
 
 INVERSE = {"code": "114800", "name": "KODEX 인버스"}  # 코스피200이 1% 빠지면 약 1% 오르는 ETF (레버리지 없음)

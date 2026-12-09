@@ -1373,7 +1373,7 @@ def auto_pilot(plan, state, kis, cap):
     if plan.get("selection") == "momentum":
         # 모멘텀: 움직이는 종목은 그때그때 나오므로 하루 한 번이 아니라 30분마다 다시 찾는다
         last = str(state.get("auto_plan_at", ""))
-        due = not last or (now() - datetime.fromisoformat(last)).total_seconds() >= 1800
+        due = not last or (now() - datetime.fromisoformat(last)).total_seconds() >= (600 if now().strftime("%H:%M") < "09:35" else 1800)  # v115: 장 초반엔 10분마다 (테마 조기 진입)
     else:
         due = state.get("auto_plan_day") != today
     full = len(held) >= int(plan.get("max_positions", 99))  # v114: 보유 종목 수가 가득이면 새 계획 요청 안 함 (팔릴 때까지 대기)
