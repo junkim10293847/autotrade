@@ -903,6 +903,63 @@
     "lock_floor": 0.5
    },
    "slippage_pct": 0.3
+  },
+  {
+   "id": "0000008631:1:287500",
+   "code": "005490",
+   "name": "POSCO홀딩스",
+   "bought_at": "2026-12-08T09:38+09:00",
+   "sold_at": "2026-12-09T09:21+09:00",
+   "held_min": 1423,
+   "buy_price": 282500.0,
+   "sell_price": 287500,
+   "qty": 1,
+   "pnl": 5000,
+   "rate": 1.77,
+   "max_rate": 3.01,
+   "reason": "테마 꺾임 +1.6% (관련주 평균 최고 +9.4% → +1.3%)",
+   "style": "attack",
+   "why": "테마 금속 동반 급등 · 모멘텀 · 오늘 +6.0%, 거래 속도 평소의 5.5배, 고가 근처",
+   "features": {
+    "tier": "mom",
+    "score": 59.92509363295873,
+    "day": 6.0,
+    "vr": 5.5,
+    "dd": -16.5,
+    "above60": -1.4,
+    "theme": "금속",
+    "rebreak": false,
+    "loose": false,
+    "value_avg20_eok": 518,
+    "market": {
+     "vs20": 1.9,
+     "wk5": -1.7,
+     "m20": -0.3,
+     "ma20_over_60": false
+    },
+    "signal_price": 283000.0,
+    "sector": "금속",
+    "peers": [
+     "460860",
+     "004020",
+     "306200"
+    ],
+    "peer_avg": 7.0,
+    "us": null,
+    "us_label": null,
+    "w52_pos": 52,
+    "picked_at": "2026-12-08T09:38+09:00"
+   },
+   "rules": {
+    "stop_loss_pct": -4,
+    "take_profit_pct": 4.5,
+    "trail_pct": 1.5,
+    "tp_mode": "trail",
+    "half_at": 3,
+    "lock_at": 2.5,
+    "lock_floor": 0.5
+   },
+   "slippage_pct": -0.18
   }
  ],
  "lessons": [
