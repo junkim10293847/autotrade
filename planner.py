@@ -804,6 +804,10 @@ def main():
         if room < cap / PICKS * 0.4:
             bot.log(f"{sold} 정리 후 남은 투자 가능액 {bot.won(room)} · 한도가 부족해 새 계획은 만들지 않음")
             return
+        npos = len(status.get("positions") or [])
+        if npos >= int(plan.get("max_positions", 99)):
+            bot.log(f"{sold} 정리 후에도 보유 {npos}종목 (최대 {plan.get('max_positions')}) → 새 종목 안 삼, 기존 종목이 팔릴 때까지 대기")
+            return
         bot.log((need.get("note") or f"{sold} 정리로") + f" 투자 가능액 {bot.won(room)} → 새 매수 계획 자동 작성")
     try:
         # 종목 중복 확인은 실제 주문이 이루어지는 계좌와 동일한 계좌 기준으로 한다.

@@ -925,6 +925,16 @@ def run(plan, state, kis):
     if dropped:
         plan["stocks"] = [s_ for s_ in plan.get("stocks", []) if s_["code"] not in dropped]
         save(PLAN, plan)
+    # v114 (12/9 존박): 투자금이 크지 않으니 동시에 들고 있는 종목 수를 제한한다. 가득이면 새 종목은 사지 않고 기존 종목이 팔릴 때까지 기다린다.
+    max_pos = int(plan.get("max_positions", 99))
+    pending_new = {o.get("code") for _, o in today_orders(state, side="buy") if o.get("code") not in held_now}
+    slots = max(0, max_pos - len(held_now) - len(pending_new))
+    if len(eligible) > slots:
+        if slots == 0 and state.get("full_log_day") != today:
+            state["full_log_day"] = today
+            log(f"보유 {len(held_now)}종목으로 가득 (최대 {max_pos}) → 새 종목은 사지 않고 기존 종목이 팔릴 때까지 대기")
+        inv_code = (plan.get("inverse") or {}).get("code") or "114800"
+        eligible = [x for x in eligible if x["code"] == inv_code] + [x for x in eligible if x["code"] != inv_code][:slots]  # 인버스(하락장 방어)는 예외
     # 남은 한도를 미매수 후보 수로 나눠 특정 종목 하나가 현금을 독점하지 않도록 한다.
     per_stock_room = min(cap / 3, available / max(1, len(eligible))) if eligible else 0
 
@@ -1366,7 +1376,8 @@ def auto_pilot(plan, state, kis, cap):
         due = not last or (now() - datetime.fromisoformat(last)).total_seconds() >= 1800
     else:
         due = state.get("auto_plan_day") != today
-    if cap - invested >= cap * float(plan.get("auto_idle_ratio", 0.15)) and not waiting and due \
+    full = len(held) >= int(plan.get("max_positions", 99))  # v114: 보유 종목 수가 가득이면 새 계획 요청 안 함 (팔릴 때까지 대기)
+    if cap - invested >= cap * float(plan.get("auto_idle_ratio", 0.15)) and not waiting and due and not full \
             and now().strftime("%H:%M") < "14:30" and not state.get("need_plan"):
         state["auto_plan_day"] = today
         state["auto_plan_at"] = now().isoformat(timespec="minutes")
