@@ -1058,6 +1058,62 @@
     "lock_floor": 0.5
    },
    "slippage_pct": 0.19
+  },
+  {
+   "id": "0000019316:7:86086",
+   "code": "457190",
+   "name": "이수스페셜티케미컬",
+   "bought_at": "2026-12-09T11:10+09:00",
+   "sold_at": "2026-12-10T10:47+09:00",
+   "held_min": 1417,
+   "buy_price": 89785.714,
+   "sell_price": 86086,
+   "qty": 7,
+   "pnl": -25900,
+   "rate": -4.12,
+   "max_rate": 2.34,
+   "reason": "손절 -4.1%",
+   "style": "attack",
+   "why": "테마 화학 동반 급등 · 모멘텀 · 오늘 +3.3%, 거래 속도 평소의 3.0배, 고가 근처",
+   "features": {
+    "tier": "mom",
+    "score": 20.07148311115039,
+    "day": 3.3,
+    "vr": 3.0,
+    "dd": -2.0,
+    "above60": 19.2,
+    "theme": "화학",
+    "rebreak": false,
+    "loose": false,
+    "value_avg20_eok": 288,
+    "market": {
+     "vs20": 3.0,
+     "wk5": -1.9,
+     "m20": -2.3,
+     "ma20_over_60": false
+    },
+    "signal_price": 89900.0,
+    "sector": "화학",
+    "peers": [
+     "051910",
+     "030530"
+    ],
+    "peer_avg": 5.1,
+    "us": 0.0,
+    "us_label": "미국 2차전지(LIT)",
+    "w52_pos": 68,
+    "picked_at": "2026-12-09T11:09+09:00"
+   },
+   "rules": {
+    "stop_loss_pct": -4,
+    "take_profit_pct": 4.5,
+    "trail_pct": 1.5,
+    "tp_mode": "trail",
+    "half_at": 3,
+    "lock_at": 2.5,
+    "lock_floor": 0.5
+   },
+   "slippage_pct": -0.13
   }
  ],
  "lessons": [
