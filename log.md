@@ -1372,3 +1372,6 @@
 - 2026-12-10 09:10 KST · **잔돈 채우기** HMM 3주 @ 25,250원 지정가 (남은 돈 77,007원) → 접수
 - 2026-12-10 09:10 KST · HMM 주문번호 0000006905 저장 · 체결 확인 대기
 - 2026-12-10 09:11 KST · 실제 매수 체결 HMM 3주 @ 24,850원
+- 2026-12-10 09:42 KST · **매도** LG씨엔에스 2주 시장가 (절반 익절 +3.5%) → 접수 · 나머지는 본전 지키며 추적
+- 2026-12-10 09:42 KST · LG씨엔에스 주문번호 0000012475 저장 · 체결 확인 대기
+- 2026-12-10 09:42 KST · API/매매 오류: ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
