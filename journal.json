@@ -1220,6 +1220,58 @@
     "lock_floor": 0.5
    },
    "slippage_pct": 0.18
+  },
+  {
+   "id": "0000026021:1:265000",
+   "code": "051910",
+   "name": "LG화학",
+   "bought_at": "2026-12-09T09:46+09:00",
+   "sold_at": "2026-12-10T12:20+09:00",
+   "held_min": 1594,
+   "buy_price": 259500.0,
+   "sell_price": 265000,
+   "qty": 1,
+   "pnl": 5500,
+   "rate": 2.12,
+   "max_rate": 3.28,
+   "reason": "횡보 정리 1거래일 +1.9%",
+   "style": "attack",
+   "why": "모멘텀 · 오늘 +5.1%, 거래 속도 평소의 3.5배, 고가 근처",
+   "features": {
+    "tier": "mom",
+    "score": 17.8120001008275,
+    "day": 5.1,
+    "vr": 3.5,
+    "dd": -9.2,
+    "above60": 7.2,
+    "rebreak": false,
+    "loose": false,
+    "value_avg20_eok": 404,
+    "market": {
+     "vs20": 3.0,
+     "wk5": -1.9,
+     "m20": -2.4,
+     "ma20_over_60": false
+    },
+    "signal_price": 260000.0,
+    "sector": "화학",
+    "peers": [],
+    "peer_avg": null,
+    "us": 0.85,
+    "us_label": "미국 2차전지(LIT)",
+    "w52_pos": 59,
+    "picked_at": "2026-12-09T09:46+09:00"
+   },
+   "rules": {
+    "stop_loss_pct": -4,
+    "take_profit_pct": 4.5,
+    "trail_pct": 1.5,
+    "tp_mode": "trail",
+    "half_at": 3,
+    "lock_at": 2.5,
+    "lock_floor": 0.5
+   },
+   "slippage_pct": -0.19
   }
  ],
  "lessons": [
