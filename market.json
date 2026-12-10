@@ -1,50 +1,50 @@
 {
-  "updated": "2026-12-10T13:44+09:00",
+  "updated": "2026-12-10T13:56+09:00",
   "date": "2026-12-10",
   "src": "real",
   "kospi": {
-    "now": 5382.11,
-    "chg": 121.23,
-    "rate": 2.3,
+    "now": 5381.2,
+    "chg": 120.32,
+    "rate": 2.29,
     "open": 5424.23,
     "high": 5445.97,
     "low": 5292.49,
     "low_rate": 0.6,
     "high_rate": 3.52,
-    "up": 428,
-    "down": 433,
-    "flat": 49,
+    "up": 418,
+    "down": 450,
+    "flat": 42,
     "limit_up": 1,
     "limit_down": 0,
-    "amount_eok": 99750,
+    "amount_eok": 103057,
     "prev_amount_eok": 126882,
     "year_high": 9385.59,
-    "from_year_high": 42.66
+    "from_year_high": 42.67
   },
   "kosdaq": {
-    "now": 734.7,
-    "chg": 10.07,
-    "rate": 1.39,
+    "now": 733.91,
+    "chg": 9.28,
+    "rate": 1.28,
     "open": 740.9,
     "high": 746.43,
     "low": 721.36,
     "low_rate": -0.45,
     "high_rate": 3.01,
-    "up": 955,
-    "down": 700,
-    "flat": 91,
+    "up": 905,
+    "down": 739,
+    "flat": 102,
     "limit_up": 4,
     "limit_down": 0,
-    "amount_eok": 68810,
+    "amount_eok": 70956,
     "prev_amount_eok": 67589,
     "year_high": 1229.42,
-    "from_year_high": 40.24
+    "from_year_high": 40.3
   },
   "flows": {
     "kospi": {
-      "foreign": 1403,
-      "inst": -963,
-      "person": -144
+      "foreign": 1441,
+      "inst": -850,
+      "person": -236
     },
     "kosdaq": null
   },
@@ -63,16 +63,16 @@
       "low_rate": -0.76,
       "w52_high": 153300.0,
       "w52_low": 55400.0,
-      "vol": 2039083,
-      "vol_ratio": 76.2,
+      "vol": 2069473,
+      "vol_ratio": 77.34,
       "sector": "IT 서비스"
     },
     "066570": {
       "name": "LG전자",
       "held": true,
-      "now": 157600.0,
-      "chg": 8600.0,
-      "rate": 5.77,
+      "now": 156800.0,
+      "chg": 7800.0,
+      "rate": 5.23,
       "prev": 149000.0,
       "open": 153500.0,
       "high": 159500.0,
@@ -81,16 +81,16 @@
       "low_rate": 2.68,
       "w52_high": 438000.0,
       "w52_low": 86600.0,
-      "vol": 516250,
-      "vol_ratio": 89.45,
+      "vol": 534518,
+      "vol_ratio": 92.61,
       "sector": "전기·전자"
     },
     "356680": {
       "name": "엑스게이트",
       "held": true,
-      "now": 30400.0,
-      "chg": 1950.0,
-      "rate": 6.85,
+      "now": 30300.0,
+      "chg": 1850.0,
+      "rate": 6.5,
       "prev": 28450.0,
       "open": 29000.0,
       "high": 30850.0,
@@ -99,8 +99,8 @@
       "low_rate": -2.64,
       "w52_high": 35550.0,
       "w52_low": 6100.0,
-      "vol": 2613948,
-      "vol_ratio": 88.27,
+      "vol": 2676496,
+      "vol_ratio": 90.38,
       "sector": "IT 서비스"
     }
   },
@@ -246,6 +246,11 @@
       "t": "13:44",
       "kospi": 2.3,
       "kosdaq": 1.39
+    },
+    {
+      "t": "13:56",
+      "kospi": 2.29,
+      "kosdaq": 1.28
     }
   ],
   "trails": {
@@ -349,6 +354,10 @@
       {
         "t": "13:44",
         "p": 95000.0
+      },
+      {
+        "t": "13:56",
+        "p": 95000.0
       }
     ],
     "356680": [
@@ -407,6 +416,10 @@
       {
         "t": "13:44",
         "p": 30400.0
+      },
+      {
+        "t": "13:56",
+        "p": 30300.0
       }
     ],
     "066570": [
@@ -441,6 +454,10 @@
       {
         "t": "13:44",
         "p": 157600.0
+      },
+      {
+        "t": "13:56",
+        "p": 156800.0
       }
     ]
   },
@@ -580,81 +597,81 @@
     },
     {
       "date": "2026-12-10",
-      "kospi": 5382.11,
-      "kospi_rate": 2.3,
-      "kosdaq": 734.7,
-      "kosdaq_rate": 1.39
+      "kospi": 5381.2,
+      "kospi_rate": 2.29,
+      "kosdaq": 733.91,
+      "kosdaq_rate": 1.28
     }
   ],
   "strong": {
     "checked": 106,
-    "beat": 25,
+    "beat": 23,
     "top": [
       {
         "code": "011070",
         "name": "LG이노텍",
-        "now": 332500.0,
-        "rate": 8.13,
-        "rel": 5.83,
-        "vol_ratio": 151,
+        "now": 330000.0,
+        "rate": 7.32,
+        "rel": 5.03,
+        "vol_ratio": 153,
         "low_rate": 4.55,
         "high_rate": 12.03,
-        "score": 7.03,
-        "hot": false
-      },
-      {
-        "code": "066570",
-        "name": "LG전자",
-        "now": 157600.0,
-        "rate": 5.77,
-        "rel": 3.47,
-        "vol_ratio": 89,
-        "low_rate": 2.68,
-        "high_rate": 7.05,
-        "score": 3.15,
+        "score": 6.26,
         "hot": false
       },
       {
         "code": "039490",
         "name": "키움증권",
-        "now": 240000.0,
-        "rate": 3.67,
-        "rel": 1.37,
-        "vol_ratio": 128,
+        "now": 241000.0,
+        "rate": 4.1,
+        "rel": 1.81,
+        "vol_ratio": 132,
         "low_rate": -0.65,
         "high_rate": 6.26,
-        "score": 2.09,
+        "score": 2.62,
+        "hot": false
+      },
+      {
+        "code": "066570",
+        "name": "LG전자",
+        "now": 156600.0,
+        "rate": 5.1,
+        "rel": 2.81,
+        "vol_ratio": 93,
+        "low_rate": 2.68,
+        "high_rate": 7.05,
+        "score": 2.59,
         "hot": false
       },
       {
         "code": "000660",
         "name": "SK하이닉스",
-        "now": 1284000.0,
-        "rate": 4.48,
-        "rel": 2.18,
-        "vol_ratio": 81,
+        "now": 1283000.0,
+        "rate": 4.39,
+        "rel": 2.1,
+        "vol_ratio": 84,
         "low_rate": 1.71,
         "high_rate": 6.75,
-        "score": 1.58,
+        "score": 1.6,
         "hot": false
       },
       {
         "code": "036570",
         "name": "엔씨소프트",
-        "now": 192500.0,
-        "rate": 3.05,
-        "rel": 0.75,
-        "vol_ratio": 127,
+        "now": 192200.0,
+        "rate": 2.89,
+        "rel": 0.6,
+        "vol_ratio": 129,
         "low_rate": 0.21,
         "high_rate": 4.28,
-        "score": 1.44,
+        "score": 1.35,
         "hot": false
       }
     ]
   },
   "summary": [
-    "강세 · 코스피 +2.30%, 코스닥 +1.39%",
-    "코스피 910종목 중 상승 428 · 하락 433 (상한가 1)",
-    "수급: 외국인 +1,403억 · 기관 -963억 · 개인 -144억 → 외국인 매수 주도"
+    "강세 · 코스피 +2.29%, 코스닥 +1.28%",
+    "코스피 910종목 중 상승 418 · 하락 450 (상한가 1)",
+    "수급: 외국인 +1,441억 · 기관 -850억 · 개인 -236억 → 외국인 매수 주도"
   ]
 }
