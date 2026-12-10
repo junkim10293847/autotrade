@@ -1114,6 +1114,112 @@
     "lock_floor": 0.5
    },
    "slippage_pct": -0.13
+  },
+  {
+   "id": "0000020947:20:24900",
+   "code": "011200",
+   "name": "HMM",
+   "bought_at": "2026-12-09T10:15+09:00",
+   "sold_at": "2026-12-10T11:04+09:00",
+   "held_min": 1489,
+   "buy_price": 24935.0,
+   "sell_price": 24900,
+   "qty": 20,
+   "pnl": -700,
+   "rate": -0.14,
+   "max_rate": 0.46,
+   "reason": "횡보 정리 1거래일 -0.1%",
+   "style": "attack",
+   "why": "모멘텀 · 오늘 +4.0%, 거래 속도 평소의 4.2배, 고가 근처",
+   "features": {
+    "tier": "mom",
+    "score": 16.61814310364174,
+    "day": 4.0,
+    "vr": 4.2,
+    "dd": 0.0,
+    "above60": 12.9,
+    "rebreak": false,
+    "loose": false,
+    "value_avg20_eok": 254,
+    "market": {
+     "vs20": 2.4,
+     "wk5": -2.5,
+     "m20": -3.0,
+     "ma20_over_60": false
+    },
+    "signal_price": 25000.0,
+    "sector": "운송·창고",
+    "peers": [
+     "086280"
+    ],
+    "peer_avg": 4.4,
+    "us": null,
+    "us_label": null,
+    "w52_pos": 100,
+    "picked_at": "2026-12-09T10:14+09:00"
+   },
+   "rules": {
+    "stop_loss_pct": -4,
+    "take_profit_pct": 4.5,
+    "trail_pct": 1.5,
+    "tp_mode": "trail",
+    "half_at": 3,
+    "lock_at": 2.5,
+    "lock_floor": 0.5
+   },
+   "slippage_pct": -0.26
+  },
+  {
+   "id": "0000020949:1:281000",
+   "code": "032830",
+   "name": "삼성생명",
+   "bought_at": "2026-12-09T09:46+09:00",
+   "sold_at": "2026-12-10T11:04+09:00",
+   "held_min": 1518,
+   "buy_price": 283500.0,
+   "sell_price": 281000,
+   "qty": 1,
+   "pnl": -2500,
+   "rate": -0.88,
+   "max_rate": 0.62,
+   "reason": "횡보 정리 1거래일 -1.1%",
+   "style": "attack",
+   "why": "모멘텀 · 오늘 +2.5%, 거래 속도 평소의 1.8배, 고가 근처",
+   "features": {
+    "tier": "mom",
+    "score": 4.648670130460859,
+    "day": 2.5,
+    "vr": 1.8,
+    "dd": -8.0,
+    "above60": 7.7,
+    "rebreak": false,
+    "loose": false,
+    "value_avg20_eok": 699,
+    "market": {
+     "vs20": 3.0,
+     "wk5": -1.9,
+     "m20": -2.4,
+     "ma20_over_60": false
+    },
+    "signal_price": 283000.0,
+    "sector": "보험",
+    "peers": [],
+    "peer_avg": null,
+    "us": null,
+    "us_label": null,
+    "w52_pos": 55,
+    "picked_at": "2026-12-09T09:46+09:00"
+   },
+   "rules": {
+    "stop_loss_pct": -4,
+    "take_profit_pct": 4.5,
+    "trail_pct": 1.5,
+    "tp_mode": "trail",
+    "half_at": 3,
+    "lock_at": 2.5,
+    "lock_floor": 0.5
+   },
+   "slippage_pct": 0.18
   }
  ],
  "lessons": [
