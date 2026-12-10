@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-10T09:41+09:00",
+  "updated": "2026-12-10T09:58+09:00",
   "mode": "demo",
   "manual_done": {},
   "api": {
-    "ok": false,
-    "message": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
-    "checked": "2026-12-10T09:42:30+09:00",
+    "ok": true,
+    "message": "계좌 잔고 조회 정상",
+    "checked": "2026-12-10T09:58:04+09:00",
     "mode": "demo"
   },
   "positions": [
@@ -14,12 +14,12 @@
       "name": "HMM",
       "qty": 20,
       "avg": 24935.0,
-      "now": 24850.0,
-      "rate": -0.34,
+      "now": 24950.0,
+      "rate": 0.06,
       "days": 1,
       "cost": 498700,
-      "value": 497000,
-      "pnl": -1700,
+      "value": 499000,
+      "pnl": 300,
       "tracked": true,
       "buy_date": "2026-12-09"
     },
@@ -28,12 +28,12 @@
       "name": "삼성생명",
       "qty": 1,
       "avg": 283500.0,
-      "now": 279250.0,
-      "rate": -1.5,
+      "now": 280000.0,
+      "rate": -1.23,
       "days": 1,
       "cost": 283500,
-      "value": 279250,
-      "pnl": -4250,
+      "value": 280000,
+      "pnl": -3500,
       "tracked": true,
       "buy_date": "2026-12-09"
     },
@@ -42,57 +42,68 @@
       "name": "LG화학",
       "qty": 1,
       "avg": 259500.0,
-      "now": 266500.0,
-      "rate": 2.7,
+      "now": 266000.0,
+      "rate": 2.5,
       "days": 1,
       "cost": 259500,
-      "value": 266500,
-      "pnl": 7000,
+      "value": 266000,
+      "pnl": 6500,
       "tracked": true,
       "buy_date": "2026-12-09"
     },
     {
       "code": "064400",
       "name": "LG씨엔에스",
-      "qty": 4,
+      "qty": 2,
       "avg": 92275.0,
-      "now": 95500.0,
-      "rate": 3.49,
+      "now": 95300.0,
+      "rate": 3.28,
       "days": 1,
-      "cost": 369100,
-      "value": 382000,
-      "pnl": 12900,
+      "cost": 184550,
+      "value": 190600,
+      "pnl": 6050,
       "tracked": true,
       "buy_date": "2026-12-09"
     },
     {
       "code": "457190",
       "name": "이수스페셜티케미컬",
-      "qty": 6,
-      "avg": 89900.0,
-      "now": 89900.0,
-      "rate": 0.0,
+      "qty": 7,
+      "avg": 89785.714,
+      "now": 89100.0,
+      "rate": -0.76,
       "days": 1,
-      "cost": 539400,
-      "value": 539400,
-      "pnl": 0,
+      "cost": 628500,
+      "value": 623700,
+      "pnl": -4800,
       "tracked": true,
       "buy_date": "2026-12-09"
     }
   ],
   "total": {
-    "cost": 1950200,
-    "value": 1964150,
-    "pnl": 13950,
-    "rate": 0.72,
+    "cost": 1854750,
+    "value": 1859300,
+    "pnl": 4550,
+    "rate": 0.25,
     "cash": 8722444,
-    "assets": 9997739,
+    "assets": 9994378,
     "limit": 1952657,
-    "invested": 1950200,
+    "invested": 1854750,
     "reserved": 0,
-    "remaining": 2457
+    "remaining": 97907
   },
   "history": [
+    {
+      "code": "064400",
+      "name": "LG씨엔에스",
+      "sell_date": "2026-12-10",
+      "buy_date": "2026-12-09",
+      "days": 1,
+      "qty": 2,
+      "price": 95500.0,
+      "pnl": 6450,
+      "reason": "절반 익절 +3.5%"
+    },
     {
       "code": "028260",
       "name": "삼성물산",
@@ -301,17 +312,6 @@
       "price": 22900.0,
       "pnl": 5000,
       "reason": "절반 익절 +5.8%"
-    },
-    {
-      "code": "001440",
-      "name": "대한전선",
-      "sell_date": "2026-12-03",
-      "buy_date": "2026-12-03",
-      "days": 0,
-      "qty": 8,
-      "price": 22300.0,
-      "pnl": 5200,
-      "reason": "절반 익절 +3.0%"
     }
   ],
   "watch": {
@@ -337,7 +337,7 @@
     },
     "457190": {
       "price": 89900,
-      "checked": "2026-12-10T09:41+09:00",
+      "checked": "2026-12-10T09:58+09:00",
       "state": "done"
     }
   },
@@ -373,10 +373,10 @@
         "win_rate": 100
       },
       "모멘텀": {
-        "trades": 5,
-        "wins": 3,
-        "pnl": -11800,
-        "win_rate": 60
+        "trades": 6,
+        "wins": 4,
+        "pnl": -5350,
+        "win_rate": 67
       },
       "하락장 대응": {
         "trades": 3,
@@ -409,14 +409,50 @@
         "win_rate": 100
       }
     },
-    "trades": 31,
-    "wins": 20,
-    "win_rate": 64.5,
-    "realized_year": 174557,
-    "realized_total": 174557,
+    "trades": 32,
+    "wins": 21,
+    "win_rate": 65.6,
+    "realized_year": 181007,
+    "realized_total": 181007,
     "estimated_legacy_count": 0
   },
   "orders": [
+    {
+      "order_no": "0000013530",
+      "side": "buy",
+      "code": "457190",
+      "name": "이수스페셜티케미컬",
+      "ordered_qty": 1,
+      "filled_qty": 1,
+      "filled_amount": 89100,
+      "avg_fill_price": 89100.0,
+      "remaining_qty": 0,
+      "status": "filled",
+      "reason": "잔돈 채우기",
+      "balance_qty": 7,
+      "balance_avg": 89785.714,
+      "limit_price": 90800.0,
+      "created": "2026-12-10T09:50+09:00",
+      "last_seen": "2026-12-10T09:57+09:00"
+    },
+    {
+      "order_no": "0000012475",
+      "side": "sell",
+      "code": "064400",
+      "name": "LG씨엔에스",
+      "ordered_qty": 2,
+      "filled_qty": 2,
+      "filled_amount": 191000,
+      "avg_fill_price": 95500.0,
+      "remaining_qty": 0,
+      "status": "filled",
+      "reason": "절반 익절 +3.5%",
+      "balance_qty": 2,
+      "balance_avg": 92275.0,
+      "limit_price": 0.0,
+      "created": "2026-12-10T09:42+09:00",
+      "last_seen": "2026-12-10T09:57+09:00"
+    },
     {
       "order_no": "0000006905",
       "side": "buy",
@@ -433,7 +469,7 @@
       "balance_avg": 24935.0,
       "limit_price": 25250.0,
       "created": "2026-12-10T09:10+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000020445",
@@ -447,11 +483,11 @@
       "remaining_qty": 0,
       "status": "filled",
       "reason": null,
-      "balance_qty": 6,
-      "balance_avg": 89900.0,
+      "balance_qty": 7,
+      "balance_avg": 89785.714,
       "limit_price": 90800.0,
       "created": "2026-12-09T11:10+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000019890",
@@ -469,7 +505,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-12-09T11:03+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000015916",
@@ -487,7 +523,7 @@
       "balance_avg": 24935.0,
       "limit_price": 25250.0,
       "created": "2026-12-09T10:15+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000013035",
@@ -505,7 +541,7 @@
       "balance_avg": 259500.0,
       "limit_price": 263000.0,
       "created": "2026-12-09T09:46+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000013039",
@@ -519,11 +555,11 @@
       "remaining_qty": 0,
       "status": "filled",
       "reason": null,
-      "balance_qty": 4,
+      "balance_qty": 2,
       "balance_avg": 92275.0,
       "limit_price": 93100.0,
       "created": "2026-12-09T09:46+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000013046",
@@ -541,7 +577,7 @@
       "balance_avg": 283500.0,
       "limit_price": 286000.0,
       "created": "2026-12-09T09:46+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000008631",
@@ -559,7 +595,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-12-09T09:18+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000007635",
@@ -577,7 +613,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-12-09T09:13+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000027827",
@@ -613,7 +649,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-12-08T12:58+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000019995",
@@ -631,7 +667,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-12-08T11:01+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000020075",
@@ -649,7 +685,7 @@
       "balance_avg": 0.0,
       "limit_price": 310000.0,
       "created": "2026-12-08T11:01+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000011948",
@@ -667,7 +703,7 @@
       "balance_avg": 0.0,
       "limit_price": 286000.0,
       "created": "2026-12-08T09:38+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000011985",
@@ -685,7 +721,7 @@
       "balance_avg": 0.0,
       "limit_price": 184600.0,
       "created": "2026-12-08T09:38+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000011259",
@@ -703,7 +739,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-12-08T09:33+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000006836",
@@ -721,7 +757,7 @@
       "balance_avg": 0.0,
       "limit_price": 106700.0,
       "created": "2026-12-08T09:11+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000026850",
@@ -739,7 +775,7 @@
       "balance_avg": 0.0,
       "limit_price": 106700.0,
       "created": "2026-12-07T12:44+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000023498",
@@ -757,7 +793,7 @@
       "balance_avg": 0.0,
       "limit_price": 307500.0,
       "created": "2026-12-07T11:43+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000020674",
@@ -775,7 +811,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-12-07T11:00+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000018361",
@@ -793,7 +829,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-12-07T10:32+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000010922",
@@ -811,7 +847,7 @@
       "balance_avg": 0.0,
       "limit_price": 52800.0,
       "created": "2026-12-07T09:31+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000010929",
@@ -829,7 +865,7 @@
       "balance_avg": 0.0,
       "limit_price": 1263.0,
       "created": "2026-12-07T09:31+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000003039",
@@ -847,7 +883,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-12-07T09:01+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000027582",
@@ -865,7 +901,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-12-04T13:10+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000023720",
@@ -883,7 +919,7 @@
       "balance_avg": 0.0,
       "limit_price": 1208.0,
       "created": "2026-12-04T11:57+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000023467",
@@ -901,7 +937,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-12-04T11:54+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000023222",
@@ -919,7 +955,7 @@
       "balance_avg": 0.0,
       "limit_price": 33650.0,
       "created": "2026-12-04T11:52+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000023185",
@@ -937,7 +973,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-12-04T11:51+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000011225",
@@ -955,7 +991,7 @@
       "balance_avg": 0.0,
       "limit_price": 52800.0,
       "created": "2026-12-04T09:34+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000011245",
@@ -973,7 +1009,7 @@
       "balance_avg": 0.0,
       "limit_price": 189000.0,
       "created": "2026-12-04T09:34+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000031243",
@@ -991,7 +1027,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-12-03T14:54+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000020118",
@@ -1009,7 +1045,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-12-03T11:12+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000017985",
@@ -1027,7 +1063,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-12-03T10:42+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000016264",
@@ -1045,7 +1081,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-12-03T10:22+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000011857",
@@ -1063,7 +1099,7 @@
       "balance_avg": 0.0,
       "limit_price": 22600.0,
       "created": "2026-12-03T09:40+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000011867",
@@ -1081,7 +1117,7 @@
       "balance_avg": 0.0,
       "limit_price": 163900.0,
       "created": "2026-12-03T09:40+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000011878",
@@ -1099,7 +1135,7 @@
       "balance_avg": 0.0,
       "limit_price": 31100.0,
       "created": "2026-12-03T09:40+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000001983",
@@ -1117,7 +1153,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-12-03T09:00+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000033933",
@@ -1135,7 +1171,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-12-02T15:00+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000017721",
@@ -1153,7 +1189,7 @@
       "balance_avg": 0.0,
       "limit_price": 163500.0,
       "created": "2026-12-02T10:30+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000017032",
@@ -1171,7 +1207,7 @@
       "balance_avg": 0.0,
       "limit_price": 26650.0,
       "created": "2026-12-02T10:26+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000017043",
@@ -1189,7 +1225,7 @@
       "balance_avg": 0.0,
       "limit_price": 36950.0,
       "created": "2026-12-02T10:26+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000015583",
@@ -1207,7 +1243,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-12-02T10:12+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000015591",
@@ -1225,7 +1261,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-12-02T10:12+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000015597",
@@ -1243,7 +1279,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-12-02T10:12+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000025095",
@@ -1261,7 +1297,7 @@
       "balance_avg": 0.0,
       "limit_price": 61500.0,
       "created": "2026-11-30T13:47+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000025100",
@@ -1279,7 +1315,7 @@
       "balance_avg": 0.0,
       "limit_price": 40500.0,
       "created": "2026-11-30T13:47+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000025106",
@@ -1297,7 +1333,7 @@
       "balance_avg": 0.0,
       "limit_price": 23450.0,
       "created": "2026-11-30T13:47+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000024739",
@@ -1315,7 +1351,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-11-30T13:40+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000024744",
@@ -1333,7 +1369,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-11-30T13:40+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000024752",
@@ -1351,7 +1387,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-11-30T13:40+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000024757",
@@ -1369,7 +1405,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-11-30T13:40+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     },
     {
       "order_no": "0000024762",
@@ -1387,7 +1423,7 @@
       "balance_avg": 0.0,
       "limit_price": 0.0,
       "created": "2026-11-30T13:40+09:00",
-      "last_seen": "2026-12-10T09:41+09:00"
+      "last_seen": "2026-12-10T09:57+09:00"
     }
   ]
 }
