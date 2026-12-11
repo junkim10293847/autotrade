@@ -1,50 +1,50 @@
 {
-  "updated": "2026-12-11T10:31+09:00",
+  "updated": "2026-12-11T10:41+09:00",
   "date": "2026-12-11",
   "src": "real",
   "kospi": {
-    "now": 5138.39,
-    "chg": -212.7,
-    "rate": -3.97,
+    "now": 5129.12,
+    "chg": -221.97,
+    "rate": -4.15,
     "open": 5139.76,
     "high": 5192.66,
     "low": 5109.02,
     "low_rate": -4.52,
     "high_rate": -2.96,
-    "up": 162,
-    "down": 705,
-    "flat": 36,
+    "up": 163,
+    "down": 700,
+    "flat": 40,
     "limit_up": 0,
     "limit_down": 0,
-    "amount_eok": 46221,
+    "amount_eok": 49240,
     "prev_amount_eok": 206521,
     "year_high": 9385.59,
-    "from_year_high": 45.25
+    "from_year_high": 45.35
   },
   "kosdaq": {
-    "now": 714.35,
-    "chg": -19.43,
-    "rate": -2.65,
+    "now": 714.47,
+    "chg": -19.31,
+    "rate": -2.63,
     "open": 709.22,
     "high": 721.08,
     "low": 702.59,
     "low_rate": -4.25,
     "high_rate": -1.73,
-    "up": 358,
-    "down": 1303,
-    "flat": 78,
+    "up": 373,
+    "down": 1294,
+    "flat": 74,
     "limit_up": 1,
     "limit_down": 0,
-    "amount_eok": 31015,
+    "amount_eok": 32452,
     "prev_amount_eok": 101609,
     "year_high": 1229.42,
-    "from_year_high": 41.9
+    "from_year_high": 41.89
   },
   "flows": {
     "kospi": {
-      "foreign": -1663,
-      "inst": 2186,
-      "person": -418
+      "foreign": -1701,
+      "inst": 2180,
+      "person": -373
     },
     "kosdaq": null
   },
@@ -52,9 +52,9 @@
     "125490": {
       "name": "한라캐스트",
       "held": true,
-      "now": 15280.0,
-      "chg": 780.0,
-      "rate": 5.38,
+      "now": 15130.0,
+      "chg": 630.0,
+      "rate": 4.34,
       "prev": 14500.0,
       "open": 14720.0,
       "high": 15790.0,
@@ -63,25 +63,25 @@
       "low_rate": -1.72,
       "w52_high": 25350.0,
       "w52_low": 6060.0,
-      "vol": 8381778,
-      "vol_ratio": 55.66,
+      "vol": 8577050,
+      "vol_ratio": 56.95,
       "sector": "운송장비·부품"
     }
   },
   "news": [
     {
-      "time": "10:31",
-      "title": "오전 10:30 현재 코스피는 30:70으로 매수우위, 매수강세 업종은 서비스업(0.44%↓)",
-      "src": "서울경제"
+      "time": "10:39",
+      "title": "美 초당적 대중 반도체 강경론 굳어져…NDAA 표류에도 미중 기술갈등 장기화 불가피",
+      "src": "이데일리"
     },
     {
-      "time": "10:31",
-      "title": "오전 10:30 현재 코스닥은 43:57으로 매수우위, 매수강세 업종은 출판?매체복제업(0.44%↑)",
-      "src": "서울경제"
+      "time": "10:38",
+      "title": "오전장 기술적 분석 특징주 B(코스닥)",
+      "src": "인포스탁"
     },
     {
-      "time": "10:30",
-      "title": "항셍지수(홍콩) 약세 출발, ▼339.66P(-1.51%), 22,084.77P",
+      "time": "10:38",
+      "title": "오전장 기술적 분석 특징주 A(코스닥)",
       "src": "인포스탁"
     }
   ],
@@ -125,6 +125,11 @@
       "t": "10:31",
       "kospi": -3.97,
       "kosdaq": -2.65
+    },
+    {
+      "t": "10:42",
+      "kospi": -4.15,
+      "kosdaq": -2.63
     }
   ],
   "trails": {
@@ -148,6 +153,10 @@
       {
         "t": "10:31",
         "p": 15280.0
+      },
+      {
+        "t": "10:42",
+        "p": 15130.0
       }
     ]
   },
@@ -287,81 +296,81 @@
     },
     {
       "date": "2026-12-11",
-      "kospi": 5138.39,
-      "kospi_rate": -3.97,
-      "kosdaq": 714.35,
-      "kosdaq_rate": -2.65
+      "kospi": 5129.12,
+      "kospi_rate": -4.15,
+      "kosdaq": 714.47,
+      "kosdaq_rate": -2.63
     }
   ],
   "strong": {
     "checked": 106,
-    "beat": 90,
+    "beat": 87,
     "top": [
       {
         "code": "005940",
         "name": "NH투자증권",
-        "now": 25575.0,
-        "rate": 2.51,
-        "rel": 6.48,
-        "vol_ratio": 23,
+        "now": 25550.0,
+        "rate": 2.4,
+        "rel": 6.55,
+        "vol_ratio": 27,
         "low_rate": -2.0,
         "high_rate": 4.01,
-        "score": 2.48,
+        "score": 2.77,
         "hot": false
       },
       {
         "code": "012330",
         "name": "현대모비스",
-        "now": 385000.0,
-        "rate": 0.79,
-        "rel": 4.76,
-        "vol_ratio": 42,
+        "now": 383000.0,
+        "rate": 0.26,
+        "rel": 4.41,
+        "vol_ratio": 44,
         "low_rate": -3.66,
         "high_rate": 3.8,
-        "score": 2.27,
+        "score": 2.06,
         "hot": false
       },
       {
-        "code": "009540",
-        "name": "HD한국조선해양",
-        "now": 256500.0,
-        "rate": 1.18,
-        "rel": 5.15,
-        "vol_ratio": 18,
-        "low_rate": -2.96,
-        "high_rate": 4.73,
-        "score": 1.15,
+        "code": "011170",
+        "name": "롯데케미칼",
+        "now": 50200.0,
+        "rate": 1.21,
+        "rel": 5.36,
+        "vol_ratio": 11,
+        "low_rate": -1.92,
+        "high_rate": 1.81,
+        "score": 1.36,
         "hot": false
       },
       {
-        "code": "097950",
-        "name": "CJ제일제당",
-        "now": 192400.0,
-        "rate": 0.79,
-        "rel": 4.76,
-        "vol_ratio": 27,
-        "low_rate": -1.2,
-        "high_rate": 1.47,
-        "score": 0.95,
+        "code": "021240",
+        "name": "코웨이",
+        "now": 107300.0,
+        "rate": 1.13,
+        "rel": 5.28,
+        "vol_ratio": 13,
+        "low_rate": -1.23,
+        "high_rate": 1.41,
+        "score": 1.28,
         "hot": false
       },
       {
-        "code": "282330",
-        "name": "BGF리테일",
-        "now": 135300.0,
-        "rate": 0.89,
-        "rel": 4.86,
-        "vol_ratio": 9,
-        "low_rate": -1.12,
-        "high_rate": 1.57,
-        "score": 0.86,
+        "code": "267260",
+        "name": "HD현대일렉트릭",
+        "now": 534000.0,
+        "rate": 0.19,
+        "rel": 4.34,
+        "vol_ratio": 34,
+        "low_rate": -7.79,
+        "high_rate": 0.38,
+        "score": 1.23,
         "hot": false
       }
     ]
   },
   "summary": [
-    "급락장 · 코스피 -3.97%, 코스닥 -2.65%",
-    "코스피 903종목 중 상승 162 · 하락 705",
-    "수급: 외국인 -1,663억 · 기관 +2,186억 · 개인 -418억 → 기관 매수 주도"
+    "급락장 · 코스피 -4.15%, 코스닥 -2.63%",
+    "코스피 903종목 중 상승 163 · 하락 700",
+    "수급: 외국인 -1,701억 · 기관 +2,180억 · 개인 -373억 → 기관 매수 주도"
   ]
 }
