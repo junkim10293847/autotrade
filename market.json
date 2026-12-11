@@ -1,50 +1,50 @@
 {
-  "updated": "2026-12-11T15:16+09:00",
+  "updated": "2026-12-11T15:17+09:00",
   "date": "2026-12-11",
   "src": "real",
   "kospi": {
-    "now": 5072.14,
-    "chg": -278.95,
-    "rate": -5.21,
+    "now": 5072.92,
+    "chg": -278.17,
+    "rate": -5.2,
     "open": 5139.76,
     "high": 5192.66,
     "low": 5069.81,
     "low_rate": -5.26,
     "high_rate": -2.96,
-    "up": 91,
-    "down": 796,
-    "flat": 21,
+    "up": 88,
+    "down": 795,
+    "flat": 25,
     "limit_up": 0,
     "limit_down": 0,
-    "amount_eok": 126811,
+    "amount_eok": 127529,
     "prev_amount_eok": 206521,
     "year_high": 9385.59,
-    "from_year_high": 45.96
+    "from_year_high": 45.95
   },
   "kosdaq": {
-    "now": 708.66,
-    "chg": -25.12,
-    "rate": -3.42,
+    "now": 708.37,
+    "chg": -25.41,
+    "rate": -3.46,
     "open": 709.22,
     "high": 721.08,
     "low": 702.59,
     "low_rate": -4.25,
     "high_rate": -1.73,
-    "up": 286,
-    "down": 1409,
-    "flat": 51,
+    "up": 288,
+    "down": 1401,
+    "flat": 57,
     "limit_up": 2,
     "limit_down": 0,
-    "amount_eok": 71664,
+    "amount_eok": 72004,
     "prev_amount_eok": 101609,
     "year_high": 1229.42,
-    "from_year_high": 42.36
+    "from_year_high": 42.38
   },
   "flows": {
     "kospi": {
-      "foreign": -3033,
-      "inst": 3774,
-      "person": -851
+      "foreign": -2978,
+      "inst": 3782,
+      "person": -913
     },
     "kosdaq": null
   },
@@ -63,16 +63,16 @@
       "low_rate": -3.55,
       "w52_high": 464000.0,
       "w52_low": 155000.0,
-      "vol": 404682,
-      "vol_ratio": 112.35,
+      "vol": 405704,
+      "vol_ratio": 112.64,
       "sector": "기계·장비"
     },
     "125490": {
       "name": "한라캐스트",
       "held": true,
-      "now": 14780.0,
-      "chg": 280.0,
-      "rate": 1.93,
+      "now": 14790.0,
+      "chg": 290.0,
+      "rate": 2.0,
       "prev": 14500.0,
       "open": 14720.0,
       "high": 15790.0,
@@ -81,16 +81,16 @@
       "low_rate": -1.72,
       "w52_high": 25350.0,
       "w52_low": 6060.0,
-      "vol": 11239798,
-      "vol_ratio": 74.64,
+      "vol": 11249720,
+      "vol_ratio": 74.7,
       "sector": "운송장비·부품"
     },
     "483650": {
       "name": "달바글로벌",
       "held": true,
-      "now": 141300.0,
-      "chg": 7700.0,
-      "rate": 5.76,
+      "now": 141400.0,
+      "chg": 7800.0,
+      "rate": 5.84,
       "prev": 133600.0,
       "open": 133500.0,
       "high": 145500.0,
@@ -99,8 +99,8 @@
       "low_rate": -1.05,
       "w52_high": 283000.0,
       "w52_low": 114200.0,
-      "vol": 195707,
-      "vol_ratio": 241.27,
+      "vol": 196136,
+      "vol_ratio": 241.8,
       "sector": "화학"
     }
   },
@@ -281,6 +281,11 @@
       "t": "15:16",
       "kospi": -5.21,
       "kosdaq": -3.42
+    },
+    {
+      "t": "15:17",
+      "kospi": -5.2,
+      "kosdaq": -3.46
     }
   ],
   "trails": {
@@ -408,6 +413,10 @@
       {
         "t": "15:16",
         "p": 14780.0
+      },
+      {
+        "t": "15:17",
+        "p": 14790.0
       }
     ],
     "483650": [
@@ -510,6 +519,10 @@
       {
         "t": "15:16",
         "p": 141300.0
+      },
+      {
+        "t": "15:17",
+        "p": 141400.0
       }
     ],
     "108490": [
@@ -599,6 +612,10 @@
       },
       {
         "t": "15:16",
+        "p": 289500.0
+      },
+      {
+        "t": "15:17",
         "p": 289500.0
       }
     ]
@@ -739,26 +756,26 @@
     },
     {
       "date": "2026-12-11",
-      "kospi": 5072.14,
-      "kospi_rate": -5.21,
-      "kosdaq": 708.66,
-      "kosdaq_rate": -3.42
+      "kospi": 5072.92,
+      "kospi_rate": -5.2,
+      "kosdaq": 708.37,
+      "kosdaq_rate": -3.46
     }
   ],
   "strong": {
     "checked": 106,
-    "beat": 80,
+    "beat": 77,
     "top": [
       {
         "code": "282330",
         "name": "BGF리테일",
-        "now": 137100.0,
-        "rate": 2.24,
-        "rel": 7.45,
-        "vol_ratio": 66,
+        "now": 137000.0,
+        "rate": 2.16,
+        "rel": 7.36,
+        "vol_ratio": 67,
         "low_rate": -1.12,
         "high_rate": 6.86,
-        "score": 6.27,
+        "score": 6.22,
         "hot": false
       },
       {
@@ -766,54 +783,54 @@
         "name": "LG생활건강",
         "now": 252500.0,
         "rate": 0.6,
-        "rel": 5.81,
+        "rel": 5.8,
         "vol_ratio": 77,
         "low_rate": -1.59,
         "high_rate": 2.59,
-        "score": 5.04,
+        "score": 5.03,
         "hot": false
       },
       {
-        "code": "064350",
-        "name": "현대로템",
-        "now": 67600.0,
-        "rate": -1.02,
-        "rel": 4.19,
-        "vol_ratio": 120,
-        "low_rate": -3.81,
-        "high_rate": 1.02,
-        "score": 4.72,
-        "hot": false
-      },
-      {
-        "code": "036460",
-        "name": "한국가스공사",
-        "now": 36550.0,
-        "rate": 0.0,
-        "rel": 5.21,
-        "vol_ratio": 84,
-        "low_rate": -0.82,
-        "high_rate": 1.37,
-        "score": 4.7,
+        "code": "352820",
+        "name": "하이브",
+        "now": 176700.0,
+        "rate": -0.28,
+        "rel": 4.92,
+        "vol_ratio": 100,
+        "low_rate": -2.48,
+        "high_rate": 1.47,
+        "score": 4.92,
         "hot": false
       },
       {
         "code": "021240",
         "name": "코웨이",
-        "now": 107200.0,
-        "rate": 1.04,
-        "rel": 6.25,
-        "vol_ratio": 58,
+        "now": 107400.0,
+        "rate": 1.23,
+        "rel": 6.43,
+        "vol_ratio": 59,
         "low_rate": -1.23,
         "high_rate": 1.98,
-        "score": 4.69,
+        "score": 4.89,
+        "hot": false
+      },
+      {
+        "code": "035250",
+        "name": "강원랜드",
+        "now": 13780.0,
+        "rate": -0.14,
+        "rel": 5.06,
+        "vol_ratio": 89,
+        "low_rate": -0.94,
+        "high_rate": 0.87,
+        "score": 4.72,
         "hot": false
       }
     ]
   },
   "summary": [
-    "폭락장 · 코스피 -5.21%, 코스닥 -3.42%",
-    "코스피 908종목 중 상승 91 · 하락 796",
-    "수급: 외국인 -3,033억 · 기관 +3,774억 · 개인 -851억 → 기관 매수 주도"
+    "폭락장 · 코스피 -5.20%, 코스닥 -3.46%",
+    "코스피 908종목 중 상승 88 · 하락 795",
+    "수급: 외국인 -2,978억 · 기관 +3,782억 · 개인 -913억 → 기관 매수 주도"
   ]
 }
