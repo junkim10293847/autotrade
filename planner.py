@@ -485,10 +485,23 @@ def make(plan, state, kis):
         # v117 자동 보완: 지수가 오늘 -2% 이하로 급락한 날은 인버스 말고는 새로 사지 않는다
         #   근거: 12/4(코스피 -5.1%) 한미반도체 -23,500원, 12/11(-5.3%) 한라캐스트·달바글로벌·로보티즈 3건 모두 손실
         crash = False
+        # v118 자동 보완: 오늘 손실(실현 + 보유 평가)이 한도의 -2%를 넘으면 그날은 인버스 외 새로 사지 않는다 (하루 손실 -3% 이내 지키기)
+        #   근거: 12/11 9:38까지 -4.8% 손실 뒤에도 3종목을 더 사서 모두 손실, 12/2 성호전자 손절 뒤 추가 매수도 손실
+        try:
+            today_s = n.date().isoformat()
+            realized = sum(t.get("pnl") or 0 for t in state.get("trades", [])
+                           if t.get("side") == "sell" and str(t.get("date", ""))[:10] == today_s)
+            unreal = float((bot.load(bot.STATUS, {}).get("total") or {}).get("pnl") or 0)
+            cap_ = float(plan.get("max_total_krw", 2000000))
+            if (realized + unreal) <= cap_ * float(plan.get("day_stop_pct", -2.0)) / 100:
+                crash = True
+                print(f"오늘 손실 {realized + unreal:,.0f}원 (한도의 {plan.get('day_stop_pct', -2.0)}% 넘음) → 새 종목 안 삼")
+        except Exception as e:
+            print("오늘 손실 확인 실패", e)
         try:
             ic0 = daily(kis, INDEX_PROXY)
             idx0 = (ic0[0] / ic0[1] - 1) * 100 if len(ic0) > 1 else 0
-            crash = idx0 <= float(plan.get("crash_idx_pct", -2.0))
+            crash = crash or idx0 <= float(plan.get("crash_idx_pct", -2.0))
         except Exception as e:
             print("지수 확인 실패", e)
         start = "09:30" if HOT else "10:00"  # 뜨거운 테마가 있으면 9시 30분부터 (테마는 아침에 움직임)
@@ -512,8 +525,7 @@ def make(plan, state, kis):
                 DEFENSIVE[0] = True
                 print("인버스는 오늘 이미 진행 → 역행 강세 종목 찾기로 넘어감")
             if crash:
-                bot.log(f"지수 급락일 (코스피200 {today_idx:+.1f}%) → 인버스 외에는 새로 사지 않음") if not plan.get("_crash_logged") else None
-                print("지수 급락일 → 새 종목 안 삼")
+                print(f"지수 급락일(코스피200 {today_idx:+.1f}%) 또는 오늘 손실 한도 → 인버스 외 새 종목 안 삼")
                 return None
             if ic and fading(INDEX_PROXY, ic[0]):
                 t = TODAY.get(INDEX_PROXY, {})

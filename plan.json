@@ -261,5 +261,6 @@
   "theme_early": true,
   "theme_min_vr": 3,
   "theme_entry_until": "11:30",
-  "crash_idx_pct": -2.0
+  "crash_idx_pct": -2.0,
+  "day_stop_pct": -2.0
 }
