@@ -1366,6 +1366,42 @@
    },
    "rules": null,
    "slippage_pct": 0.06
+  },
+  {
+   "id": "0000011135:21:28150",
+   "code": "356680",
+   "name": "엑스게이트",
+   "bought_at": "2026-12-10T11:12+09:00",
+   "sold_at": "2026-12-11T09:38+09:00",
+   "held_min": 1346,
+   "buy_price": 30200.0,
+   "sell_price": 28150,
+   "qty": 21,
+   "pnl": -43050,
+   "rate": -6.79,
+   "max_rate": 2.48,
+   "reason": "손절 -6.5%",
+   "style": "attack",
+   "why": "테마 IT 서비스 동반 급등 · 2등주 조기 진입 · 오늘 +5.5%, 고점 근처",
+   "features": {
+    "tier": "mom",
+    "day": 5.5,
+    "theme": "IT 서비스",
+    "early": true,
+    "pullback": 1.8,
+    "theme_avg": 9.1,
+    "value_avg20_eok": 1190,
+    "market": {
+     "vs20": 4.1,
+     "wk5": -4.1,
+     "m20": -1.1,
+     "ma20_over_60": false
+    },
+    "signal_price": 30100.0,
+    "picked_at": "2026-12-10T11:11+09:00"
+   },
+   "rules": null,
+   "slippage_pct": 0.33
   }
  ],
  "lessons": [
