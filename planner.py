@@ -248,6 +248,8 @@ def score(closes):
 
 
 SECTOR = {}   # 종목 → 업종명 (증권사 현재가 조회의 업종)
+THEMES = "themes.json"  # v116: 날짜별 뜨거운 테마 기록 (첫날 판단용)
+STALE_HOT = {}  # v116: 최근 3거래일 안에 이미 뜨거웠던 테마
 HOT = {}      # 지금 뜨거운 업종 → {"n": 3% 이상 오른 종목 수, "avg": 평균 상승률, "names": [...]}
 
 
@@ -273,8 +275,28 @@ def sector_heat(kis, pool):
         if len(xs) >= 3:
             HOT[sec] = {"n": len(xs), "avg": round(sum(r for _, r in xs) / len(xs), 1),
                         "names": [n for n, _ in sorted(xs, key=lambda x: -x[1])][:5]}
+    # v116 (12/11 존박 · 자동 보완): 테마 첫날만 탄다. 최근 3거래일 안에 이미 뜨거웠던 업종은 '이미 오른 테마'로 보고 테마 대접을 하지 않는다
+    #   근거: 첫날 테마(12/3 전력망, 12/8 철강)는 수익, 반복 테마(12/10 보안 4번째·전기전자)는 다음 날 갭하락 손절
+    STALE_HOT.clear()
+    try:
+        today = bot.now().date().isoformat()
+        hist = bot.load(THEMES, {})
+        day = hist.setdefault(today, {})
+        for sec, h in HOT.items():
+            day[sec] = max(day.get(sec, 0), h["avg"])
+        past = sorted(d for d in hist if d < today)[-3:]
+        for sec in list(HOT):
+            seen = [d for d in past if sec in hist[d]]
+            if seen:
+                STALE_HOT[sec] = dict(HOT.pop(sec), seen=seen)
+        keep = sorted(hist)[-10:]
+        bot.save(THEMES, {d: hist[d] for d in keep})
+        if STALE_HOT:
+            print("이미 오른 테마(최근 3거래일 안에 뜨거웠음) → 테마 대접 안 함", {k: v["seen"] for k, v in STALE_HOT.items()})
+    except Exception as e:
+        print("테마 기록 실패", e)
     if HOT:
-        print("뜨거운 테마", HOT)
+        print("뜨거운 테마(첫날)", HOT)
     return HOT
 
 
@@ -494,18 +516,20 @@ def make(plan, state, kis):
                 bot.log(f"시장 밀림 · 코스피200 장중 고점 대비 -{drop:.1f}%p → 지수와 반대로 버티는 역행 강세 종목만 찾음")
         except Exception as e:
             print("지수 장중 확인 실패", e)
-        if DEFENSIVE[0] and HOT:
-            r = theme_early(plan, kis, universe, busy, minfo, "지수 밀림에도 테마 강세")  # v115: 방어 모드에서도 테마 2등주 허용
-            if r:
-                return r
+        # v116: 지수가 밀릴 때는 테마 진입 안 함 (v115 방어 모드 허용 철회 — 그렇게 산 엑스게이트·LG전자 모두 다음 날 큰 손절)
     if plan.get("market_filter") and minfo and minfo.get("vs20", 0) < 0:
         # 시장 필터: 코스피(KODEX 200)가 20일 평균선 아래면 새로 사지 않고 현금으로 쉰다
         bot.log(f"시장 필터 · 코스피가 20일선 아래({minfo['vs20']:+.1f}%)라 새 매수 쉬어감")
         return None
     cands = []
+    late = bot.now().strftime("%H:%M") >= plan.get("theme_entry_until", "11:30")
     for code, name in universe.items():
         if code in busy:
             continue
+        if hot(code) and (DEFENSIVE[0] or late) and plan.get("selection") == "momentum":
+            REJ["테마 늦은·밀림 진입"] = REJ.get("테마 늦은·밀림 진입", 0) + 1
+            REJ_LIST.append((code, name, None, "테마 늦은·밀림 진입"))
+            continue  # v116: 지수가 밀리는 중이거나 11:30 이후에는 테마주를 새로 사지 않는다
         try:
             closes = daily(kis, code)
         except Exception as e:
@@ -722,7 +746,10 @@ def theme_early(plan, kis, universe, busy, minfo, why):
     매도는 테마 보유 모드(관련주 흐름으로 판단)."""
     if not HOT or not plan.get("theme_early", True):
         return None
+    if bot.now().strftime("%H:%M") >= plan.get("theme_entry_until", "11:30"):
+        return None  # v116: 테마는 아침에 힘을 쓴다 — 11:30 이후 새 테마 진입 안 함 (오후 매수 → 다음 날 갭하락 손절 반복)
     min_value = float(plan.get("min_value_krw", 10_000_000_000))
+    min_vr = float(plan.get("theme_min_vr", 3))
     cands = []
     for code, name in universe.items():
         if code in busy or not hot(code):
@@ -749,8 +776,15 @@ def theme_early(plan, kis, universe, busy, minfo, why):
         pb = (td["high"] - now) / td["high"] * 100
         if pb > 3 or now < td["open"]:
             continue
+        v = VALUES.get(code, [])
+        n_ = bot.now()
+        frac = min(1.0, max(0.1, ((n_.hour - 9) * 60 + n_.minute) / 390))
+        avgv = sum(v[1:21]) / 20 if len(v) >= 21 else 0
+        vr = v[0] / (avgv * frac) if avgv else 0
+        if vr < min_vr:
+            print("조기 진입 제외 · 거래 속도 부족", name, round(vr, 1)); continue  # v116: 수익 난 테마 매수는 모두 3배 이상
         sec = SECTOR.get(code)
-        cands.append({"code": code, "name": name, "close": now, "day": round(r, 1), "pb": round(pb, 1), "theme": sec,
+        cands.append({"code": code, "name": name, "close": now, "day": round(r, 1), "pb": round(pb, 1), "theme": sec, "vr": round(vr, 1),
                       "theme_avg": (HOT.get(sec) or {}).get("avg", 0)})
     cands.sort(key=lambda c: (-c["theme_avg"], -c["day"]))
     for c in cands[:5]:
@@ -773,7 +807,7 @@ def theme_early(plan, kis, universe, busy, minfo, why):
                         "reasons": [f"{c['theme']} 업종이 함께 오르는 중(관련주 평균 {c['theme_avg']:+.1f}%). 대장주 추격 대신 아직 덜 오른 종목을 일찍 삽니다.",
                                     "고점 대비 3% 안쪽, 시가 위에서 버티는 중이고 20일 평균 거래대금 100억 이상입니다.",
                                     "매도는 테마 보유 모드: 관련주 흐름이 꺾이면 정리, 손절 -4%."],
-                        "features": {"tier": "mom", "day": c["day"], "theme": c["theme"], "early": True, "pullback": c["pb"],
+                        "features": {"tier": "mom", "day": c["day"], "vr": c["vr"], "theme": c["theme"], "early": True, "pullback": c["pb"],
                                      "theme_avg": c["theme_avg"], "value_avg20_eok": round(avg_value(c["code"]) / 1e8),
                                      "market": minfo, "signal_price": c["close"],
                                      "picked_at": bot.now().isoformat(timespec="minutes")}}],
