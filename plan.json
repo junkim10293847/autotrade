@@ -88,6 +88,36 @@
         "lock_at": 2.5,
         "lock_floor": 0.5
       }
+    },
+    {
+      "code": "483650",
+      "name": "달바글로벌",
+      "budget_krw": 610000,
+      "max_buy_price": 144900,
+      "style": "attack",
+      "why": "테마 화학 동반 급등 · 2등주 조기 진입 · 오늘 +7.5%, 고점 근처",
+      "reasons": [
+        "화학 업종이 함께 오르는 중(관련주 평균 +12.3%). 대장주 추격 대신 아직 덜 오른 종목을 일찍 삽니다.",
+        "고점 대비 3% 안쪽, 시가 위에서 버티는 중이고 20일 평균 거래대금 100억 이상입니다.",
+        "매도는 테마 보유 모드: 관련주 흐름이 꺾이면 정리, 손절 -4%."
+      ],
+      "features": {
+        "tier": "mom",
+        "day": 7.5,
+        "theme": "화학",
+        "early": true,
+        "pullback": 1.4,
+        "theme_avg": 12.3,
+        "value_avg20_eok": 188,
+        "market": {
+          "vs20": -0.6,
+          "wk5": -3.6,
+          "m20": -4.5,
+          "ma20_over_60": false
+        },
+        "signal_price": 143400.0,
+        "picked_at": "2026-12-11T10:48+09:00"
+      }
     }
   ],
   "monitor_all_holdings": true,
@@ -96,7 +126,7 @@
     "sell_codes": [],
     "mode": "keep"
   },
-  "confirmed_at": "2026-12-11T00:43:39.725576Z",
+  "confirmed_at": "2026-12-11T01:49:20.409744Z",
   "trial": {
     "start": "2026-11-05",
     "days": 21
