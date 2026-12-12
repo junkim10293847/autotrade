@@ -176,7 +176,7 @@ def summarize(closed):
     s["by_theme"] = {b: _stat([x for x in xs if x is not None]) for b, xs in g.items()}
     # 실험 B·C: 같은 종목을 여러 매도 규칙으로 (테마는 E_테마보유가 본 규칙)
     s["experiments"] = {}
-    for gname in sorted({e["group"] for e in closed if str(e["group"]).startswith("실험")}):
+    for gname in sorted({e["group"] for e in closed if str(e["group"]).startswith("실험")}):  # B·C·D
         es = [e for e in closed if e["group"] == gname]
         s["experiments"][gname] = {k: _stat([e["sim"][k]["result"] for e in es if "result" in e["sim"].get(k, {})])
                                    for k in ("A_현재", "D_추적만", "E_테마보유")}
@@ -323,6 +323,54 @@ def experiments(kis, d):
     bot.save(FILE, d)
 
 
+def premarket_exp(kis, d):
+    """실험D 장전 준비 (12/11 존박 승인 · 그림자 전용): 장 시작 전 목록(premarket.json) 종목 중
+    9:05~9:40에 실제로 오르기 시작한 것(오늘 +1~6%, 시가 위, 거래 속도 3배 이상)을 하루 3건까지 기록"""
+    n = bot.now()
+    hm = n.strftime("%H:%M")
+    if n.weekday() >= 5 or not ("09:05" <= hm <= "09:40"):
+        return
+    pm = bot.load("premarket.json", {})
+    today = n.date().isoformat()
+    if pm.get("date") != today or not pm.get("picks"):
+        return
+    import planner
+    have = {(e["code"], e["date"]) for e in d["open"]} | {(e["code"], e["date"]) for e in d["closed"][-300:]}
+    cnt = sum(1 for e in d["open"] + d["closed"][-300:] if e.get("date") == today and str(e.get("group", "")).startswith("실험D"))
+    t = n.isoformat(timespec="minutes")
+    frac = min(1.0, max(0.1, ((n.hour - 9) * 60 + n.minute) / 390))
+    for p in pm["picks"]:
+        if cnt >= 3:
+            break
+        code = p["code"]
+        if (code, today) in have:
+            continue
+        try:
+            closes = planner.daily(kis, code)
+        except Exception as ex:
+            print(p["name"], "일봉 실패", ex)
+            continue
+        time.sleep(0.1)
+        td = planner.TODAY.get(code) or {}
+        v = planner.VALUES.get(code, [])
+        if len(closes) < 2 or not td.get("open") or len(v) < 21:
+            continue
+        now = closes[0]
+        r = (now / closes[1] - 1) * 100
+        avgv = sum(v[1:21]) / 20
+        vr = v[0] / (avgv * frac) if avgv else 0
+        if not (1 <= r <= 6 and now >= td["open"] and vr >= 3):
+            continue
+        cnt += 1
+        d["open"].append({"code": code, "name": p["name"], "entry": float(now), "at": t, "date": today,
+                          "group": "실험D:장전 준비",
+                          "features": {"day": round(r, 1), "vr": round(vr, 1), "theme": p.get("sector"), "pm_score": p.get("score"),
+                                       "news": (p.get("news") or [])[:1], "us": p.get("us")},
+                          "market": None})
+        print("실험 D", p["name"], f"오늘 {r:+.1f}% · 거래 속도 {vr:.1f}배")
+    bot.save(FILE, d)
+
+
 def main():
     if not bot.market_open() and "--force" not in sys.argv:
         n = bot.now()
@@ -337,6 +385,8 @@ def main():
     d = update(kis)
     try:
         experiments(kis, d or load())
+        d = load()
+        premarket_exp(kis, d)
         d = load()
     except Exception as e:
         print("실험 B·C 기록 실패", e)

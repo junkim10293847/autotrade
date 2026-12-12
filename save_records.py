@@ -11,7 +11,7 @@ import subprocess
 import sys
 import time
 
-FILES = ["state.json", "status.json", "log.md", "plan.json", "market.json", "answers.json", "state_archive.json", "journal.json", "shadow.json", "weekend.json", "themes.json"]
+FILES = ["state.json", "status.json", "log.md", "plan.json", "market.json", "answers.json", "state_archive.json", "journal.json", "shadow.json", "weekend.json", "themes.json", "premarket.json"]
 
 
 def sh(*a, check=True):
