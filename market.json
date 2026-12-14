@@ -1,50 +1,50 @@
 {
-  "updated": "2026-12-14T13:48+09:00",
+  "updated": "2026-12-14T14:00+09:00",
   "date": "2026-12-14",
   "src": "real",
   "kospi": {
-    "now": 5142.4,
-    "chg": 78.08,
-    "rate": 1.54,
+    "now": 5145.56,
+    "chg": 81.24,
+    "rate": 1.6,
     "open": 5163.16,
     "high": 5192.72,
     "low": 5120.71,
     "low_rate": 1.11,
     "high_rate": 2.54,
-    "up": 620,
+    "up": 621,
     "down": 250,
-    "flat": 37,
+    "flat": 36,
     "limit_up": 1,
     "limit_down": 0,
-    "amount_eok": 84408,
+    "amount_eok": 87266,
     "prev_amount_eok": 152329,
     "year_high": 9385.59,
-    "from_year_high": 45.21
+    "from_year_high": 45.18
   },
   "kosdaq": {
-    "now": 732.72,
-    "chg": 24.84,
-    "rate": 3.51,
+    "now": 733.23,
+    "chg": 25.35,
+    "rate": 3.58,
     "open": 722.3,
     "high": 736.87,
     "low": 720.87,
     "low_rate": 1.84,
     "high_rate": 4.1,
-    "up": 1255,
-    "down": 432,
-    "flat": 61,
-    "limit_up": 5,
+    "up": 1247,
+    "down": 451,
+    "flat": 50,
+    "limit_up": 4,
     "limit_down": 0,
-    "amount_eok": 53086,
+    "amount_eok": 54276,
     "prev_amount_eok": 78964,
     "year_high": 1229.42,
-    "from_year_high": 40.4
+    "from_year_high": 40.36
   },
   "flows": {
     "kospi": {
-      "foreign": -2410,
-      "inst": 1501,
-      "person": 831
+      "foreign": -2522,
+      "inst": 1605,
+      "person": 850
     },
     "kosdaq": null
   },
@@ -52,9 +52,9 @@
     "015760": {
       "name": "한국전력",
       "held": true,
-      "now": 28350.0,
-      "chg": 1850.0,
-      "rate": 6.98,
+      "now": 28400.0,
+      "chg": 1900.0,
+      "rate": 7.17,
       "prev": 26500.0,
       "open": 27750.0,
       "high": 28500.0,
@@ -63,34 +63,34 @@
       "low_rate": 4.15,
       "w52_high": 69500.0,
       "w52_low": 24200.0,
-      "vol": 1726200,
-      "vol_ratio": 105.22,
+      "vol": 1791522,
+      "vol_ratio": 109.2,
       "sector": "전기·가스"
     },
     "483650": {
       "name": "달바글로벌",
       "held": true,
-      "now": 149400.0,
-      "chg": 8400.0,
-      "rate": 5.96,
+      "now": 150500.0,
+      "chg": 9500.0,
+      "rate": 6.74,
       "prev": 141000.0,
       "open": 142000.0,
-      "high": 150000.0,
+      "high": 150900.0,
       "low": 141600.0,
-      "high_rate": 6.38,
+      "high_rate": 7.02,
       "low_rate": 0.43,
       "w52_high": 283000.0,
       "w52_low": 114200.0,
-      "vol": 119017,
-      "vol_ratio": 57.54,
+      "vol": 131738,
+      "vol_ratio": 63.69,
       "sector": "화학"
     },
     "108490": {
       "name": "로보티즈",
       "held": false,
-      "now": 282500.0,
-      "chg": -7000.0,
-      "rate": -2.42,
+      "now": 284500.0,
+      "chg": -5000.0,
+      "rate": -1.73,
       "prev": 289500.0,
       "open": 300000.0,
       "high": 305000.0,
@@ -99,16 +99,16 @@
       "low_rate": -2.42,
       "w52_high": 464000.0,
       "w52_low": 155000.0,
-      "vol": 227370,
-      "vol_ratio": 51.85,
+      "vol": 233374,
+      "vol_ratio": 53.22,
       "sector": "기계·장비"
     }
   },
   "news": [
     {
-      "time": "13:46",
-      "title": "수은, 피지컬 AI 반도체 기업 '딥엑스' 200억원 직접투자",
-      "src": "아시아 경제"
+      "time": "14:00",
+      "title": "업종별 외국인, 기관 매매 현황(코스피) 금액기준",
+      "src": "인포스탁"
     }
   ],
   "intraday": [
@@ -241,6 +241,11 @@
       "t": "13:48",
       "kospi": 1.54,
       "kosdaq": 3.51
+    },
+    {
+      "t": "14:01",
+      "kospi": 1.6,
+      "kosdaq": 3.58
     }
   ],
   "trails": {
@@ -348,6 +353,10 @@
       {
         "t": "13:48",
         "p": 282500.0
+      },
+      {
+        "t": "14:01",
+        "p": 284500.0
       }
     ],
     "483650": [
@@ -454,6 +463,10 @@
       {
         "t": "13:48",
         "p": 149400.0
+      },
+      {
+        "t": "14:01",
+        "p": 150500.0
       }
     ],
     "015760": [
@@ -524,6 +537,10 @@
       {
         "t": "13:48",
         "p": 28350.0
+      },
+      {
+        "t": "14:01",
+        "p": 28400.0
       }
     ]
   },
@@ -663,81 +680,81 @@
     },
     {
       "date": "2026-12-14",
-      "kospi": 5142.4,
-      "kospi_rate": 1.54,
-      "kosdaq": 732.72,
-      "kosdaq_rate": 3.51
+      "kospi": 5145.56,
+      "kospi_rate": 1.6,
+      "kosdaq": 733.23,
+      "kosdaq_rate": 3.58
     }
   ],
   "strong": {
     "checked": 106,
-    "beat": 41,
+    "beat": 45,
     "top": [
       {
         "code": "352820",
         "name": "하이브",
-        "now": 189600.0,
-        "rate": 7.73,
-        "rel": 6.19,
-        "vol_ratio": 141,
+        "now": 189300.0,
+        "rate": 7.56,
+        "rel": 5.96,
+        "vol_ratio": 145,
         "low_rate": 0.34,
         "high_rate": 9.26,
-        "score": 7.17,
+        "score": 7.03,
         "hot": false
       },
       {
         "code": "006400",
         "name": "삼성SDI",
-        "now": 483000.0,
-        "rate": 6.5,
-        "rel": 4.96,
-        "vol_ratio": 129,
+        "now": 484500.0,
+        "rate": 6.84,
+        "rel": 5.24,
+        "vol_ratio": 130,
         "low_rate": 1.21,
         "high_rate": 8.71,
-        "score": 5.69,
-        "hot": false
-      },
-      {
-        "code": "003490",
-        "name": "대한항공",
-        "now": 33000.0,
-        "rate": 5.43,
-        "rel": 3.89,
-        "vol_ratio": 176,
-        "low_rate": 4.47,
-        "high_rate": 8.31,
-        "score": 5.52,
+        "score": 6.0,
         "hot": false
       },
       {
         "code": "015760",
         "name": "한국전력",
-        "now": 28300.0,
-        "rate": 6.79,
-        "rel": 5.25,
-        "vol_ratio": 105,
+        "now": 28400.0,
+        "rate": 7.17,
+        "rel": 5.57,
+        "vol_ratio": 109,
         "low_rate": 4.15,
         "high_rate": 7.55,
-        "score": 5.4,
+        "score": 5.83,
         "hot": false
       },
       {
         "code": "011170",
         "name": "롯데케미칼",
-        "now": 51600.0,
-        "rate": 6.28,
-        "rel": 4.74,
-        "vol_ratio": 119,
+        "now": 51550.0,
+        "rate": 6.18,
+        "rel": 4.58,
+        "vol_ratio": 122,
         "low_rate": 3.19,
         "high_rate": 7.72,
-        "score": 5.25,
+        "score": 5.16,
+        "hot": false
+      },
+      {
+        "code": "003490",
+        "name": "대한항공",
+        "now": 32850.0,
+        "rate": 4.95,
+        "rel": 3.35,
+        "vol_ratio": 179,
+        "low_rate": 4.47,
+        "high_rate": 8.31,
+        "score": 5.04,
         "hot": false
       }
     ]
   },
   "summary": [
-    "강세 · 코스피 +1.54%, 코스닥 +3.51%",
-    "코스피 907종목 중 상승 620 · 하락 250 (상한가 1)",
-    "수급: 외국인 -2,410억 · 기관 +1,501억 · 개인 +831억 → 외국인 매도 주도"
+    "강세 · 코스피 +1.60%, 코스닥 +3.58%",
+    "코스피 907종목 중 상승 621 · 하락 250 (상한가 1)",
+    "수급: 외국인 -2,522억 · 기관 +1,605억 · 개인 +850억 → 외국인 매도 주도"
   ]
 }
