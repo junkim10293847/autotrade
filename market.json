@@ -1,50 +1,50 @@
 {
-  "updated": "2026-12-14T09:38+09:00",
+  "updated": "2026-12-14T09:48+09:00",
   "date": "2026-12-14",
   "src": "real",
   "kospi": {
-    "now": 5155.83,
-    "chg": 91.51,
-    "rate": 1.81,
+    "now": 5174.4,
+    "chg": 110.08,
+    "rate": 2.17,
     "open": 5163.16,
     "high": 5179.07,
     "low": 5139.06,
     "low_rate": 1.48,
     "high_rate": 2.27,
-    "up": 655,
-    "down": 211,
-    "flat": 34,
+    "up": 671,
+    "down": 200,
+    "flat": 29,
     "limit_up": 1,
     "limit_down": 0,
-    "amount_eok": 23577,
+    "amount_eok": 27295,
     "prev_amount_eok": 152329,
     "year_high": 9385.59,
-    "from_year_high": 45.07
+    "from_year_high": 44.87
   },
   "kosdaq": {
-    "now": 731.38,
-    "chg": 23.5,
-    "rate": 3.32,
+    "now": 734.04,
+    "chg": 26.16,
+    "rate": 3.7,
     "open": 722.3,
-    "high": 731.74,
+    "high": 734.16,
     "low": 720.87,
     "low_rate": 1.84,
-    "high_rate": 3.37,
-    "up": 1295,
-    "down": 365,
-    "flat": 74,
+    "high_rate": 3.71,
+    "up": 1314,
+    "down": 352,
+    "flat": 69,
     "limit_up": 4,
     "limit_down": 0,
-    "amount_eok": 20226,
+    "amount_eok": 23092,
     "prev_amount_eok": 78964,
     "year_high": 1229.42,
-    "from_year_high": 40.51
+    "from_year_high": 40.29
   },
   "flows": {
     "kospi": {
-      "foreign": -234,
-      "inst": -133,
-      "person": 327
+      "foreign": -91,
+      "inst": -481,
+      "person": 498
     },
     "kosdaq": null
   },
@@ -52,19 +52,19 @@
     "027360": {
       "name": "아주IB투자",
       "held": true,
-      "now": 3620.0,
-      "chg": 275.0,
-      "rate": 8.22,
+      "now": 3685.0,
+      "chg": 340.0,
+      "rate": 10.16,
       "prev": 3345.0,
       "open": 3530.0,
-      "high": 3710.0,
+      "high": 3745.0,
       "low": 3515.0,
-      "high_rate": 10.91,
+      "high_rate": 11.96,
       "low_rate": 5.08,
       "w52_high": 19950.0,
       "w52_low": 2205.0,
-      "vol": 3950598,
-      "vol_ratio": 66.38,
+      "vol": 4782795,
+      "vol_ratio": 80.36,
       "sector": "금융"
     },
     "108490": {
@@ -81,34 +81,39 @@
       "low_rate": -1.55,
       "w52_high": 464000.0,
       "w52_low": 155000.0,
-      "vol": 97740,
-      "vol_ratio": 22.29,
+      "vol": 107881,
+      "vol_ratio": 24.6,
       "sector": "기계·장비"
     },
     "483650": {
       "name": "달바글로벌",
       "held": true,
-      "now": 147700.0,
-      "chg": 6700.0,
-      "rate": 4.75,
+      "now": 148800.0,
+      "chg": 7800.0,
+      "rate": 5.53,
       "prev": 141000.0,
       "open": 142000.0,
-      "high": 148300.0,
+      "high": 149100.0,
       "low": 141600.0,
-      "high_rate": 5.18,
+      "high_rate": 5.74,
       "low_rate": 0.43,
       "w52_high": 283000.0,
       "w52_low": 114200.0,
-      "vol": 32375,
-      "vol_ratio": 15.65,
+      "vol": 37861,
+      "vol_ratio": 18.3,
       "sector": "화학"
     }
   },
   "news": [
     {
-      "time": "09:37",
-      "title": "'슈프리마' 52주 신고가 경신, 최근 5일간 외국인 대량 순매수",
-      "src": "한국경제신문"
+      "time": "09:47",
+      "title": "국제유가 6% 급락에 웃는 한국전력…장 초반 6%대 강세[종목 NOW]",
+      "src": "파이낸셜"
+    },
+    {
+      "time": "09:46",
+      "title": "KG파이낸셜 모빌카드, 외국인 전용 선불카드 출시",
+      "src": "이데일리"
     }
   ],
   "intraday": [
@@ -131,6 +136,11 @@
       "t": "09:38",
       "kospi": 1.81,
       "kosdaq": 3.32
+    },
+    {
+      "t": "09:49",
+      "kospi": 2.17,
+      "kosdaq": 3.7
     }
   ],
   "trails": {
@@ -150,6 +160,10 @@
       {
         "t": "09:38",
         "p": 289500.0
+      },
+      {
+        "t": "09:49",
+        "p": 289500.0
       }
     ],
     "483650": [
@@ -168,6 +182,10 @@
       {
         "t": "09:38",
         "p": 147700.0
+      },
+      {
+        "t": "09:49",
+        "p": 148800.0
       }
     ],
     "027360": [
@@ -182,6 +200,10 @@
       {
         "t": "09:38",
         "p": 3620.0
+      },
+      {
+        "t": "09:49",
+        "p": 3685.0
       }
     ]
   },
@@ -321,81 +343,81 @@
     },
     {
       "date": "2026-12-14",
-      "kospi": 5155.83,
-      "kospi_rate": 1.81,
-      "kosdaq": 731.38,
-      "kosdaq_rate": 3.32
+      "kospi": 5174.4,
+      "kospi_rate": 2.17,
+      "kosdaq": 734.04,
+      "kosdaq_rate": 3.7
     }
   ],
   "strong": {
     "checked": 106,
-    "beat": 43,
+    "beat": 42,
     "top": [
       {
         "code": "003490",
         "name": "대한항공",
-        "now": 33300.0,
-        "rate": 6.39,
-        "rel": 4.58,
-        "vol_ratio": 86,
+        "now": 33450.0,
+        "rate": 6.87,
+        "rel": 4.7,
+        "vol_ratio": 92,
         "low_rate": 4.47,
         "high_rate": 8.31,
-        "score": 4.15,
-        "hot": false
-      },
-      {
-        "code": "011170",
-        "name": "롯데케미칼",
-        "now": 51900.0,
-        "rate": 6.9,
-        "rel": 5.09,
-        "vol_ratio": 47,
-        "low_rate": 3.19,
-        "high_rate": 7.72,
-        "score": 2.92,
+        "score": 4.46,
         "hot": false
       },
       {
         "code": "006400",
         "name": "삼성SDI",
-        "now": 483500.0,
-        "rate": 6.62,
-        "rel": 4.81,
-        "vol_ratio": 44,
+        "now": 483000.0,
+        "rate": 6.5,
+        "rel": 4.33,
+        "vol_ratio": 56,
         "low_rate": 1.21,
-        "high_rate": 6.73,
-        "score": 2.46,
+        "high_rate": 7.5,
+        "score": 2.67,
         "hot": false
       },
       {
         "code": "352820",
         "name": "하이브",
-        "now": 186500.0,
-        "rate": 5.97,
-        "rel": 4.16,
-        "vol_ratio": 44,
+        "now": 188100.0,
+        "rate": 6.88,
+        "rel": 4.71,
+        "vol_ratio": 49,
         "low_rate": 0.34,
         "high_rate": 7.05,
-        "score": 1.77,
+        "score": 2.64,
         "hot": false
       },
       {
         "code": "015760",
         "name": "한국전력",
-        "now": 28050.0,
-        "rate": 5.85,
-        "rel": 4.04,
-        "vol_ratio": 42,
+        "now": 28300.0,
+        "rate": 6.79,
+        "rel": 4.62,
+        "vol_ratio": 47,
         "low_rate": 4.15,
         "high_rate": 7.55,
-        "score": 1.55,
+        "score": 2.41,
+        "hot": false
+      },
+      {
+        "code": "011170",
+        "name": "롯데케미칼",
+        "now": 51600.0,
+        "rate": 6.28,
+        "rel": 4.11,
+        "vol_ratio": 53,
+        "low_rate": 3.19,
+        "high_rate": 7.72,
+        "score": 2.3,
         "hot": false
       }
     ]
   },
   "summary": [
-    "강세 · 코스피 +1.81%, 코스닥 +3.32%",
-    "코스피 900종목 중 상승 655 · 하락 211 (상한가 1)",
-    "수급: 외국인 -234억 · 기관 -133억 · 개인 +327억 → 개인 매수 주도"
+    "강세 · 코스피 +2.17%, 코스닥 +3.70%",
+    "코스피 900종목 중 상승 671 · 하락 200 (상한가 1)",
+    "수급: 외국인 -91억 · 기관 -481억 · 개인 +498억 → 개인 매수 주도"
   ]
 }
