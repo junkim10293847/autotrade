@@ -1498,6 +1498,42 @@
    },
    "rules": null,
    "slippage_pct": 0.09
+  },
+  {
+   "id": "0000021432:2:285500",
+   "code": "108490",
+   "name": "로보티즈",
+   "bought_at": "2026-12-11T11:20+09:00",
+   "sold_at": "2026-12-14T11:03+09:00",
+   "held_min": 4303,
+   "buy_price": 293750.0,
+   "sell_price": 285500,
+   "qty": 2,
+   "pnl": -16500,
+   "rate": -2.81,
+   "max_rate": 3.32,
+   "reason": "횡보 정리 1거래일 -2.8%",
+   "style": "attack",
+   "why": "테마 기계·장비 동반 급등 · 2등주 조기 진입 · 오늘 +4.3%, 고점 근처",
+   "features": {
+    "tier": "mom",
+    "day": 4.3,
+    "theme": "기계·장비",
+    "early": true,
+    "pullback": 1.2,
+    "theme_avg": 7.3,
+    "value_avg20_eok": 999,
+    "market": {
+     "vs20": -0.5,
+     "wk5": -3.5,
+     "m20": -4.4,
+     "ma20_over_60": false
+    },
+    "signal_price": 294000.0,
+    "picked_at": "2026-12-11T11:19+09:00"
+   },
+   "rules": null,
+   "slippage_pct": -0.09
   }
  ],
  "lessons": [
