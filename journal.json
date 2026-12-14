@@ -1461,6 +1461,43 @@
     "lock_floor": 0.5
    },
    "slippage_pct": 1.18
+  },
+  {
+   "id": "0000019243:162:3882",
+   "code": "027360",
+   "name": "아주IB투자",
+   "bought_at": "2026-12-14T09:13+09:00",
+   "sold_at": "2026-12-14T10:37+09:00",
+   "held_min": 84,
+   "buy_price": 3663.179,
+   "sell_price": 3882,
+   "qty": 162,
+   "pnl": 35380,
+   "rate": 5.96,
+   "max_rate": 9.6,
+   "reason": "추적 익절 (최고 +9.6% → +5.9%)",
+   "style": "attack",
+   "why": "테마 금융 동반 급등 · 2등주 조기 진입 · 오늘 +7.3%, 고점 근처",
+   "features": {
+    "tier": "mom",
+    "day": 7.3,
+    "vr": 5.6,
+    "theme": "금융",
+    "early": true,
+    "pullback": 0.1,
+    "theme_avg": 10.5,
+    "value_avg20_eok": 125,
+    "market": {
+     "vs20": 0.7,
+     "wk5": -1.6,
+     "m20": 0.7,
+     "ma20_over_60": false
+    },
+    "signal_price": 3660.0,
+    "picked_at": "2026-12-14T09:12+09:00"
+   },
+   "rules": null,
+   "slippage_pct": 0.09
   }
  ],
  "lessons": [
