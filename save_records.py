@@ -80,6 +80,9 @@ def main():
                 out["journal.json"] = json.dumps(rj, ensure_ascii=False, indent=1)
             except Exception:
                 out["journal.json"] = mine["journal.json"]
+        # v120 버그 수정: 위에서 따로 다루지 않은 파일(themes.json·premarket.json 등)은 이번 실행 결과를 저장 (빠져서 저장이 안 됐음)
+        for f in FILES:
+            out.setdefault(f, mine[f])
         # 이번 실행이 건드리지 않은 파일은 원격(더 최신) 그대로 둔다 (예: 질문 답변 실행이 매매 기록을 덮지 않게)
         for f in FILES:
             if mine[f] == orig[f]:

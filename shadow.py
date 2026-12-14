@@ -332,6 +332,14 @@ def premarket_exp(kis, d):
         return
     pm = bot.load("premarket.json", {})
     today = n.date().isoformat()
+    if pm.get("date") != today and hm <= "09:25":
+        # v120: 08:45 예약 실행이 빠진 날(GitHub 예약 지연·누락)은 여기서 한 번 만든다
+        try:
+            import premarket
+            premarket.main()
+            pm = bot.load("premarket.json", {})
+        except Exception as ex:
+            print("준비 목록 대체 실행 실패", ex)
     if pm.get("date") != today or not pm.get("picks"):
         return
     import planner
