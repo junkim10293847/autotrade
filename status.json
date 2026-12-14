@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-14T15:16+09:00",
+  "updated": "2026-12-14T15:20+09:00",
   "mode": "demo",
   "manual_done": {},
   "api": {
     "ok": true,
     "message": "계좌 잔고 조회 정상",
-    "checked": "2026-12-14T15:16:26+09:00",
+    "checked": "2026-12-14T15:20:14+09:00",
     "mode": "demo"
   },
   "positions": [
@@ -14,12 +14,12 @@
       "name": "한국전력",
       "qty": 21,
       "avg": 28100.0,
-      "now": 28300.0,
-      "rate": 0.71,
+      "now": 28350.0,
+      "rate": 0.89,
       "days": 0,
       "cost": 590100,
-      "value": 594300,
-      "pnl": 4200,
+      "value": 595350,
+      "pnl": 5250,
       "tracked": true,
       "buy_date": "2026-12-14"
     },
@@ -28,27 +28,27 @@
       "name": "달바글로벌",
       "qty": 4,
       "avg": 143700.0,
-      "now": 149700.0,
-      "rate": 4.18,
+      "now": 149900.0,
+      "rate": 4.31,
       "days": 3,
       "cost": 574800,
-      "value": 598800,
-      "pnl": 24000,
+      "value": 599600,
+      "pnl": 24800,
       "tracked": true,
       "buy_date": "2026-12-11"
     }
   ],
   "total": {
     "cost": 1164900,
-    "value": 1193100,
-    "pnl": 28200,
-    "rate": 2.42,
+    "value": 1194950,
+    "pnl": 30050,
+    "rate": 2.58,
     "cash": 8520208,
-    "assets": 9887615,
-    "limit": 1820557,
+    "assets": 9889465,
+    "limit": 1839437,
     "invested": 1164900,
     "reserved": 0,
-    "remaining": 655657
+    "remaining": 674537
   },
   "history": [
     {
