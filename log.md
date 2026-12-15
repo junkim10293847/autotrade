@@ -1496,3 +1496,9 @@
 - 2026-12-14 14:12 KST · API/매매 오류: RuntimeError: 조회 재시도 4회 실패: ConnectTimeout: HTTPSConnectionPool(host='openapivts.koreainvestment.com', port=29443): Max retries exceeded with url: /uapi/domestic-stock/v1/trading/inquire-balance?CANO=****&ACNT_PRDT_CD=****&AFHR_FLPR_YN=N&OFL_YN=&INQR_DVSN=02&UNPR_DVSN=01&FUND_STTL_ICLD_YN=N&FNCG_AMT_AUTO_RDPT_YN=N&PRCS_DVSN=00&CTX_AREA_FK100=&CTX_AREA_NK100= (Caused by ConnectTimeoutError(<HTTPSConnection(host='openapivts.koreainvestment.com', port=29443) at 0x715c9d7e4b30>, 'Connection to openapivts.koreainvestment.com timed out. (connect timeout=20)'))
 - 2026-12-14 14:17 KST · 시황 지수 조회 실패 · real kospi: RuntimeError: 조회 재시도 4회 실패: ConnectTimeout: HTTPSConnectionPool(host='openapi.koreainvestment.com', port=9443): Max retries exceeded with url: /uapi/domestic-stock/v1/quotations/inquire-index-price?FID_COND_MRKT_DIV_CODE=U&FID_INPUT_ISCD=0001 (Caused by ConnectTimeoutError(
 - 2026-12-14 15:20 KST · API 연결 정상 (모의) · 잔고 2종목 확인 · 장외 주문 없음
+- 2026-12-15 11:01 KST · **매도** 한국전력 21주 시장가 (횡보 정리 1거래일 -2.3%) → 접수
+- 2026-12-15 11:01 KST · 한국전력 주문번호 0000018700 저장 · 체결 확인 대기
+- 2026-12-15 11:01 KST · **매도** 달바글로벌 4주 시장가 (횡보 정리 2거래일 +0.8%) → 접수
+- 2026-12-15 11:01 KST · 달바글로벌 주문번호 0000018706 저장 · 체결 확인 대기
+- 2026-12-15 11:02 KST · 실제 매도 체결 한국전력 21주 @ 27,500원 · 실현손익 -12,600원
+- 2026-12-15 11:02 KST · 실제 매도 체결 달바글로벌 4주 @ 144,800원 · 실현손익 4,400원
