@@ -1,50 +1,50 @@
 {
-  "updated": "2026-12-15T14:16+09:00",
+  "updated": "2026-12-15T14:26+09:00",
   "date": "2026-12-15",
   "src": "real",
   "kospi": {
-    "now": 4952.1,
-    "chg": -179.14,
-    "rate": -3.49,
+    "now": 4956.37,
+    "chg": -174.87,
+    "rate": -3.41,
     "open": 5105.12,
     "high": 5105.4,
     "low": 4899.99,
     "low_rate": -4.51,
     "high_rate": -0.5,
-    "up": 134,
-    "down": 753,
-    "flat": 20,
+    "up": 136,
+    "down": 747,
+    "flat": 24,
     "limit_up": 2,
     "limit_down": 0,
-    "amount_eok": 118732,
+    "amount_eok": 122917,
     "prev_amount_eok": 127784,
     "year_high": 9385.59,
-    "from_year_high": 47.24
+    "from_year_high": 47.19
   },
   "kosdaq": {
-    "now": 730.0,
-    "chg": -4.17,
-    "rate": -0.57,
+    "now": 732.1,
+    "chg": -2.07,
+    "rate": -0.28,
     "open": 735.38,
     "high": 738.58,
     "low": 715.98,
     "low_rate": -2.48,
     "high_rate": 0.6,
-    "up": 484,
-    "down": 1209,
-    "flat": 54,
+    "up": 513,
+    "down": 1167,
+    "flat": 67,
     "limit_up": 4,
     "limit_down": 0,
-    "amount_eok": 55194,
+    "amount_eok": 56787,
     "prev_amount_eok": 68100,
     "year_high": 1229.42,
-    "from_year_high": 40.62
+    "from_year_high": 40.45
   },
   "flows": {
     "kospi": {
-      "foreign": 1118,
-      "inst": -459,
-      "person": -499
+      "foreign": 1141,
+      "inst": -633,
+      "person": -405
     },
     "kosdaq": null
   },
@@ -52,9 +52,9 @@
     "483650": {
       "name": "달바글로벌",
       "held": false,
-      "now": 146000.0,
-      "chg": -4200.0,
-      "rate": -2.8,
+      "now": 146200.0,
+      "chg": -4000.0,
+      "rate": -2.66,
       "prev": 150200.0,
       "open": 148900.0,
       "high": 151100.0,
@@ -63,8 +63,8 @@
       "low_rate": -4.46,
       "w52_high": 283000.0,
       "w52_low": 114200.0,
-      "vol": 67373,
-      "vol_ratio": 38.13,
+      "vol": 69702,
+      "vol_ratio": 39.45,
       "sector": "화학"
     },
     "108490": {
@@ -81,8 +81,8 @@
       "low_rate": -3.51,
       "w52_high": 464000.0,
       "w52_low": 155000.0,
-      "vol": 154925,
-      "vol_ratio": 55.2,
+      "vol": 158733,
+      "vol_ratio": 56.56,
       "sector": "기계·장비"
     },
     "015760": {
@@ -99,8 +99,8 @@
       "low_rate": -3.71,
       "w52_high": 69500.0,
       "w52_low": 24200.0,
-      "vol": 1449631,
-      "vol_ratio": 62.3,
+      "vol": 1485693,
+      "vol_ratio": 63.85,
       "sector": "전기·가스"
     }
   },
@@ -281,6 +281,11 @@
       "t": "14:16",
       "kospi": -3.49,
       "kosdaq": -0.57
+    },
+    {
+      "t": "14:26",
+      "kospi": -3.41,
+      "kosdaq": -0.28
     }
   ],
   "trails": {
@@ -404,6 +409,10 @@
       {
         "t": "14:16",
         "p": 27750.0
+      },
+      {
+        "t": "14:26",
+        "p": 27750.0
       }
     ],
     "483650": [
@@ -526,6 +535,10 @@
       {
         "t": "14:16",
         "p": 146000.0
+      },
+      {
+        "t": "14:26",
+        "p": 146200.0
       }
     ],
     "108490": [
@@ -647,6 +660,10 @@
       },
       {
         "t": "14:16",
+        "p": 285500.0
+      },
+      {
+        "t": "14:26",
         "p": 285500.0
       }
     ]
@@ -787,81 +804,81 @@
     },
     {
       "date": "2026-12-15",
-      "kospi": 4952.1,
-      "kospi_rate": -3.49,
-      "kosdaq": 730.0,
-      "kosdaq_rate": -0.57
+      "kospi": 4956.37,
+      "kospi_rate": -3.41,
+      "kosdaq": 732.1,
+      "kosdaq_rate": -0.28
     }
   ],
   "strong": {
     "checked": 106,
-    "beat": 63,
+    "beat": 65,
     "top": [
       {
         "code": "161390",
         "name": "한국타이어앤테크놀로지",
         "now": 63000.0,
         "rate": 0.64,
-        "rel": 4.13,
-        "vol_ratio": 520,
+        "rel": 4.05,
+        "vol_ratio": 528,
         "low_rate": -2.4,
         "high_rate": 4.47,
-        "score": 8.89,
+        "score": 8.85,
         "hot": false
       },
       {
         "code": "010950",
         "name": "S-Oil",
-        "now": 96300.0,
-        "rate": 0.1,
-        "rel": 3.59,
-        "vol_ratio": 298,
+        "now": 96500.0,
+        "rate": 0.31,
+        "rel": 3.72,
+        "vol_ratio": 307,
         "low_rate": -2.49,
         "high_rate": 3.33,
-        "score": 6.74,
-        "hot": false
-      },
-      {
-        "code": "030200",
-        "name": "KT",
-        "now": 46000.0,
-        "rate": 0.22,
-        "rel": 3.71,
-        "vol_ratio": 187,
-        "low_rate": -0.33,
-        "high_rate": 4.9,
-        "score": 5.52,
+        "score": 6.95,
         "hot": false
       },
       {
         "code": "272210",
         "name": "한화시스템",
-        "now": 66900.0,
-        "rate": 0.3,
-        "rel": 3.79,
-        "vol_ratio": 169,
+        "now": 67400.0,
+        "rate": 1.05,
+        "rel": 4.46,
+        "vol_ratio": 174,
         "low_rate": -2.1,
         "high_rate": 4.35,
-        "score": 5.3,
+        "score": 6.06,
+        "hot": false
+      },
+      {
+        "code": "030200",
+        "name": "KT",
+        "now": 45950.0,
+        "rate": 0.11,
+        "rel": 3.52,
+        "vol_ratio": 197,
+        "low_rate": -0.33,
+        "high_rate": 4.9,
+        "score": 5.47,
         "hot": false
       },
       {
         "code": "018260",
         "name": "삼성에스디에스",
-        "now": 283500.0,
-        "rate": 1.98,
-        "rel": 5.47,
-        "vol_ratio": 93,
+        "now": 283000.0,
+        "rate": 1.8,
+        "rel": 5.21,
+        "vol_ratio": 99,
         "low_rate": -0.18,
         "high_rate": 4.68,
-        "score": 5.25,
+        "score": 5.2,
         "hot": false
       }
     ]
   },
   "summary": [
-    "급락장 · 코스피 -3.49%, 코스닥 -0.57%",
-    "코스피 907종목 중 상승 134 · 하락 753 (상한가 2)",
-    "수급: 외국인 +1,118억 · 기관 -459억 · 개인 -499억 → 외국인 매수 주도"
+    "급락장 · 코스피 -3.41%, 코스닥 -0.28%",
+    "코스피 907종목 중 상승 136 · 하락 747 (상한가 2)",
+    "수급: 외국인 +1,141억 · 기관 -633억 · 개인 -405억 → 외국인 매수 주도"
   ]
 }
