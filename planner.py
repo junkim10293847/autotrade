@@ -780,7 +780,8 @@ def theme_early(plan, kis, universe, busy, minfo, why):
         if code in busy or not hot(code):
             continue
         r = RANK_RATE.get(code, 0)
-        if not (3 <= r <= 8):
+        # v121 자동 보완: 오늘 +5% 이상만 (실험 C 36건 — +5% 미만 11건 평균 -1.1%·승 3, +5% 이상 25건 평균 +0.8%)
+        if not (float(plan.get("theme_min_day", 5)) <= r <= 8):
             continue
         try:
             closes = daily(kis, code)
