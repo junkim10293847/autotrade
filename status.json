@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-15T15:20+09:00",
+  "updated": "2026-12-16T08:59+09:00",
   "mode": "demo",
   "manual_done": {},
   "api": {
     "ok": true,
     "message": "계좌 잔고 조회 정상",
-    "checked": "2026-12-15T15:20:00+09:00",
+    "checked": "2026-12-16T08:59:58+09:00",
     "mode": "demo"
   },
   "positions": [],
@@ -14,7 +14,7 @@
     "value": 0,
     "pnl": 0,
     "rate": 0,
-    "cash": 8106545,
+    "cash": 8694515,
     "assets": 9848744,
     "limit": 1831237,
     "invested": 0,
