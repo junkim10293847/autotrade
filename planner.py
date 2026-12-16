@@ -504,6 +504,10 @@ def make(plan, state, kis):
             crash = crash or idx0 <= float(plan.get("crash_idx_pct", -2.0))
         except Exception as e:
             print("지수 확인 실패", e)
+        if not crash:
+            r = rocket_pick(plan, state, kis, busy, minfo)  # v125: 급등주 시험 (하루 1번, 9:05~10:30)
+            if r:
+                return r
         start = "09:30" if HOT else "10:00"  # 뜨거운 테마가 있으면 9시 30분부터 (테마는 아침에 움직임)
         if n.weekday() < 5 and n.strftime("%H:%M") < start:
             if HOT and not crash and n.strftime("%H:%M") >= "09:05":
@@ -762,6 +766,84 @@ def make(plan, state, kis):
         "regime": mode, "regime_info": minfo,
         "stocks": stocks,
     }
+
+
+def rocket_pick(plan, state, kis, busy, minfo):
+    """v125 급등주 시험 (12/17 존박 '가장 급격한 주식을 사봐' · 모의 전용)
+    9:05~10:30에 거래대금·거래 급증 상위에서 오늘 가장 가파르게 오르는 종목 1개를 한 종목 몫으로 산다 (하루 1번)
+    조건: 오늘 +8~25%(상한가 근처 제외), 거래 속도 5배 이상, 시가 위, 고점 대비 -3% 이내, 20일 평균 거래대금 100억 이상,
+    사고 이력·악재 뉴스 없음. 매도는 테마 보유 방식(작게 팔지 않고 추적), 손절 -4%. 급락일·하루 손실 한도 규칙은 그대로."""
+    n = bot.now()
+    hm = n.strftime("%H:%M")
+    today = n.date().isoformat()
+    if not plan.get("rocket_test") or n.weekday() >= 5 or not ("09:05" <= hm <= "10:30") or state.get("rocket_day") == today:
+        return None
+    pool = {}
+    for blng in ("3", "1"):
+        try:
+            pool.update(ranked(kis, 40, blng))
+        except Exception as e:
+            print("상위 조회 실패", e)
+    min_value = float(plan.get("min_value_krw", 10_000_000_000))
+    frac = min(1.0, max(0.1, ((n.hour - 9) * 60 + n.minute) / 390))
+    cands = []
+    for code, name in pool.items():
+        r = RANK_RATE.get(code, 0)
+        if code in busy or not (8 <= r <= 25):
+            continue
+        try:
+            closes = daily(kis, code)
+        except Exception:
+            continue
+        time.sleep(0.1)
+        td = TODAY.get(code) or {}
+        v = VALUES.get(code, [])
+        if len(closes) < 21 or not td.get("high") or not td.get("open") or len(v) < 21:
+            continue
+        now = closes[0]
+        if min(closes[i] / closes[i + 1] - 1 for i in range(1, len(closes) - 1)) <= -0.15:
+            continue  # 사고 이력 (오늘 제외)
+        avgv = sum(v[1:21]) / 20
+        if avgv < min_value:
+            continue
+        vr = v[0] / (avgv * frac) if avgv else 0
+        pb = (td["high"] - now) / td["high"] * 100
+        if vr < 5 or now < td["open"] or pb > 3:
+            continue
+        cands.append({"code": code, "name": name, "close": now, "day": round(r, 1), "vr": round(vr, 1), "pb": round(pb, 1)})
+    cands.sort(key=lambda c: (-c["day"] * min(c["vr"], 20)))
+    for c in cands[:5]:
+        hit = bot.risk_news(kis, c["code"])
+        time.sleep(0.12)
+        if hit:
+            print("급등주 제외 · 악재 뉴스", c["name"], hit)
+            continue
+        sector = ""
+        try:
+            r_ = kis.get_read(f"{kis.base}/uapi/domestic-stock/v1/quotations/inquire-price", timeout=10,
+                              headers=kis._h("FHKST01010100"), params={"FID_COND_MRKT_DIV_CODE": "J", "FID_INPUT_ISCD": c["code"]})
+            sector = (r_.json().get("output") or {}).get("bstp_kor_isnm") or ""
+        except Exception:
+            pass
+        cap = float(plan.get("max_total_krw", 2000000))
+        budget = int((cap / 3) // 10000 * 10000)
+        state["rocket_day"] = today
+        bot.save(bot.STATE, state)
+        bot.log(f"급등주 시험 · {c['name']} 오늘 {c['day']:+.1f}%, 거래 속도 {c['vr']}배, 고점 대비 -{c['pb']}%")
+        return {
+            "created": n.isoformat(timespec="minutes"), "note": "급등주 시험 (모의)", "regime": "rocket", "regime_info": minfo,
+            "stocks": [{"code": c["code"], "name": c["name"], "budget_krw": budget,
+                        "max_buy_price": bot.round_up_tick(c["close"] * 1.01), "style": "attack",
+                        "why": f"오늘 가장 가파르게 오르는 종목 · {c['day']:+.1f}%, 거래 속도 {c['vr']}배",
+                        "reasons": ["존박 요청으로 시험하는 급등주 매수 (모의 전용, 하루 1종목).",
+                                    "고점 근처·시가 위에서 거래가 평소의 5배 이상 몰리는 중.",
+                                    "매도는 작게 팔지 않고 추적, 손절 -4%."],
+                        "features": {"tier": "mom", "rocket": True, "day": c["day"], "vr": c["vr"], "pullback": c["pb"],
+                                     "theme": sector or None, "market": minfo, "signal_price": c["close"],
+                                     "picked_at": n.isoformat(timespec="minutes")}}],
+        }
+    print("급등주 시험 · 조건 맞는 종목 없음")
+    return None
 
 
 def theme_early(plan, kis, universe, busy, minfo, why):
