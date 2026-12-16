@@ -1,0 +1,40 @@
+name: 코드 점검
+
+# 앱 기본 구조 점검 8번: 코드·설정이 바뀌면 자동 점검 (봇의 매매 기록 저장 커밋은 제외)
+on:
+  push:
+    paths:
+      - "**.py"
+      - ".github/workflows/**"
+      - "plan.json"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 0. 키 노출 점검
+        run: |
+          if git grep -nIE '(AIza[0-9A-Za-z_-]{35}|sk-ant-[0-9A-Za-z_-]{20,}|sk-[0-9A-Za-z]{32,}|ghp_[0-9A-Za-z]{36}|github_pat_[0-9A-Za-z_]{40,}|-----BEGIN [A-Z ]*PRIVATE KEY|PS[A-Za-z0-9]{30,})' -- . ; then
+            echo "❌ 코드에 키로 보이는 값이 있음" >> $GITHUB_STEP_SUMMARY; exit 1
+          fi
+          echo "✅ 키 노출 0건" >> $GITHUB_STEP_SUMMARY
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: 1. 문법 점검
+        run: |
+          python -m py_compile *.py && echo "✅ 파이썬 문법" >> $GITHUB_STEP_SUMMARY
+          python -c "import json; [json.load(open(f)) for f in ['plan.json','state.json','journal.json']]" && echo "✅ 설정·기록 JSON" >> $GITHUB_STEP_SUMMARY
+      - name: 2. 불러오기 점검 (주문·API 호출 없음)
+        run: |
+          pip install -q requests
+          python -c "import bot, planner, shadow, market, premarket, weekend; print('ok')" && echo "✅ 모듈 불러오기" >> $GITHUB_STEP_SUMMARY
+      - name: 실패하면 휴대폰 알림
+        if: failure()
+        run: |
+          curl -s -H "Content-Type: application/json" -d "{\"topic\":\"$(cat notify.txt | head -1)\",\"title\":\"자동매매 코드 점검 실패\",\"message\":\"방금 바뀐 코드가 점검을 통과하지 못했어요. 저장소 Actions를 확인하세요.\",\"priority\":4}" https://ntfy.sh/ || true

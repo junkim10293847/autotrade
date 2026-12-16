@@ -134,6 +134,14 @@ def ask_claude(question, facts):
     key = os.environ.get("ANTHROPIC_API_KEY")
     if not key:
         return None, []
+    # v122 (앱 기본 구조 점검 7번): AI 호출 하루 한도 — 넘으면 호출하지 않고 기본 답변만
+    usage = bot.load("ai_usage.json", {})
+    today = bot.now().date().isoformat()
+    used = usage.get(today, 0)
+    if used >= int(os.environ.get("AI_DAILY_LIMIT", "30")):
+        print("AI 하루 한도 도달", used)
+        return None, []
+    bot.save("ai_usage.json", {today: used + 1})
     model = os.environ.get("ASK_MODEL") or "claude-sonnet-5-5"
     system = ("너는 한국 주식 시황을 설명하는 도우미다. 사용자 이름은 존박. 아래 [자료]의 수치와 뉴스 제목, 필요하면 웹 검색으로 "
               "질문에 한국어로 3~5문장으로 답한다. 확인된 사실과 추정을 구분하고, 이유를 모르면 모른다고 말한다. "
