@@ -1,50 +1,50 @@
 {
-  "updated": "2026-12-16T09:28+09:00",
+  "updated": "2026-12-16T09:38+09:00",
   "date": "2026-12-16",
   "src": "real",
   "kospi": {
-    "now": 4894.38,
-    "chg": -115.66,
-    "rate": -2.31,
+    "now": 4920.26,
+    "chg": -89.78,
+    "rate": -1.79,
     "open": 4883.31,
-    "high": 4904.46,
+    "high": 4920.26,
     "low": 4862.12,
     "low_rate": -2.95,
-    "high_rate": -2.11,
-    "up": 131,
-    "down": 728,
-    "flat": 27,
+    "high_rate": -1.79,
+    "up": 168,
+    "down": 697,
+    "flat": 37,
     "limit_up": 0,
     "limit_down": 0,
-    "amount_eok": 19920,
+    "amount_eok": 23766,
     "prev_amount_eok": 170369,
     "year_high": 9385.59,
-    "from_year_high": 47.85
+    "from_year_high": 47.58
   },
   "kosdaq": {
-    "now": 729.32,
-    "chg": -11.2,
-    "rate": -1.51,
+    "now": 730.28,
+    "chg": -10.24,
+    "rate": -1.38,
     "open": 731.76,
     "high": 732.25,
     "low": 727.04,
     "low_rate": -1.82,
     "high_rate": -1.12,
-    "up": 447,
-    "down": 1201,
-    "flat": 82,
+    "up": 452,
+    "down": 1199,
+    "flat": 83,
     "limit_up": 3,
     "limit_down": 0,
-    "amount_eok": 13829,
+    "amount_eok": 17255,
     "prev_amount_eok": 72148,
     "year_high": 1229.42,
-    "from_year_high": 40.68
+    "from_year_high": 40.6
   },
   "flows": {
     "kospi": {
-      "foreign": -697,
-      "inst": 870,
-      "person": -166
+      "foreign": -771,
+      "inst": 888,
+      "person": -111
     },
     "kosdaq": null
   },
@@ -52,19 +52,19 @@
     "483650": {
       "name": "달바글로벌",
       "held": false,
-      "now": 145200.0,
-      "chg": -1700.0,
-      "rate": -1.16,
+      "now": 143200.0,
+      "chg": -3700.0,
+      "rate": -2.52,
       "prev": 146900.0,
       "open": 147000.0,
       "high": 147600.0,
-      "low": 143800.0,
+      "low": 143100.0,
       "high_rate": 0.48,
-      "low_rate": -2.11,
+      "low_rate": -2.59,
       "w52_high": 283000.0,
       "w52_low": 114200.0,
-      "vol": 9633,
-      "vol_ratio": 11.14,
+      "vol": 12077,
+      "vol_ratio": 13.97,
       "sector": "화학"
     },
     "108490": {
@@ -76,31 +76,31 @@
       "prev": 289000.0,
       "open": 286500.0,
       "high": 287000.0,
-      "low": 278500.0,
+      "low": 278000.0,
       "high_rate": -0.69,
-      "low_rate": -3.63,
+      "low_rate": -3.81,
       "w52_high": 464000.0,
       "w52_low": 155000.0,
-      "vol": 46415,
-      "vol_ratio": 22.71,
+      "vol": 53700,
+      "vol_ratio": 26.27,
       "sector": "기계·장비"
     },
     "015760": {
       "name": "한국전력",
       "held": false,
-      "now": 27800.0,
-      "chg": 0.0,
-      "rate": 0.0,
+      "now": 27925.0,
+      "chg": 125.0,
+      "rate": 0.45,
       "prev": 27800.0,
       "open": 27450.0,
-      "high": 27800.0,
+      "high": 27950.0,
       "low": 27350.0,
-      "high_rate": 0.0,
+      "high_rate": 0.54,
       "low_rate": -1.62,
       "w52_high": 69500.0,
       "w52_low": 24200.0,
-      "vol": 151820,
-      "vol_ratio": 8.04,
+      "vol": 200963,
+      "vol_ratio": 10.65,
       "sector": "전기·가스"
     }
   },
@@ -121,6 +121,11 @@
       "t": "09:28",
       "kospi": -2.31,
       "kosdaq": -1.51
+    },
+    {
+      "t": "09:39",
+      "kospi": -1.79,
+      "kosdaq": -1.38
     }
   ],
   "trails": {
@@ -132,6 +137,10 @@
       {
         "t": "09:28",
         "p": 145200.0
+      },
+      {
+        "t": "09:39",
+        "p": 143200.0
       }
     ],
     "108490": [
@@ -141,6 +150,10 @@
       },
       {
         "t": "09:28",
+        "p": 279000.0
+      },
+      {
+        "t": "09:39",
         "p": 279000.0
       }
     ],
@@ -152,6 +165,10 @@
       {
         "t": "09:28",
         "p": 27800.0
+      },
+      {
+        "t": "09:39",
+        "p": 27925.0
       }
     ]
   },
@@ -291,81 +308,81 @@
     },
     {
       "date": "2026-12-16",
-      "kospi": 4894.38,
-      "kospi_rate": -2.31,
-      "kosdaq": 729.32,
-      "kosdaq_rate": -1.51
+      "kospi": 4920.26,
+      "kospi_rate": -1.79,
+      "kosdaq": 730.28,
+      "kosdaq_rate": -1.38
     }
   ],
   "strong": {
     "checked": 106,
-    "beat": 58,
+    "beat": 45,
     "top": [
-      {
-        "code": "282330",
-        "name": "BGF리테일",
-        "now": 141200.0,
-        "rate": 2.69,
-        "rel": 5.0,
-        "vol_ratio": 8,
-        "low_rate": -0.29,
-        "high_rate": 3.05,
-        "score": 1.0,
-        "hot": false
-      },
-      {
-        "code": "003490",
-        "name": "대한항공",
-        "now": 30900.0,
-        "rate": 1.31,
-        "rel": 3.62,
-        "vol_ratio": 10,
-        "low_rate": -0.98,
-        "high_rate": 1.64,
-        "score": -0.38,
-        "hot": false
-      },
       {
         "code": "267260",
         "name": "HD현대일렉트릭",
-        "now": 513000.0,
-        "rate": 1.18,
-        "rel": 3.49,
-        "vol_ratio": 15,
+        "now": 521000.0,
+        "rate": 2.76,
+        "rel": 4.55,
+        "vol_ratio": 18,
         "low_rate": -3.25,
         "high_rate": 3.16,
-        "score": -0.51,
+        "score": 0.55,
+        "hot": false
+      },
+      {
+        "code": "010120",
+        "name": "LS ELECTRIC",
+        "now": 148400.0,
+        "rate": 1.92,
+        "rel": 3.71,
+        "vol_ratio": 24,
+        "low_rate": -4.26,
+        "high_rate": 1.92,
+        "score": -0.29,
+        "hot": false
+      },
+      {
+        "code": "282330",
+        "name": "BGF리테일",
+        "now": 140000.0,
+        "rate": 1.82,
+        "rel": 3.61,
+        "vol_ratio": 10,
+        "low_rate": -0.29,
+        "high_rate": 3.05,
+        "score": -0.39,
         "hot": false
       },
       {
         "code": "001450",
         "name": "현대해상",
-        "now": 37050.0,
-        "rate": 1.09,
-        "rel": 3.4,
-        "vol_ratio": 15,
+        "now": 37250.0,
+        "rate": 1.64,
+        "rel": 3.43,
+        "vol_ratio": 19,
         "low_rate": -2.32,
-        "high_rate": 1.23,
-        "score": -0.6,
+        "high_rate": 2.05,
+        "score": -0.57,
         "hot": false
       },
       {
         "code": "005830",
         "name": "DB손해보험",
-        "now": 153200.0,
-        "rate": 0.99,
-        "rel": 3.3,
-        "vol_ratio": 4,
+        "now": 153900.0,
+        "rate": 1.45,
+        "rel": 3.24,
+        "vol_ratio": 5,
         "low_rate": -1.78,
-        "high_rate": 1.05,
-        "score": -0.7,
+        "high_rate": 1.52,
+        "score": -0.76,
         "hot": false
       }
     ]
   },
   "summary": [
-    "약세 · 코스피 -2.31%, 코스닥 -1.51%",
-    "코스피 886종목 중 상승 131 · 하락 728",
-    "수급: 외국인 -697억 · 기관 +870억 · 개인 -166억 → 기관 매수 주도"
+    "약세 · 코스피 -1.79%, 코스닥 -1.38%",
+    "코스피 902종목 중 상승 168 · 하락 697",
+    "수급: 외국인 -771억 · 기관 +888억 · 개인 -111억 → 기관 매수 주도"
   ]
 }
