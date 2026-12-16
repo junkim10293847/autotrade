@@ -1371,6 +1371,16 @@ def auto_pilot(plan, state, kis, cap):
     # 아직 한 번도 안 산 계획 종목만 '대기'로 본다 (이미 사고 판 종목은 대기가 아님)
     waiting = [s for s in plan.get("stocks", []) if s["code"] not in held and f"{pk}:{s['code']}" not in tried]
     if plan.get("selection") == "momentum":
+        # v124 버그 수정: 예전 날 고른 종목은 어차피 사지 않으므로(v113) '대기'로 세지 않는다
+        #   (12/16 하루 종일 12/14 계획 종목이 '대기'로 남아 새 추천 요청이 막혀 매수 0건)
+        waiting = [s for s in waiting if not (str((s.get("features") or {}).get("picked_at") or "")[:10]
+                                              and str((s.get("features") or {}).get("picked_at"))[:10] < today)]
+        try:
+            conf = datetime.fromisoformat(str(plan.get("confirmed_at") or "").replace("Z", "+00:00")).astimezone(KST).date().isoformat()
+        except Exception:
+            conf = today
+        if conf < today:
+            waiting = []  # 예전 날 확정된 계획(인버스 등)도 오늘의 '대기'로 보지 않는다
         # 모멘텀: 움직이는 종목은 그때그때 나오므로 하루 한 번이 아니라 30분마다 다시 찾는다
         last = str(state.get("auto_plan_at", ""))
         due = not last or (now() - datetime.fromisoformat(last)).total_seconds() >= (600 if now().strftime("%H:%M") < "09:35" else 1800)  # v115: 장 초반엔 10분마다 (테마 조기 진입)
