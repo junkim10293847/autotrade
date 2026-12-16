@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-16T15:17+09:00",
+  "updated": "2026-12-16T15:20+09:00",
   "mode": "demo",
   "manual_done": {},
   "api": {
     "ok": true,
     "message": "계좌 잔고 조회 정상",
-    "checked": "2026-12-16T15:17:30+09:00",
+    "checked": "2026-12-16T15:20:02+09:00",
     "mode": "demo"
   },
   "positions": [],
@@ -16,10 +16,10 @@
     "rate": 0,
     "cash": 8694515,
     "assets": 9848744,
-    "limit": 1820557,
+    "limit": 1831237,
     "invested": 0,
     "reserved": 0,
-    "remaining": 1820557
+    "remaining": 1831237
   },
   "history": [
     {
