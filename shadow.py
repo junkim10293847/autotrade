@@ -379,6 +379,66 @@ def premarket_exp(kis, d):
     bot.save(FILE, d)
 
 
+def rebound_exp(kis, d):
+    """실험E 급락 다음 날 반등 (12/16 존박 '장이 안 좋을 때 좋은 주식 발굴' · 그림자 전용)
+    전날 코스피200이 -2% 이하로 급락했고 오늘 지수가 플러스면, 9:05~10:00에 거래대금 상위 중
+    오늘 +2~6%, 시가 위, 고점 대비 -2% 이내, 거래 속도 3배 이상인 종목을 하루 3건까지 기록
+    근거: 12/7(12/4 급락 다음 날) 통과 종목 +2.1%, 12/14(12/11 급락 다음 날) 테마 2등주 +2.0%·실제 하루 +6.9만 원"""
+    n = bot.now()
+    hm = n.strftime("%H:%M")
+    if n.weekday() >= 5 or not ("09:05" <= hm <= "10:00"):
+        return
+    import planner
+    try:
+        ic = planner.daily(kis, planner.INDEX_PROXY)
+    except Exception as ex:
+        print("지수 조회 실패", ex)
+        return
+    if len(ic) < 3:
+        return
+    prev = (ic[1] / ic[2] - 1) * 100
+    today_idx = (ic[0] / ic[1] - 1) * 100
+    if prev > -2.0 or today_idx <= 0:
+        return
+    today = n.date().isoformat()
+    have = {(e["code"], e["date"]) for e in d["open"]} | {(e["code"], e["date"]) for e in d["closed"][-300:]}
+    cnt = sum(1 for e in d["open"] + d["closed"][-300:] if e.get("date") == today and str(e.get("group", "")).startswith("실험E"))
+    if cnt >= 3:
+        return
+    t = n.isoformat(timespec="minutes")
+    frac = min(1.0, max(0.1, ((n.hour - 9) * 60 + n.minute) / 390))
+    pool = planner.ranked(kis, 40, "3")
+    for code, name in sorted(pool.items(), key=lambda x: -planner.RANK_RATE.get(x[0], 0)):
+        if cnt >= 3:
+            break
+        r = planner.RANK_RATE.get(code, 0)
+        if (code, today) in have or not (2 <= r <= 6):
+            continue
+        try:
+            closes = planner.daily(kis, code)
+        except Exception:
+            continue
+        time.sleep(0.1)
+        td = planner.TODAY.get(code) or {}
+        v = planner.VALUES.get(code, [])
+        if len(closes) < 21 or not td.get("open") or not td.get("high") or len(v) < 21:
+            continue
+        now = closes[0]
+        avgv = sum(v[1:21]) / 20
+        vr = v[0] / (avgv * frac) if avgv else 0
+        pb = (td["high"] - now) / td["high"] * 100
+        if now < td["open"] or pb > 2 or vr < 3 or avgv < 1e10:
+            continue
+        cnt += 1
+        d["open"].append({"code": code, "name": name, "entry": float(now), "at": t, "date": today,
+                          "group": "실험E:급락 다음 날",
+                          "features": {"day": round(r, 1), "vr": round(vr, 1), "pullback": round(pb, 1),
+                                       "prev_idx": round(prev, 1), "today_idx": round(today_idx, 1)},
+                          "market": None})
+        print("실험 E", name, f"전날 지수 {prev:+.1f}% · 오늘 {r:+.1f}%")
+    bot.save(FILE, d)
+
+
 def main():
     if not bot.market_open() and "--force" not in sys.argv:
         n = bot.now()
@@ -395,6 +455,8 @@ def main():
         experiments(kis, d or load())
         d = load()
         premarket_exp(kis, d)
+        d = load()
+        rebound_exp(kis, d)
         d = load()
     except Exception as e:
         print("실험 B·C 기록 실패", e)
