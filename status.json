@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-17T15:17+09:00",
+  "updated": "2026-12-17T15:20+09:00",
   "mode": "demo",
   "manual_done": {},
   "api": {
     "ok": true,
     "message": "계좌 잔고 조회 정상",
-    "checked": "2026-12-17T15:17:58+09:00",
+    "checked": "2026-12-17T15:20:02+09:00",
     "mode": "demo"
   },
   "positions": [
@@ -14,12 +14,12 @@
       "name": "현대해상",
       "qty": 13,
       "avg": 44400.0,
-      "now": 44450.0,
-      "rate": 0.11,
+      "now": 44300.0,
+      "rate": -0.23,
       "days": 0,
       "cost": 577200,
-      "value": 577850,
-      "pnl": 650,
+      "value": 575900,
+      "pnl": -1300,
       "tracked": true,
       "buy_date": "2026-12-17"
     },
@@ -40,11 +40,11 @@
   ],
   "total": {
     "cost": 1184442,
-    "value": 1179577,
-    "pnl": -4865,
-    "rate": -0.41,
+    "value": 1177627,
+    "pnl": -6815,
+    "rate": -0.58,
     "cash": 9848744,
-    "assets": 9843719,
+    "assets": 9841769,
     "limit": 1831237,
     "invested": 1184442,
     "reserved": 0,
