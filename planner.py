@@ -520,6 +520,9 @@ def make(plan, state, kis):
             ic = daily(kis, INDEX_PROXY)
             today_idx = (ic[0] / ic[1] - 1) * 100 if len(ic) > 1 else 0
             down_trend = minfo.get("vs20", 0) < 0 and minfo.get("wk5", 0) <= -3      # 하락 추세: 20일선 아래 + 5일 -3% 이하
+            # v126 자동 보완: 오늘 지수가 플러스면 하락 추세라도 인버스를 사지 않는다
+            #   (12/17 코스피 +2.2% 날 12:45에 '하락 추세'로 인버스 61만 원 매수 → 반등장에 역방향)
+            down_trend = down_trend and today_idx <= 0
             down_today = today_idx <= -1.0 and fading(INDEX_PROXY, ic[0])           # 오늘 급락: -1% 이하 + 시가 아래로 밀림
             if plan.get("use_inverse", True) and (down_trend or down_today):
                 r = inverse_plan(plan, kis, minfo, "하락 추세" if down_trend else f"오늘 지수 {today_idx:+.1f}% 밀림")
