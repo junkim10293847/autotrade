@@ -1,50 +1,50 @@
 {
-  "updated": "2026-12-17T11:45+09:00",
+  "updated": "2026-12-17T11:55+09:00",
   "date": "2026-12-17",
   "src": "real",
   "kospi": {
-    "now": 5147.95,
-    "chg": 108.26,
-    "rate": 2.15,
+    "now": 5133.25,
+    "chg": 93.56,
+    "rate": 1.86,
     "open": 5192.3,
     "high": 5192.3,
     "low": 5103.24,
     "low_rate": 1.26,
     "high_rate": 3.03,
-    "up": 422,
-    "down": 431,
-    "flat": 53,
+    "up": 374,
+    "down": 478,
+    "flat": 54,
     "limit_up": 1,
     "limit_down": 0,
-    "amount_eok": 66492,
+    "amount_eok": 68296,
     "prev_amount_eok": 150534,
     "year_high": 9385.59,
-    "from_year_high": 45.15
+    "from_year_high": 45.31
   },
   "kosdaq": {
-    "now": 740.23,
-    "chg": 7.71,
-    "rate": 1.05,
+    "now": 738.11,
+    "chg": 5.59,
+    "rate": 0.76,
     "open": 741.91,
     "high": 745.21,
     "low": 735.24,
     "low_rate": 0.37,
     "high_rate": 1.73,
-    "up": 839,
-    "down": 815,
-    "flat": 91,
+    "up": 760,
+    "down": 893,
+    "flat": 92,
     "limit_up": 4,
     "limit_down": 0,
-    "amount_eok": 40971,
+    "amount_eok": 42401,
     "prev_amount_eok": 77588,
     "year_high": 1229.42,
-    "from_year_high": 39.79
+    "from_year_high": 39.96
   },
   "flows": {
     "kospi": {
-      "foreign": 249,
-      "inst": -480,
-      "person": 338
+      "foreign": 104,
+      "inst": -362,
+      "person": 362
     },
     "kosdaq": null
   },
@@ -63,36 +63,21 @@
       "low_rate": 2.72,
       "w52_high": 54700.0,
       "w52_low": 26100.0,
-      "vol": 884543,
-      "vol_ratio": 122.77,
+      "vol": 911017,
+      "vol_ratio": 126.45,
       "sector": "보험"
     }
   },
   "news": [
     {
-      "time": "11:44",
-      "title": "3.5% 밑돈 국고3년 금리, 전문가들 “과열국면”",
-      "src": "이투데이"
+      "time": "11:50",
+      "title": "전일대비 거래량 증가 종목(코스닥)",
+      "src": "인포스탁"
     },
     {
-      "time": "11:44",
-      "title": "외국인 9일째 순매도…\"더 팔 수 있다\" 전망 나온 이유 [분석+]",
-      "src": "한국경제신문"
-    },
-    {
-      "time": "11:41",
-      "title": "마이크론·애플 11.5조 ‘반도체 동맹’",
-      "src": "헤럴드경제"
-    },
-    {
-      "time": "11:40",
-      "title": "국고채 금리 일제히 상승…3년물 장중 연 3.496%",
-      "src": "연합뉴스"
-    },
-    {
-      "time": "11:40",
-      "title": "국내 채권시장 ‘장단기 금리 역전’ “이대론 못 버틴다”…시장의 경고 [다시 긴축의 시대]",
-      "src": "헤럴드경제"
+      "time": "11:50",
+      "title": "전일대비 거래량 증가 종목(코스피)",
+      "src": "인포스탁"
     }
   ],
   "intraday": [
@@ -170,6 +155,11 @@
       "t": "11:45",
       "kospi": 2.15,
       "kosdaq": 1.05
+    },
+    {
+      "t": "11:55",
+      "kospi": 1.86,
+      "kosdaq": 0.76
     }
   ],
   "trails": {
@@ -220,6 +210,10 @@
       },
       {
         "t": "11:45",
+        "p": 45250.0
+      },
+      {
+        "t": "11:55",
         "p": 45250.0
       }
     ]
@@ -360,10 +354,10 @@
     },
     {
       "date": "2026-12-17",
-      "kospi": 5147.95,
-      "kospi_rate": 2.15,
-      "kosdaq": 740.23,
-      "kosdaq_rate": 1.05
+      "kospi": 5133.25,
+      "kospi_rate": 1.86,
+      "kosdaq": 738.11,
+      "kosdaq_rate": 0.76
     }
   ],
   "strong": {
@@ -373,68 +367,68 @@
       {
         "code": "001450",
         "name": "현대해상",
-        "now": 45050.0,
-        "rate": 16.56,
-        "rel": 14.41,
-        "vol_ratio": 123,
+        "now": 45250.0,
+        "rate": 17.08,
+        "rel": 15.22,
+        "vol_ratio": 127,
         "low_rate": 2.72,
         "high_rate": 17.85,
-        "score": 15.01,
+        "score": 15.91,
         "hot": true
-      },
-      {
-        "code": "066570",
-        "name": "LG전자",
-        "now": 159700.0,
-        "rate": 6.61,
-        "rel": 4.46,
-        "vol_ratio": 112,
-        "low_rate": 1.74,
-        "high_rate": 6.61,
-        "score": 4.78,
-        "hot": false
       },
       {
         "code": "032830",
         "name": "삼성생명",
-        "now": 264000.0,
-        "rate": 7.54,
-        "rel": 5.39,
-        "vol_ratio": 72,
+        "now": 263500.0,
+        "rate": 7.33,
+        "rel": 5.47,
+        "vol_ratio": 74,
         "low_rate": 1.43,
         "high_rate": 8.35,
-        "score": 4.45,
+        "score": 4.61,
+        "hot": false
+      },
+      {
+        "code": "066570",
+        "name": "LG전자",
+        "now": 158800.0,
+        "rate": 6.01,
+        "rel": 4.15,
+        "vol_ratio": 115,
+        "low_rate": 1.74,
+        "high_rate": 6.61,
+        "score": 4.55,
         "hot": false
       },
       {
         "code": "088350",
         "name": "한화생명",
-        "now": 3855.0,
-        "rate": 4.61,
-        "rel": 2.46,
-        "vol_ratio": 157,
+        "now": 3850.0,
+        "rate": 4.48,
+        "rel": 2.62,
+        "vol_ratio": 159,
         "low_rate": 0.95,
         "high_rate": 7.46,
-        "score": 3.77,
+        "score": 3.96,
         "hot": false
       },
       {
-        "code": "000810",
-        "name": "삼성화재",
-        "now": 557000.0,
-        "rate": 7.53,
-        "rel": 5.38,
-        "vol_ratio": 56,
-        "low_rate": 1.16,
-        "high_rate": 7.82,
-        "score": 3.72,
+        "code": "028050",
+        "name": "삼성E&A",
+        "now": 68600.0,
+        "rate": 5.54,
+        "rel": 3.68,
+        "vol_ratio": 108,
+        "low_rate": 0.31,
+        "high_rate": 6.46,
+        "score": 3.91,
         "hot": false
       }
     ]
   },
   "summary": [
-    "강세 · 코스피 +2.15%, 코스닥 +1.05%",
-    "코스피 906종목 중 상승 422 · 하락 431 (상한가 1)",
-    "수급: 외국인 +249억 · 기관 -480억 · 개인 +338억 → 기관 매도 주도"
+    "강세 · 코스피 +1.86%, 코스닥 +0.76%",
+    "코스피 906종목 중 상승 374 · 하락 478 (상한가 1)",
+    "수급: 외국인 +104억 · 기관 -362억 · 개인 +362억 → 기관 매도 주도"
   ]
 }

@@ -76,7 +76,7 @@
       "group": "탈락:장중 밀림 제외",
       "features": null,
       "market": null,
-      "last": 0.33,
+      "last": 0.08,
       "sim": {
         "A_현재": {
           "max": 0.3270645952575535
@@ -104,7 +104,7 @@
       "group": "탈락:장중 밀림 제외",
       "features": null,
       "market": null,
-      "last": 0.39,
+      "last": 0.23,
       "sim": {
         "A_현재": {
           "max": 0.45045045045044585
@@ -132,7 +132,7 @@
       "group": "탈락:사고 이력",
       "features": null,
       "market": null,
-      "last": 0.61,
+      "last": 0.2,
       "sim": {
         "A_현재": {
           "max": 0.6128702757916216
@@ -160,7 +160,7 @@
       "group": "탈락:사고 이력",
       "features": null,
       "market": null,
-      "last": 0.14,
+      "last": 0.0,
       "sim": {
         "A_현재": {
           "max": 0.8298755186721962
@@ -188,7 +188,7 @@
       "group": "탈락:돈이 들어오는 중",
       "features": null,
       "market": null,
-      "last": 2.43,
+      "last": 2.32,
       "sim": {
         "A_현재": {
           "max": 2.428722280887019
@@ -217,7 +217,7 @@
       "group": "탈락:돈이 들어오는 중",
       "features": null,
       "market": null,
-      "last": 0.88,
+      "last": 1.33,
       "sim": {
         "A_현재": {
           "max": 1.7699115044247815
@@ -245,7 +245,7 @@
       "group": "탈락:모멘텀 미달",
       "features": null,
       "market": null,
-      "last": 0.36,
+      "last": -0.12,
       "sim": {
         "A_현재": {
           "max": 1.3349514563106846
@@ -308,7 +308,7 @@
       "group": "탈락:거래대금 하한",
       "features": null,
       "market": null,
-      "last": 0.55,
+      "last": 0.39,
       "sim": {
         "A_현재": {
           "max": 0.5473025801407294
@@ -336,7 +336,7 @@
       "group": "탈락:거래대금 하한",
       "features": null,
       "market": null,
-      "last": -0.77,
+      "last": -0.9,
       "sim": {
         "A_현재": {
           "max": 0.0
@@ -364,7 +364,7 @@
       "group": "탈락:추격 금지",
       "features": null,
       "market": null,
-      "last": 1.24,
+      "last": 1.81,
       "sim": {
         "A_현재": {
           "max": 3.050847457627115,
@@ -396,7 +396,7 @@
       "group": "탈락:사고 이력",
       "features": null,
       "market": null,
-      "last": 1.41,
+      "last": 1.23,
       "sim": {
         "A_현재": {
           "max": 1.4109347442680775
@@ -424,7 +424,7 @@
       "group": "탈락:돈이 들어오는 중",
       "features": null,
       "market": null,
-      "last": 1.14,
+      "last": 0.57,
       "sim": {
         "A_현재": {
           "max": 1.1399620012666256
@@ -452,7 +452,7 @@
       "group": "탈락:사고 이력",
       "features": null,
       "market": null,
-      "last": 0.18,
+      "last": -0.18,
       "sim": {
         "A_현재": {
           "max": 0.18050541516245744
@@ -508,7 +508,7 @@
       "group": "탈락:장중 밀림 제외",
       "features": null,
       "market": null,
-      "last": 0.23,
+      "last": 0.0,
       "sim": {
         "A_현재": {
           "max": 0.3409090909090917
@@ -536,7 +536,7 @@
       "group": "탈락:돈이 들어오는 중",
       "features": null,
       "market": null,
-      "last": -0.05,
+      "last": -0.27,
       "sim": {
         "A_현재": {
           "max": 0.04512635379061436
@@ -564,7 +564,7 @@
       "group": "탈락:장중 밀림 제외",
       "features": null,
       "market": null,
-      "last": 0.18,
+      "last": -0.35,
       "sim": {
         "A_현재": {
           "max": 0.3527336860670305
@@ -592,7 +592,7 @@
       "group": "탈락:모멘텀 미달",
       "features": null,
       "market": null,
-      "last": -2.86,
+      "last": -2.64,
       "sim": {
         "A_현재": {
           "max": -0.22026431718061845
@@ -620,7 +620,7 @@
       "group": "탈락:추격 금지",
       "features": null,
       "market": null,
-      "last": 4.5,
+      "last": 4.33,
       "sim": {
         "A_현재": {
           "max": 4.498269896193774,
@@ -650,7 +650,7 @@
       "group": "탈락:추격 금지",
       "features": null,
       "market": null,
-      "last": -0.42,
+      "last": 0.0,
       "sim": {
         "A_현재": {
           "max": 1.5299026425591
@@ -680,7 +680,7 @@
       "group": "탈락:거래대금 하한",
       "features": null,
       "market": null,
-      "last": 0.73,
+      "last": 0.36,
       "sim": {
         "A_현재": {
           "max": 0.727272727272732
@@ -736,7 +736,7 @@
       "group": "탈락:사고 이력",
       "features": null,
       "market": null,
-      "last": 1.78,
+      "last": 1.62,
       "sim": {
         "A_현재": {
           "max": 1.7799352750809128
@@ -764,7 +764,7 @@
       "group": "탈락:장중 밀림 제외",
       "features": null,
       "market": null,
-      "last": 0.13,
+      "last": -0.07,
       "sim": {
         "A_현재": {
           "max": 0.20000000000000018
@@ -820,7 +820,7 @@
       "group": "탈락:과열 이력",
       "features": null,
       "market": null,
-      "last": -0.71,
+      "last": -1.12,
       "sim": {
         "A_현재": {
           "max": 0.9127789046653234
@@ -848,7 +848,7 @@
       "group": "탈락:장중 밀림 제외",
       "features": null,
       "market": null,
-      "last": 0.06,
+      "last": 0.0,
       "sim": {
         "A_현재": {
           "max": 0.23419203747072626
@@ -876,7 +876,7 @@
       "group": "탈락:거래대금 하한",
       "features": null,
       "market": null,
-      "last": 0.0,
+      "last": -0.25,
       "sim": {
         "A_현재": {
           "max": 0.0
@@ -904,7 +904,7 @@
       "group": "탈락:거래대금 하한",
       "features": null,
       "market": null,
-      "last": 0.0,
+      "last": 0.37,
       "sim": {
         "A_현재": {
           "max": 0.37105751391466324
@@ -932,7 +932,7 @@
       "group": "탈락:장중 밀림 제외",
       "features": null,
       "market": null,
-      "last": -0.41,
+      "last": -1.23,
       "sim": {
         "A_현재": {
           "max": -0.4106776180698102
@@ -960,7 +960,7 @@
       "group": "탈락:사고 이력",
       "features": null,
       "market": null,
-      "last": -0.8,
+      "last": -1.86,
       "sim": {
         "A_현재": {
           "max": 0.0
@@ -988,7 +988,7 @@
       "group": "탈락:사고 이력",
       "features": null,
       "market": null,
-      "last": -0.28,
+      "last": -0.09,
       "sim": {
         "A_현재": {
           "max": 0.0
@@ -1016,7 +1016,7 @@
       "group": "탈락:장중 밀림 제외",
       "features": null,
       "market": null,
-      "last": -0.39,
+      "last": -0.58,
       "sim": {
         "A_현재": {
           "max": 0.1945525291828787
@@ -1044,7 +1044,7 @@
       "group": "탈락:거래대금 하한",
       "features": null,
       "market": null,
-      "last": -0.74,
+      "last": -1.37,
       "sim": {
         "A_현재": {
           "max": 0.0
@@ -1100,7 +1100,7 @@
       "group": "탈락:사고 이력",
       "features": null,
       "market": null,
-      "last": 0.41,
+      "last": 0.0,
       "sim": {
         "A_현재": {
           "max": 0.4126547455295837
@@ -1128,7 +1128,7 @@
       "group": "탈락:사고 이력",
       "features": null,
       "market": null,
-      "last": 0.67,
+      "last": -0.13,
       "sim": {
         "A_현재": {
           "max": 0.6702412868632601
@@ -1156,7 +1156,7 @@
       "group": "탈락:장중 밀림 제외",
       "features": null,
       "market": null,
-      "last": 0.18,
+      "last": 0.0,
       "sim": {
         "A_현재": {
           "max": 0.17953321364452268
@@ -1212,7 +1212,7 @@
       "group": "탈락:장중 밀림 제외",
       "features": null,
       "market": null,
-      "last": 0.66,
+      "last": 0.0,
       "sim": {
         "A_현재": {
           "max": 0.6622516556291425
@@ -1240,7 +1240,7 @@
       "group": "탈락:거래대금 하한",
       "features": null,
       "market": null,
-      "last": 0.0,
+      "last": -0.72,
       "sim": {
         "A_현재": {
           "max": 0.0
@@ -1273,7 +1273,25 @@
         "theme_avg": 8.5,
         "value_avg20_eok": 571
       },
-      "market": null
+      "market": null,
+      "last": 0.0,
+      "sim": {
+        "A_현재": {
+          "max": 0.0
+        },
+        "B_넓게": {
+          "max": 0.0
+        },
+        "C_짧게": {
+          "max": 0.0
+        },
+        "D_추적만": {
+          "max": 0.0
+        },
+        "E_테마보유": {
+          "max": 0.0
+        }
+      }
     }
   ],
   "closed": [
@@ -12053,7 +12071,7 @@
       }
     }
   },
-  "updated": "2026-12-17T11:46+09:00",
+  "updated": "2026-12-17T11:57+09:00",
   "tuned_week": "2026-W49",
   "after_sell": {
     "0000001983:17:34900": {
