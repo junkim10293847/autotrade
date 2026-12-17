@@ -1,50 +1,50 @@
 {
-  "updated": "2026-12-17T15:11+09:00",
+  "updated": "2026-12-17T15:16+09:00",
   "date": "2026-12-17",
   "src": "real",
   "kospi": {
-    "now": 5153.69,
-    "chg": 114.0,
-    "rate": 2.26,
+    "now": 5152.77,
+    "chg": 113.08,
+    "rate": 2.24,
     "open": 5192.3,
     "high": 5192.3,
     "low": 5103.24,
     "low_rate": 1.26,
     "high_rate": 3.03,
-    "up": 463,
-    "down": 401,
-    "flat": 43,
+    "up": 474,
+    "down": 386,
+    "flat": 47,
     "limit_up": 1,
     "limit_down": 0,
-    "amount_eok": 112528,
+    "amount_eok": 114346,
     "prev_amount_eok": 150534,
     "year_high": 9385.59,
-    "from_year_high": 45.09
+    "from_year_high": 45.1
   },
   "kosdaq": {
-    "now": 741.95,
-    "chg": 9.43,
-    "rate": 1.29,
+    "now": 742.72,
+    "chg": 10.2,
+    "rate": 1.39,
     "open": 741.91,
     "high": 745.21,
     "low": 735.24,
     "low_rate": 0.37,
     "high_rate": 1.73,
-    "up": 790,
-    "down": 858,
-    "flat": 98,
+    "up": 825,
+    "down": 838,
+    "flat": 83,
     "limit_up": 5,
     "limit_down": 0,
-    "amount_eok": 67621,
+    "amount_eok": 68286,
     "prev_amount_eok": 77588,
     "year_high": 1229.42,
-    "from_year_high": 39.65
+    "from_year_high": 39.59
   },
   "flows": {
     "kospi": {
-      "foreign": -281,
-      "inst": 51,
-      "person": 333
+      "foreign": -401,
+      "inst": 155,
+      "person": 353
     },
     "kosdaq": null
   },
@@ -52,9 +52,9 @@
     "001450": {
       "name": "현대해상",
       "held": true,
-      "now": 44450.0,
-      "chg": 5800.0,
-      "rate": 15.01,
+      "now": 44500.0,
+      "chg": 5850.0,
+      "rate": 15.14,
       "prev": 38650.0,
       "open": 40200.0,
       "high": 45550.0,
@@ -63,16 +63,16 @@
       "low_rate": 2.72,
       "w52_high": 54700.0,
       "w52_low": 26100.0,
-      "vol": 1416507,
-      "vol_ratio": 196.61,
+      "vol": 1426928,
+      "vol_ratio": 198.06,
       "sector": "보험"
     },
     "114800": {
       "name": "KODEX 인버스",
       "held": true,
-      "now": 1281.0,
-      "chg": -34.0,
-      "rate": -2.59,
+      "now": 1282.0,
+      "chg": -33.0,
+      "rate": -2.51,
       "prev": 1315.0,
       "open": 1271.0,
       "high": 1297.0,
@@ -81,16 +81,21 @@
       "low_rate": -3.42,
       "w52_high": 2640.0,
       "w52_low": 828.0,
-      "vol": 687668166,
-      "vol_ratio": 61.92,
+      "vol": 696171300,
+      "vol_ratio": 62.69,
       "sector": "ETF(실물복제/수익증권)"
     }
   },
   "news": [
     {
-      "time": "15:08",
-      "title": "'3400억대 담합' 반도체 소재업체, 첫 재판서 혐의 인정…\"살고자 하는 몸부림이었다\"",
+      "time": "15:15",
+      "title": "[2027 중국전망] A증시 'N자형' 장세, 고배당주로 지키고 AI로 승부",
       "src": "뉴스핌"
+    },
+    {
+      "time": "15:14",
+      "title": "“살고자 하는 몸부림”… 3476억 담합 혐의 반도체 소재 업체, 첫 재판서 선처 호소",
+      "src": "조선경제i"
     }
   ],
   "intraday": [
@@ -258,6 +263,11 @@
       "t": "15:11",
       "kospi": 2.26,
       "kosdaq": 1.29
+    },
+    {
+      "t": "15:16",
+      "kospi": 2.24,
+      "kosdaq": 1.39
     }
   ],
   "trails": {
@@ -381,6 +391,10 @@
       {
         "t": "15:11",
         "p": 44450.0
+      },
+      {
+        "t": "15:16",
+        "p": 44500.0
       }
     ],
     "114800": [
@@ -435,6 +449,10 @@
       {
         "t": "15:11",
         "p": 1281.0
+      },
+      {
+        "t": "15:16",
+        "p": 1282.0
       }
     ]
   },
@@ -574,81 +592,81 @@
     },
     {
       "date": "2026-12-17",
-      "kospi": 5153.69,
-      "kospi_rate": 2.26,
-      "kosdaq": 741.95,
-      "kosdaq_rate": 1.29
+      "kospi": 5152.77,
+      "kospi_rate": 2.24,
+      "kosdaq": 742.72,
+      "kosdaq_rate": 1.39
     }
   ],
   "strong": {
     "checked": 106,
-    "beat": 28,
+    "beat": 26,
     "top": [
       {
         "code": "001450",
         "name": "현대해상",
         "now": 44500.0,
         "rate": 15.14,
-        "rel": 12.88,
-        "vol_ratio": 197,
+        "rel": 12.9,
+        "vol_ratio": 198,
         "low_rate": 2.72,
         "high_rate": 17.85,
-        "score": 14.84,
+        "score": 14.88,
         "hot": true
       },
       {
         "code": "066570",
         "name": "LG전자",
-        "now": 161200.0,
-        "rate": 7.61,
-        "rel": 5.35,
-        "vol_ratio": 233,
+        "now": 161500.0,
+        "rate": 7.81,
+        "rel": 5.57,
+        "vol_ratio": 237,
         "low_rate": 1.74,
         "high_rate": 8.28,
-        "score": 7.79,
+        "score": 8.05,
         "hot": false
       },
       {
         "code": "000810",
         "name": "삼성화재",
-        "now": 562000.0,
-        "rate": 8.49,
-        "rel": 6.23,
-        "vol_ratio": 123,
+        "now": 560000.0,
+        "rate": 8.11,
+        "rel": 5.87,
+        "vol_ratio": 124,
         "low_rate": 1.16,
         "high_rate": 8.88,
-        "score": 6.83,
+        "score": 6.5,
         "hot": false
       },
       {
         "code": "032830",
         "name": "삼성생명",
-        "now": 262500.0,
-        "rate": 6.92,
-        "rel": 4.66,
-        "vol_ratio": 127,
+        "now": 263000.0,
+        "rate": 7.13,
+        "rel": 4.89,
+        "vol_ratio": 128,
         "low_rate": 1.43,
         "high_rate": 8.35,
-        "score": 5.35,
+        "score": 5.61,
         "hot": false
       },
       {
         "code": "018260",
         "name": "삼성에스디에스",
-        "now": 291500.0,
-        "rate": 6.97,
-        "rel": 4.71,
-        "vol_ratio": 123,
+        "now": 290500.0,
+        "rate": 6.61,
+        "rel": 4.37,
+        "vol_ratio": 125,
         "low_rate": -3.12,
         "high_rate": 8.26,
-        "score": 5.31,
+        "score": 5.01,
         "hot": false
       }
     ]
   },
   "summary": [
-    "강세 · 코스피 +2.26%, 코스닥 +1.29%",
-    "코스피 907종목 중 상승 463 · 하락 401 (상한가 1)",
-    "수급: 외국인 -281억 · 기관 +51억 · 개인 +333억 → 개인 매수 주도"
+    "강세 · 코스피 +2.24%, 코스닥 +1.39%",
+    "코스피 907종목 중 상승 474 · 하락 386 (상한가 1)",
+    "수급: 외국인 -401억 · 기관 +155억 · 개인 +353억 → 외국인 매도 주도"
   ]
 }
