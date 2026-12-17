@@ -1,50 +1,50 @@
 {
-  "updated": "2026-12-17T10:48+09:00",
+  "updated": "2026-12-17T10:59+09:00",
   "date": "2026-12-17",
   "src": "real",
   "kospi": {
-    "now": 5137.36,
-    "chg": 97.67,
-    "rate": 1.94,
+    "now": 5142.54,
+    "chg": 102.85,
+    "rate": 2.04,
     "open": 5192.3,
     "high": 5192.3,
     "low": 5103.24,
     "low_rate": 1.26,
     "high_rate": 3.03,
-    "up": 491,
-    "down": 357,
-    "flat": 57,
+    "up": 501,
+    "down": 350,
+    "flat": 54,
     "limit_up": 1,
     "limit_down": 0,
-    "amount_eok": 51041,
+    "amount_eok": 53884,
     "prev_amount_eok": 150534,
     "year_high": 9385.59,
-    "from_year_high": 45.26
+    "from_year_high": 45.21
   },
   "kosdaq": {
-    "now": 742.79,
-    "chg": 10.27,
-    "rate": 1.4,
+    "now": 743.34,
+    "chg": 10.82,
+    "rate": 1.48,
     "open": 741.91,
     "high": 745.21,
     "low": 735.24,
     "low_rate": 0.37,
     "high_rate": 1.73,
-    "up": 934,
-    "down": 721,
-    "flat": 89,
+    "up": 946,
+    "down": 712,
+    "flat": 86,
     "limit_up": 5,
     "limit_down": 0,
-    "amount_eok": 32084,
+    "amount_eok": 33891,
     "prev_amount_eok": 77588,
     "year_high": 1229.42,
-    "from_year_high": 39.58
+    "from_year_high": 39.54
   },
   "flows": {
     "kospi": {
-      "foreign": -168,
-      "inst": 374,
-      "person": -7
+      "foreign": -149,
+      "inst": 289,
+      "person": 49
     },
     "kosdaq": null
   },
@@ -52,9 +52,9 @@
     "001450": {
       "name": "현대해상",
       "held": true,
-      "now": 44650.0,
-      "chg": 6000.0,
-      "rate": 15.52,
+      "now": 45000.0,
+      "chg": 6350.0,
+      "rate": 16.43,
       "prev": 38650.0,
       "open": 40200.0,
       "high": 45550.0,
@@ -63,16 +63,16 @@
       "low_rate": 2.72,
       "w52_high": 54700.0,
       "w52_low": 26100.0,
-      "vol": 734020,
-      "vol_ratio": 101.88,
+      "vol": 772307,
+      "vol_ratio": 107.19,
       "sector": "보험"
     }
   },
   "news": [
     {
-      "time": "10:45",
-      "title": "미래컴퍼니 수주공시 - 반도체 제조 장비 공급 24.2억원 (매출액대비  5.92 %)",
-      "src": "한국경제신문"
+      "time": "10:58",
+      "title": "미래컴퍼니, 24억원 규모 반도체 제조장비 공급 계약",
+      "src": "이데일리"
     }
   ],
   "intraday": [
@@ -125,6 +125,11 @@
       "t": "10:48",
       "kospi": 1.94,
       "kosdaq": 1.4
+    },
+    {
+      "t": "10:59",
+      "kospi": 2.04,
+      "kosdaq": 1.48
     }
   ],
   "trails": {
@@ -156,6 +161,10 @@
       {
         "t": "10:48",
         "p": 44650.0
+      },
+      {
+        "t": "10:59",
+        "p": 45000.0
       }
     ]
   },
@@ -295,10 +304,10 @@
     },
     {
       "date": "2026-12-17",
-      "kospi": 5137.36,
-      "kospi_rate": 1.94,
-      "kosdaq": 742.79,
-      "kosdaq_rate": 1.4
+      "kospi": 5142.54,
+      "kospi_rate": 2.04,
+      "kosdaq": 743.34,
+      "kosdaq_rate": 1.48
     }
   ],
   "strong": {
@@ -308,68 +317,68 @@
       {
         "code": "001450",
         "name": "현대해상",
-        "now": 44850.0,
-        "rate": 16.04,
-        "rel": 14.1,
-        "vol_ratio": 103,
+        "now": 45000.0,
+        "rate": 16.43,
+        "rel": 14.39,
+        "vol_ratio": 108,
         "low_rate": 2.72,
         "high_rate": 17.85,
-        "score": 14.18,
+        "score": 14.6,
         "hot": true
+      },
+      {
+        "code": "028050",
+        "name": "삼성E&A",
+        "now": 69200.0,
+        "rate": 6.46,
+        "rel": 4.42,
+        "vol_ratio": 92,
+        "low_rate": 0.31,
+        "high_rate": 6.46,
+        "score": 4.17,
+        "hot": false
       },
       {
         "code": "088350",
         "name": "한화생명",
-        "now": 3850.0,
-        "rate": 4.48,
-        "rel": 2.54,
-        "vol_ratio": 136,
+        "now": 3860.0,
+        "rate": 4.75,
+        "rel": 2.71,
+        "vol_ratio": 143,
         "low_rate": 0.95,
         "high_rate": 7.46,
-        "score": 3.43,
+        "score": 3.74,
         "hot": false
       },
       {
         "code": "032830",
         "name": "삼성생명",
-        "now": 261500.0,
-        "rate": 6.52,
-        "rel": 4.58,
-        "vol_ratio": 54,
+        "now": 263000.0,
+        "rate": 7.13,
+        "rel": 5.09,
+        "vol_ratio": 56,
         "low_rate": 1.43,
         "high_rate": 7.33,
-        "score": 2.79,
-        "hot": false
-      },
-      {
-        "code": "028050",
-        "name": "삼성E&A",
-        "now": 68500.0,
-        "rate": 5.38,
-        "rel": 3.44,
-        "vol_ratio": 76,
-        "low_rate": 0.31,
-        "high_rate": 5.54,
-        "score": 2.66,
+        "score": 3.42,
         "hot": false
       },
       {
         "code": "066570",
         "name": "LG전자",
-        "now": 157400.0,
-        "rate": 5.07,
-        "rel": 3.13,
-        "vol_ratio": 83,
+        "now": 157500.0,
+        "rate": 5.14,
+        "rel": 3.1,
+        "vol_ratio": 87,
         "low_rate": 1.74,
         "high_rate": 5.81,
-        "score": 2.59,
+        "score": 2.71,
         "hot": false
       }
     ]
   },
   "summary": [
-    "강세 · 코스피 +1.94%, 코스닥 +1.40%",
-    "코스피 905종목 중 상승 491 · 하락 357 (상한가 1)",
-    "수급: 외국인 -168억 · 기관 +374억 · 개인 -7억 → 기관 매수 주도"
+    "강세 · 코스피 +2.04%, 코스닥 +1.48%",
+    "코스피 905종목 중 상승 501 · 하락 350 (상한가 1)",
+    "수급: 외국인 -149억 · 기관 +289억 · 개인 +49억 → 기관 매수 주도"
   ]
 }
