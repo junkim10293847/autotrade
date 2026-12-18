@@ -1,50 +1,50 @@
 {
-  "updated": "2026-12-18T15:13+09:00",
+  "updated": "2026-12-18T15:16+09:00",
   "date": "2026-12-18",
   "src": "real",
   "kospi": {
-    "now": 5117.15,
-    "chg": -36.51,
-    "rate": -0.71,
+    "now": 5122.58,
+    "chg": -31.08,
+    "rate": -0.6,
     "open": 5145.57,
     "high": 5236.44,
     "low": 5113.76,
     "low_rate": -0.77,
     "high_rate": 1.61,
-    "up": 346,
-    "down": 522,
+    "up": 343,
+    "down": 525,
     "flat": 39,
     "limit_up": 0,
     "limit_down": 0,
-    "amount_eok": 109957,
+    "amount_eok": 111285,
     "prev_amount_eok": 137382,
     "year_high": 9385.59,
-    "from_year_high": 45.48
+    "from_year_high": 45.42
   },
   "kosdaq": {
-    "now": 744.59,
-    "chg": 1.13,
-    "rate": 0.15,
+    "now": 745.1,
+    "chg": 1.64,
+    "rate": 0.22,
     "open": 747.56,
     "high": 756.89,
     "low": 742.03,
     "low_rate": -0.19,
     "high_rate": 1.81,
-    "up": 825,
-    "down": 826,
-    "flat": 96,
+    "up": 833,
+    "down": 812,
+    "flat": 102,
     "limit_up": 5,
     "limit_down": 0,
-    "amount_eok": 73377,
+    "amount_eok": 73817,
     "prev_amount_eok": 75371,
     "year_high": 1229.42,
-    "from_year_high": 39.44
+    "from_year_high": 39.39
   },
   "flows": {
     "kospi": {
-      "foreign": -193,
-      "inst": -1241,
-      "person": 894
+      "foreign": -56,
+      "inst": -1370,
+      "person": 883
     },
     "kosdaq": null
   },
@@ -52,9 +52,9 @@
     "114800": {
       "name": "KODEX 인버스",
       "held": false,
-      "now": 1291.0,
-      "chg": 9.0,
-      "rate": 0.7,
+      "now": 1290.0,
+      "chg": 8.0,
+      "rate": 0.62,
       "prev": 1282.0,
       "open": 1284.0,
       "high": 1292.0,
@@ -63,21 +63,16 @@
       "low_rate": -1.87,
       "w52_high": 2635.0,
       "w52_low": 828.0,
-      "vol": 774572179,
-      "vol_ratio": 109.23,
+      "vol": 776731610,
+      "vol_ratio": 109.53,
       "sector": "ETF(실물복제/수익증권)"
     }
   },
   "news": [
     {
-      "time": "15:09",
-      "title": "우리 WON 200증권상장지수투자신탁(주식) ETF기타시장안내",
-      "src": "거래소 공시"
-    },
-    {
-      "time": "15:09",
-      "title": "삼성 KODEX 밸류PLUS증권상장지수투자신탁[주식] ETF기타시장안내",
-      "src": "거래소 공시"
+      "time": "15:15",
+      "title": "이억원 \"반도체 이을 미래 먹거리 찾아야…민생경제 개선·초격차 성장에 금융역량 집중\"",
+      "src": "아시아 경제"
     }
   ],
   "intraday": [
@@ -185,6 +180,11 @@
       "t": "15:13",
       "kospi": -0.71,
       "kosdaq": 0.15
+    },
+    {
+      "t": "15:16",
+      "kospi": -0.6,
+      "kosdaq": 0.22
     }
   ],
   "trails": {
@@ -204,6 +204,10 @@
       {
         "t": "15:13",
         "p": 1291.0
+      },
+      {
+        "t": "15:16",
+        "p": 1290.0
       }
     ]
   },
@@ -343,10 +347,10 @@
     },
     {
       "date": "2026-12-18",
-      "kospi": 5117.15,
-      "kospi_rate": -0.71,
-      "kosdaq": 744.59,
-      "kosdaq_rate": 0.15
+      "kospi": 5122.58,
+      "kospi_rate": -0.6,
+      "kosdaq": 745.1,
+      "kosdaq_rate": 0.22
     }
   ],
   "strong": {
@@ -356,49 +360,49 @@
       {
         "code": "329180",
         "name": "HD현대중공업",
-        "now": 274750.0,
-        "rate": 6.08,
-        "rel": 6.79,
-        "vol_ratio": 257,
+        "now": 275500.0,
+        "rate": 6.37,
+        "rel": 6.97,
+        "vol_ratio": 258,
         "low_rate": 0.58,
         "high_rate": 8.88,
-        "score": 9.51,
+        "score": 9.71,
         "hot": false
       },
       {
         "code": "012330",
         "name": "현대모비스",
-        "now": 412000.0,
-        "rate": 5.64,
-        "rel": 6.35,
-        "vol_ratio": 231,
+        "now": 412500.0,
+        "rate": 5.77,
+        "rel": 6.37,
+        "vol_ratio": 233,
         "low_rate": -0.9,
         "high_rate": 8.21,
-        "score": 8.77,
+        "score": 8.8,
         "hot": false
       },
       {
         "code": "000720",
         "name": "현대건설",
-        "now": 80700.0,
-        "rate": 5.22,
-        "rel": 5.93,
-        "vol_ratio": 192,
+        "now": 80900.0,
+        "rate": 5.48,
+        "rel": 6.08,
+        "vol_ratio": 194,
         "low_rate": 0.91,
         "high_rate": 6.78,
-        "score": 7.82,
+        "score": 7.99,
         "hot": false
       },
       {
         "code": "034020",
         "name": "두산에너빌리티",
-        "now": 51000.0,
-        "rate": 4.51,
-        "rel": 5.22,
-        "vol_ratio": 196,
+        "now": 50950.0,
+        "rate": 4.41,
+        "rel": 5.01,
+        "vol_ratio": 198,
         "low_rate": 1.23,
         "high_rate": 6.56,
-        "score": 7.16,
+        "score": 6.97,
         "hot": false
       },
       {
@@ -406,19 +410,19 @@
         "name": "두산",
         "now": 667000.0,
         "rate": 6.21,
-        "rel": 6.92,
-        "vol_ratio": 105,
+        "rel": 6.81,
+        "vol_ratio": 106,
         "low_rate": -0.8,
         "high_rate": 8.76,
-        "score": 7.06,
+        "score": 6.97,
         "hot": false
       }
     ]
   },
   "summary": [
-    "보합권 · 코스피 -0.71%, 코스닥 +0.15%",
-    "장중 고점 +1.6%에서 2.3%p 밀린 상태",
-    "코스피 907종목 중 상승 346 · 하락 522",
-    "수급: 외국인 -193억 · 기관 -1,241억 · 개인 +894억 → 기관 매도 주도"
+    "보합권 · 코스피 -0.60%, 코스닥 +0.22%",
+    "장중 고점 +1.6%에서 2.2%p 밀린 상태",
+    "코스피 907종목 중 상승 343 · 하락 525",
+    "수급: 외국인 -56억 · 기관 -1,370억 · 개인 +883억 → 기관 매도 주도"
   ]
 }
