@@ -944,6 +944,19 @@
       "estimated": false,
       "order_no": "0000030767",
       "style": "하락장 대응"
+    },
+    {
+      "code": "114800",
+      "name": "KODEX 인버스",
+      "date": "2026-12-18T09:55+09:00",
+      "side": "sell",
+      "qty": 469,
+      "price": 1261.0,
+      "pnl": -15477,
+      "reason": "기록 누락 복구",
+      "estimated": false,
+      "recovered": true,
+      "order_no": "0000014159"
     }
   ],
   "orders": {
@@ -2969,7 +2982,7 @@
     "015760": "2026-12-14"
   },
   "half_done": {},
-  "max_version": 129,
+  "max_version": 130,
   "maxrate": {},
   "news_exit": {},
   "auto_plan_at": "2026-12-18T14:28+09:00",
