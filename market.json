@@ -1,50 +1,50 @@
 {
-  "updated": "2026-12-18T14:17+09:00",
+  "updated": "2026-12-18T14:28+09:00",
   "date": "2026-12-18",
   "src": "real",
   "kospi": {
-    "now": 5160.37,
-    "chg": 6.71,
-    "rate": 0.13,
+    "now": 5152.7,
+    "chg": -0.96,
+    "rate": -0.02,
     "open": 5145.57,
     "high": 5236.44,
     "low": 5125.33,
     "low_rate": -0.55,
     "high_rate": 1.61,
-    "up": 429,
-    "down": 427,
-    "flat": 51,
+    "up": 426,
+    "down": 431,
+    "flat": 50,
     "limit_up": 0,
     "limit_down": 0,
-    "amount_eok": 93205,
+    "amount_eok": 95706,
     "prev_amount_eok": 137382,
     "year_high": 9385.59,
-    "from_year_high": 45.02
+    "from_year_high": 45.1
   },
   "kosdaq": {
-    "now": 750.14,
-    "chg": 6.68,
-    "rate": 0.9,
+    "now": 750.37,
+    "chg": 6.91,
+    "rate": 0.93,
     "open": 747.56,
     "high": 756.89,
     "low": 742.03,
     "low_rate": -0.19,
     "high_rate": 1.81,
-    "up": 968,
-    "down": 706,
-    "flat": 73,
+    "up": 979,
+    "down": 676,
+    "flat": 92,
     "limit_up": 5,
     "limit_down": 0,
-    "amount_eok": 63483,
+    "amount_eok": 65384,
     "prev_amount_eok": 75371,
     "year_high": 1229.42,
-    "from_year_high": 38.98
+    "from_year_high": 38.97
   },
   "flows": {
     "kospi": {
-      "foreign": -986,
-      "inst": -253,
-      "person": 700
+      "foreign": -1100,
+      "inst": -132,
+      "person": 692
     },
     "kosdaq": null
   },
@@ -52,9 +52,9 @@
     "001450": {
       "name": "현대해상",
       "held": false,
-      "now": 43800.0,
-      "chg": -700.0,
-      "rate": -1.57,
+      "now": 43850.0,
+      "chg": -650.0,
+      "rate": -1.46,
       "prev": 44500.0,
       "open": 44550.0,
       "high": 45100.0,
@@ -63,16 +63,16 @@
       "low_rate": -3.03,
       "w52_high": 54700.0,
       "w52_low": 26100.0,
-      "vol": 398289,
-      "vol_ratio": 27.02,
+      "vol": 409498,
+      "vol_ratio": 27.78,
       "sector": "보험"
     },
     "345290": {
       "name": "영광와이케이엠씨",
       "held": false,
-      "now": 9740.0,
-      "chg": 210.0,
-      "rate": 2.2,
+      "now": 9710.0,
+      "chg": 180.0,
+      "rate": 1.89,
       "prev": 9530.0,
       "open": 9640.0,
       "high": 10450.0,
@@ -81,26 +81,16 @@
       "low_rate": -0.94,
       "w52_high": 16500.0,
       "w52_low": 5780.0,
-      "vol": 5606968,
-      "vol_ratio": 64.46,
+      "vol": 5655170,
+      "vol_ratio": 65.02,
       "sector": "금속"
     }
   },
   "news": [
     {
-      "time": "14:14",
-      "title": "\"오전엔 5200 넘겼는데\"...기관 순매수에도 코스피 횡보세 [fn오후시황]",
-      "src": "파이낸셜"
-    },
-    {
-      "time": "14:14",
-      "title": "'반도체 공장 화재 막는다' 비금속 덕트 내화채움시스템 개발",
-      "src": "파이낸셜"
-    },
-    {
-      "time": "14:13",
-      "title": "물가지수 5년 만에 개편했더니… 집세 상승률 1.1→1.4%",
-      "src": "서울경제"
+      "time": "14:27",
+      "title": "코스피·두쫀쿠·AI 노래…올해 네이버 검색창 달궜다",
+      "src": "이데일리"
     }
   ],
   "intraday": [
@@ -183,6 +173,11 @@
       "t": "14:17",
       "kospi": 0.13,
       "kosdaq": 0.9
+    },
+    {
+      "t": "14:28",
+      "kospi": -0.02,
+      "kosdaq": 0.93
     }
   ],
   "trails": {
@@ -250,6 +245,10 @@
       {
         "t": "14:17",
         "p": 43800.0
+      },
+      {
+        "t": "14:28",
+        "p": 43850.0
       }
     ],
     "345290": [
@@ -296,6 +295,10 @@
       {
         "t": "14:17",
         "p": 9740.0
+      },
+      {
+        "t": "14:28",
+        "p": 9710.0
       }
     ]
   },
@@ -435,81 +438,81 @@
     },
     {
       "date": "2026-12-18",
-      "kospi": 5160.37,
-      "kospi_rate": 0.13,
-      "kosdaq": 750.14,
-      "kosdaq_rate": 0.9
+      "kospi": 5152.7,
+      "kospi_rate": -0.02,
+      "kosdaq": 750.37,
+      "kosdaq_rate": 0.93
     }
   ],
   "strong": {
     "checked": 106,
-    "beat": 55,
+    "beat": 62,
     "top": [
       {
         "code": "329180",
         "name": "HD현대중공업",
-        "now": 278000.0,
-        "rate": 7.34,
-        "rel": 7.21,
-        "vol_ratio": 214,
+        "now": 277500.0,
+        "rate": 7.14,
+        "rel": 7.16,
+        "vol_ratio": 222,
         "low_rate": 0.58,
         "high_rate": 8.88,
-        "score": 9.4,
+        "score": 9.46,
         "hot": false
       },
       {
         "code": "012330",
         "name": "현대모비스",
-        "now": 418000.0,
-        "rate": 7.18,
-        "rel": 7.05,
-        "vol_ratio": 207,
+        "now": 415500.0,
+        "rate": 6.54,
+        "rel": 6.56,
+        "vol_ratio": 211,
         "low_rate": -0.9,
         "high_rate": 8.21,
-        "score": 9.15,
+        "score": 8.71,
         "hot": false
       },
       {
         "code": "000720",
         "name": "현대건설",
-        "now": 81700.0,
-        "rate": 6.52,
-        "rel": 6.39,
-        "vol_ratio": 161,
+        "now": 81600.0,
+        "rate": 6.39,
+        "rel": 6.41,
+        "vol_ratio": 169,
         "low_rate": 0.91,
         "high_rate": 6.78,
-        "score": 7.77,
+        "score": 7.93,
         "hot": false
       },
       {
         "code": "000150",
         "name": "두산",
-        "now": 674000.0,
-        "rate": 7.32,
-        "rel": 7.19,
-        "vol_ratio": 92,
+        "now": 678000.0,
+        "rate": 7.96,
+        "rel": 7.98,
+        "vol_ratio": 94,
         "low_rate": -0.8,
         "high_rate": 8.76,
-        "score": 6.94,
+        "score": 7.79,
         "hot": false
       },
       {
         "code": "034020",
         "name": "두산에너빌리티",
-        "now": 51200.0,
-        "rate": 4.92,
-        "rel": 4.79,
-        "vol_ratio": 174,
+        "now": 51300.0,
+        "rate": 5.12,
+        "rel": 5.14,
+        "vol_ratio": 178,
         "low_rate": 1.23,
         "high_rate": 6.56,
-        "score": 6.38,
+        "score": 6.8,
         "hot": false
       }
     ]
   },
   "summary": [
-    "보합권 · 코스피 +0.13%, 코스닥 +0.90%",
-    "코스피 907종목 중 상승 429 · 하락 427",
-    "수급: 외국인 -986억 · 기관 -253억 · 개인 +700억 → 외국인 매도 주도"
+    "보합권 · 코스피 -0.02%, 코스닥 +0.93%",
+    "코스피 907종목 중 상승 426 · 하락 431",
+    "수급: 외국인 -1,100억 · 기관 -132억 · 개인 +692억 → 외국인 매도 주도"
   ]
 }
