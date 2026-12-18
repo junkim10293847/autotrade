@@ -1740,6 +1740,11 @@ def main():
             if "--check" in sys.argv:
                 # 기존 코드의 중복 잔고 조회를 제거: 한 번 조회한 결과를 그대로 사용
                 held = kis.holdings()
+                if now().strftime("%H:%M") >= "15:20" or now().weekday() >= 5:
+                    try:
+                        recover_missing_sells(kis, state)  # v130: 장 마감 뒤 점검 때도 누락 매도 복구
+                    except Exception as e:
+                        log(f"누락 매도 복구 확인 실패: {type(e).__name__}: {e}")
                 write_status(plan, state, held, kis)
                 log(f"API 연결 정상 ({'실전' if mode == 'real' else '모의'}) · 잔고 {len(held)}종목 확인 · 장외 주문 없음")
                 notify("자동매매 API 연결 정상", f"{'실전' if mode == 'real' else '모의'} 계좌 잔고 조회 성공 · 보유 {len(held)}종목")
