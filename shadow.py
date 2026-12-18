@@ -439,6 +439,58 @@ def rebound_exp(kis, d):
     bot.save(FILE, d)
 
 
+def newlist_exp(kis, d):
+    """실험F 새내기주 (12/18 존박 '다비오·엠비디 같은 주식 발굴' · 그림자 전용)
+    상장 30거래일 이내 종목 중 9:05~11:00에 오늘 +3~15%, 시가 위, 고점 대비 -3% 이내,
+    오늘 거래대금 100억 이상인 종목을 하루 3건까지 기록 (상장 첫날은 제외 — 시초가가 이미 2배 이상 뛰어 위험)"""
+    n = bot.now()
+    hm = n.strftime("%H:%M")
+    if n.weekday() >= 5 or not ("09:05" <= hm <= "11:00"):
+        return
+    import planner
+    today = n.date().isoformat()
+    have = {(e["code"], e["date"]) for e in d["open"]} | {(e["code"], e["date"]) for e in d["closed"][-300:]}
+    cnt = sum(1 for e in d["open"] + d["closed"][-300:] if e.get("date") == today and str(e.get("group", "")).startswith("실험F"))
+    if cnt >= 3:
+        return
+    t = n.isoformat(timespec="minutes")
+    pool = {}
+    for b in ("3", "1"):
+        try:
+            pool.update(planner.ranked(kis, 40, b))
+        except Exception as ex:
+            print("상위 조회 실패", ex)
+    for code, name in sorted(pool.items(), key=lambda x: -planner.RANK_RATE.get(x[0], 0)):
+        if cnt >= 3:
+            break
+        r = planner.RANK_RATE.get(code, 0)
+        if (code, today) in have or not (3 <= r <= 15):
+            continue
+        try:
+            closes = planner.daily(kis, code)
+        except Exception:
+            continue
+        time.sleep(0.1)
+        if not (3 <= len(closes) <= 30):
+            continue  # 상장 2~29거래일째만 (첫날·오래된 종목 제외)
+        td = planner.TODAY.get(code) or {}
+        v = planner.VALUES.get(code, [])
+        if not td.get("open") or not td.get("high") or not v:
+            continue
+        now = closes[0]
+        pb = (td["high"] - now) / td["high"] * 100
+        if now < td["open"] or pb > 3 or v[0] < 1e10:
+            continue
+        cnt += 1
+        d["open"].append({"code": code, "name": name, "entry": float(now), "at": t, "date": today,
+                          "group": "실험F:새내기주",
+                          "features": {"day": round(r, 1), "listed_days": len(closes), "pullback": round(pb, 1),
+                                       "value_today_eok": round(v[0] / 1e8)},
+                          "market": None})
+        print("실험 F", name, f"상장 {len(closes)}일째 · 오늘 {r:+.1f}%")
+    bot.save(FILE, d)
+
+
 def main():
     if not bot.market_open() and "--force" not in sys.argv:
         n = bot.now()
@@ -457,6 +509,8 @@ def main():
         premarket_exp(kis, d)
         d = load()
         rebound_exp(kis, d)
+        d = load()
+        newlist_exp(kis, d)
         d = load()
     except Exception as e:
         print("실험 B·C 기록 실패", e)
