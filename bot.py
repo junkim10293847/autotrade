@@ -322,6 +322,45 @@ class KIS:
         return rows
 
 
+def recover_missing_sells(kis, state, days=10):
+    """v130 버그 수정: 증권사 체결 내역에는 있는데 봇 기록(trades)에 없는 매도를 찾아 채운다.
+    (12/18 9:55 KODEX 인버스 손절 매도가 주문 기록 유실로 실현 손익에서 빠짐)
+    매입 단가는 같은 종목의 그 이전 매수 체결 평균으로 계산한다."""
+    start = (now() - timedelta(days=days)).strftime("%Y%m%d")
+    rows = kis.daily_fills(start_date=start)
+    known = {str(t.get("order_no")) for t in state.get("trades", []) if t.get("order_no")}
+    fills = []
+    for r in rows:
+        q = int(_num(r, "tot_ccld_qty", "TOT_CCLD_QTY"))
+        if q <= 0:
+            continue
+        price = _num(r, "avg_prvs", "AVG_PRVS") or (_num(r, "tot_ccld_amt", "TOT_CCLD_AMT") / q)
+        fills.append({"no": str(r.get("odno") or r.get("ODNO") or ""), "code": r.get("pdno") or r.get("PDNO"),
+                      "name": r.get("prdt_name") or r.get("PRDT_NAME") or "", "side": "sell" if str(r.get("sll_buy_dvsn_cd")) == "01" else "buy",
+                      "when": str(r.get("ord_dt", "")) + str(r.get("ord_tmd", "")), "qty": q, "price": float(price)})
+    fills.sort(key=lambda f: f["when"])
+    added = 0
+    for i, f in enumerate(fills):
+        if f["side"] != "sell" or not f["no"] or f["no"] in known:
+            continue
+        buys = [b for b in fills[:i] if b["side"] == "buy" and b["code"] == f["code"]]
+        if not buys:
+            continue  # 매입 단가를 알 수 없으면 채우지 않는다 (잘못된 손익 방지)
+        bq = sum(b["qty"] for b in buys[-3:])
+        cost = sum(b["qty"] * b["price"] for b in buys[-3:]) / bq
+        pnl = (f["price"] - cost) * f["qty"]
+        w = f["when"]
+        date = f"{w[0:4]}-{w[4:6]}-{w[6:8]}T{w[8:10] or '15'}:{w[10:12] or '30'}+09:00"
+        state.setdefault("trades", []).append({"code": f["code"], "name": f["name"], "date": date, "side": "sell",
+                                               "qty": f["qty"], "price": round(f["price"], 4), "pnl": round(pnl),
+                                               "reason": "기록 누락 복구", "estimated": False, "recovered": True,
+                                               "order_no": f["no"]})
+        known.add(f["no"])
+        added += 1
+        log(f"기록 누락 매도 복구 · {f['name']} {f['qty']}주 @ {won(f['price'])} · 실현손익 {won(pnl)}")
+    return added
+
+
 def sync_open_orders(kis, state, plan, held):
     """증권사에 실제로 걸려 있는 오늘 주문과 봇 기록을 맞춘다.
     - 기록에서 빠진 미체결 주문(동시 실행 등으로 유실)은 다시 기록 → 중복 주문·손절 막힘 방지
@@ -532,6 +571,12 @@ def run(plan, state, kis):
         reconcile_fills(kis, state)
     except Exception as e:
         log(f"체결내역 조회 지연 · 기존 주문 추적 유지: {type(e).__name__}: {e}")
+    if now().strftime("%H:%M") >= "15:20" and state.get("recover_day") != now().date().isoformat():
+        try:
+            recover_missing_sells(kis, state)
+            state["recover_day"] = now().date().isoformat()
+        except Exception as e:
+            log(f"누락 매도 복구 확인 실패: {type(e).__name__}: {e}")
     try:
         sync_open_orders(kis, state, plan, held)
     except Exception as e:
