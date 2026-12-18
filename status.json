@@ -3,9 +3,9 @@
   "mode": "demo",
   "manual_done": {},
   "api": {
-    "ok": true,
-    "message": "계좌 잔고 조회 정상",
-    "checked": "2026-12-18T10:14:21+09:00",
+    "ok": false,
+    "message": "RuntimeError: 조회 재시도 4회 실패: ConnectTimeout: HTTPSConnectionPool(host='openapivts.koreainvestment.com', port=29443): Max retries exceeded with url: /uapi/domestic-stock/v1/trading/inquire-balance?CANO=50221455&ACNT_PRDT_CD=01&AFHR_FLPR_YN=N&OFL_YN=&INQR_DVSN=02&UNPR_DVSN=01&FUND_STTL_ICLD_YN=N&FNCG_AMT_AUTO_RDPT_YN=N&PRCS_DVSN=00&CTX_AREA_FK100=&CTX_AREA_NK100= (Caused by ConnectTimeoutError(<HTTPSConnection(host='openapivts.koreainvestment.com', port=29443) at 0x7efced1be2a0>, 'Connection to openapivts.koreainvestment.com timed out. (connect timeout=20)'))",
+    "checked": "2026-12-18T10:20:25+09:00",
     "mode": "demo"
   },
   "positions": [
