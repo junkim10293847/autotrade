@@ -1755,6 +1755,34 @@
     "lock_floor": 0.5
    },
    "slippage_pct": 0.3
+  },
+  {
+   "id": "0000030767:418:1291",
+   "code": "114800",
+   "name": "KODEX 인버스",
+   "bought_at": "2026-12-18T14:35+09:00",
+   "sold_at": "2026-12-18T15:13+09:00",
+   "held_min": 38,
+   "buy_price": 1284.119,
+   "sell_price": 1291,
+   "qty": 418,
+   "pnl": 2876,
+   "rate": 0.54,
+   "max_rate": 0.61,
+   "reason": "청산 주말 전 인버스 정리 +0.5%",
+   "style": "hedge",
+   "why": "하락장 대응 · 지수 장중 고점 대비 -2.0%p 밀림 · 지수가 빠지면 오르는 ETF",
+   "features": null,
+   "rules": {
+    "stop_loss_pct": -2.5,
+    "half_at": 2,
+    "take_profit_pct": 3,
+    "trail_pct": 1,
+    "tp_mode": "trail",
+    "lock_at": 1.5,
+    "lock_floor": 0.3
+   },
+   "slippage_pct": null
   }
  ],
  "lessons": [
