@@ -1,50 +1,50 @@
 {
-  "updated": "2026-12-18T15:20+09:00",
+  "updated": "2026-12-18T15:52+09:00",
   "date": "2026-12-18",
   "src": "real",
   "kospi": {
-    "now": 5130.4,
-    "chg": -23.26,
-    "rate": -0.45,
+    "now": 5150.48,
+    "chg": -3.18,
+    "rate": -0.06,
     "open": 5145.57,
     "high": 5236.44,
     "low": 5113.76,
     "low_rate": -0.77,
     "high_rate": 1.61,
-    "up": 365,
-    "down": 500,
-    "flat": 42,
+    "up": 389,
+    "down": 468,
+    "flat": 50,
     "limit_up": 0,
     "limit_down": 0,
-    "amount_eok": 112989,
+    "amount_eok": 156345,
     "prev_amount_eok": 137382,
     "year_high": 9385.59,
-    "from_year_high": 45.34
+    "from_year_high": 45.12
   },
   "kosdaq": {
-    "now": 745.89,
-    "chg": 2.43,
-    "rate": 0.33,
+    "now": 746.92,
+    "chg": 3.46,
+    "rate": 0.47,
     "open": 747.56,
     "high": 756.89,
     "low": 742.03,
     "low_rate": -0.19,
     "high_rate": 1.81,
-    "up": 900,
-    "down": 748,
-    "flat": 99,
+    "up": 936,
+    "down": 716,
+    "flat": 95,
     "limit_up": 6,
     "limit_down": 0,
-    "amount_eok": 74595,
+    "amount_eok": 76865,
     "prev_amount_eok": 75371,
     "year_high": 1229.42,
-    "from_year_high": 39.33
+    "from_year_high": 39.25
   },
   "flows": {
     "kospi": {
-      "foreign": 302,
-      "inst": -1643,
-      "person": 795
+      "foreign": -467,
+      "inst": -835,
+      "person": 754
     },
     "kosdaq": null
   },
@@ -52,9 +52,9 @@
     "114800": {
       "name": "KODEX 인버스",
       "held": false,
-      "now": 1288.0,
-      "chg": 6.0,
-      "rate": 0.47,
+      "now": 1283.0,
+      "chg": 1.0,
+      "rate": 0.08,
       "prev": 1282.0,
       "open": 1284.0,
       "high": 1292.0,
@@ -63,16 +63,36 @@
       "low_rate": -1.87,
       "w52_high": 2635.0,
       "w52_low": 828.0,
-      "vol": 787926954,
-      "vol_ratio": 111.11,
+      "vol": 796797985,
+      "vol_ratio": 112.36,
       "sector": "ETF(실물복제/수익증권)"
     }
   },
   "news": [
     {
-      "time": "15:15",
-      "title": "이억원 \"반도체 이을 미래 먹거리 찾아야…민생경제 개선·초격차 성장에 금융역량 집중\"",
-      "src": "아시아 경제"
+      "time": "15:51",
+      "title": "마이크론發 악재에…'롤러코스터' 탄 코스피 약보합 마감",
+      "src": "한국경제신문"
+    },
+    {
+      "time": "15:49",
+      "title": "업종별 외국인, 기관 매매 현황(코스닥) 금액기준",
+      "src": "인포스탁"
+    },
+    {
+      "time": "15:49",
+      "title": "업종별 외국인, 기관 매매 현황(코스닥) 수량기준",
+      "src": "인포스탁"
+    },
+    {
+      "time": "15:49",
+      "title": "업종별 외국인, 기관 매매 현황(코스피) 수량기준",
+      "src": "인포스탁"
+    },
+    {
+      "time": "15:49",
+      "title": "업종별 외국인, 기관 매매 현황(코스피) 금액기준",
+      "src": "인포스탁"
     }
   ],
   "intraday": [
@@ -190,6 +210,11 @@
       "t": "15:20",
       "kospi": -0.45,
       "kosdaq": 0.33
+    },
+    {
+      "t": "15:52",
+      "kospi": -0.06,
+      "kosdaq": 0.47
     }
   ],
   "trails": {
@@ -217,6 +242,10 @@
       {
         "t": "15:20",
         "p": 1288.0
+      },
+      {
+        "t": "15:52",
+        "p": 1283.0
       }
     ]
   },
@@ -356,82 +385,81 @@
     },
     {
       "date": "2026-12-18",
-      "kospi": 5130.4,
-      "kospi_rate": -0.45,
-      "kosdaq": 745.89,
-      "kosdaq_rate": 0.33
+      "kospi": 5150.48,
+      "kospi_rate": -0.06,
+      "kosdaq": 746.92,
+      "kosdaq_rate": 0.47
     }
   ],
   "strong": {
     "checked": 106,
-    "beat": 62,
+    "beat": 55,
     "top": [
       {
         "code": "329180",
         "name": "HD현대중공업",
         "now": 275000.0,
         "rate": 6.18,
-        "rel": 6.63,
-        "vol_ratio": 260,
+        "rel": 6.24,
+        "vol_ratio": 299,
         "low_rate": 0.58,
         "high_rate": 8.88,
-        "score": 9.39,
+        "score": 9.4,
         "hot": false
       },
       {
         "code": "012330",
         "name": "현대모비스",
-        "now": 412500.0,
-        "rate": 5.77,
-        "rel": 6.22,
-        "vol_ratio": 235,
+        "now": 412000.0,
+        "rate": 5.64,
+        "rel": 5.7,
+        "vol_ratio": 263,
         "low_rate": -0.9,
         "high_rate": 8.21,
-        "score": 8.68,
+        "score": 8.49,
         "hot": false
       },
       {
         "code": "000720",
         "name": "현대건설",
-        "now": 80600.0,
-        "rate": 5.08,
-        "rel": 5.53,
-        "vol_ratio": 196,
+        "now": 80900.0,
+        "rate": 5.48,
+        "rel": 5.54,
+        "vol_ratio": 227,
         "low_rate": 0.91,
         "high_rate": 6.78,
-        "score": 7.47,
+        "score": 7.9,
         "hot": false
       },
       {
         "code": "000150",
         "name": "두산",
-        "now": 670000.0,
-        "rate": 6.69,
-        "rel": 7.14,
-        "vol_ratio": 106,
+        "now": 671000.0,
+        "rate": 6.85,
+        "rel": 6.91,
+        "vol_ratio": 116,
         "low_rate": -0.8,
         "high_rate": 8.76,
-        "score": 7.32,
+        "score": 7.35,
         "hot": false
       },
       {
         "code": "034020",
         "name": "두산에너빌리티",
-        "now": 50900.0,
-        "rate": 4.3,
-        "rel": 4.75,
-        "vol_ratio": 199,
+        "now": 50400.0,
+        "rate": 3.28,
+        "rel": 3.34,
+        "vol_ratio": 285,
         "low_rate": 1.23,
         "high_rate": 6.56,
-        "score": 6.74,
+        "score": 6.37,
         "hot": false
       }
     ]
   },
   "summary": [
-    "보합권 · 코스피 -0.45%, 코스닥 +0.33%",
-    "장중 고점 +1.6%에서 2.1%p 밀린 상태",
-    "코스피 907종목 중 상승 365 · 하락 500",
-    "수급: 외국인 +302억 · 기관 -1,643억 · 개인 +795억 → 기관 매도 주도"
+    "보합권 · 코스피 -0.06%, 코스닥 +0.47%",
+    "코스피 907종목 중 상승 389 · 하락 468",
+    "수급: 외국인 -467억 · 기관 -835억 · 개인 +754억 → 기관 매도 주도"
   ]
 }
