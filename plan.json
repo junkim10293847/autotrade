@@ -146,5 +146,8 @@
   "theme_min_day": 5,
   "rocket_test": true,
   "rocket_per_day": 2,
-  "rocket_until": "13:00"
+  "rocket_until": "13:00",
+  "theme_fresh_days": 1,
+  "fade_max_idx": 0.5,
+  "rocket_max_day": 15
 }

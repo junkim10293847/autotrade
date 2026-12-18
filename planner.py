@@ -284,7 +284,8 @@ def sector_heat(kis, pool):
         day = hist.setdefault(today, {})
         for sec, h in HOT.items():
             day[sec] = max(day.get(sec, 0), h["avg"])
-        past = sorted(d for d in hist if d < today)[-3:]
+        fresh = int((bot.load(bot.PLAN, {}) or {}).get("theme_fresh_days", 1))  # v131: 3 → 1거래일 (12/18 존박 '여러 테마주 모의로 사보기')
+        past = sorted(d for d in hist if d < today)[-fresh:] if fresh > 0 else []
         for sec in list(HOT):
             seen = [d for d in past if sec in hist[d]]
             if seen:
@@ -534,7 +535,8 @@ def make(plan, state, kis):
             if crash:
                 print(f"지수 급락일(코스피200 {today_idx:+.1f}%) 또는 오늘 손실 한도 → 인버스 외 새 종목 안 삼")
                 return None
-            if ic and fading(INDEX_PROXY, ic[0]):
+            # v131: 지수가 아직 +0.5% 이상이면 장중 고점에서 조금 밀려도 '시장 밀림'으로 보지 않는다 (12/17 +2.2% 날 하루 종일 매수 중단)
+            if ic and fading(INDEX_PROXY, ic[0]) and today_idx < float(plan.get("fade_max_idx", 0.5)):
                 t = TODAY.get(INDEX_PROXY, {})
                 drop = (t.get("high", ic[0]) - ic[0]) / ic[1] * 100 if len(ic) > 1 else 0  # 장중 고점에서 밀린 폭(%p)
                 if plan.get("use_inverse", True) and drop >= 1.5 and today_idx <= 0.5:
@@ -797,7 +799,7 @@ def rocket_pick(plan, state, kis, busy, minfo):
     cands = []
     for code, name in pool.items():
         r = RANK_RATE.get(code, 0)
-        if code in busy or not (8 <= r <= 25):
+        if code in busy or not (8 <= r <= float(plan.get("rocket_max_day", 15))):  # v131: +15% 넘으면 안 삼 (그림자 +15%↑ 8건 평균 -2.7%)
             continue
         try:
             closes = daily(kis, code)
