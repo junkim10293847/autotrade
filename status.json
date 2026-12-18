@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-18T15:52+09:00",
+  "updated": "2026-12-18T15:56+09:00",
   "mode": "demo",
   "manual_done": {},
   "api": {
     "ok": true,
     "message": "계좌 잔고 조회 정상",
-    "checked": "2026-12-18T15:52:29+09:00",
+    "checked": "2026-12-18T15:56:53+09:00",
     "mode": "demo"
   },
   "positions": [],
@@ -22,6 +22,17 @@
     "remaining": 1833963
   },
   "history": [
+    {
+      "code": "114800",
+      "name": "KODEX 인버스",
+      "sell_date": "2026-12-18",
+      "buy_date": null,
+      "days": null,
+      "qty": 469,
+      "price": 1261.0,
+      "pnl": -15477,
+      "reason": "기록 누락 복구"
+    },
     {
       "code": "114800",
       "name": "KODEX 인버스",
@@ -230,17 +241,6 @@
       "price": 287500.0,
       "pnl": 5000,
       "reason": "테마 꺾임 +1.6% (관련주 평균 최고 +9.4% → +1.3%)"
-    },
-    {
-      "code": "003670",
-      "name": "포스코퓨처엠",
-      "sell_date": "2026-12-09",
-      "buy_date": "2026-12-08",
-      "days": 1,
-      "qty": 2,
-      "price": 183900.0,
-      "pnl": 1300,
-      "reason": "테마 꺾임 +0.2% (관련주 평균 최고 +10.8% → -1.2%)"
     }
   ],
   "watch": {
@@ -288,10 +288,10 @@
         "win_rate": 50
       },
       "하락장 대응": {
-        "trades": 4,
+        "trades": 5,
         "wins": 3,
-        "pnl": 13958,
-        "win_rate": 75
+        "pnl": -1519,
+        "win_rate": 60
       },
       "차선 모멘텀": {
         "trades": 2,
@@ -348,11 +348,11 @@
         "win_rate": 0
       }
     },
-    "trades": 48,
+    "trades": 49,
     "wins": 26,
-    "win_rate": 54.2,
-    "realized_year": 55863,
-    "realized_total": 55863,
+    "win_rate": 53.1,
+    "realized_year": 40386,
+    "realized_total": 40386,
     "estimated_legacy_count": 0
   },
   "orders": [
