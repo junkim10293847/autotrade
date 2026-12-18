@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T16:01+09:00",
+  "updated": "2026-12-18T19:22+09:00",
   "date": "2026-12-18",
   "src": "real",
   "kospi": {
@@ -42,8 +42,8 @@
   },
   "flows": {
     "kospi": {
-      "foreign": -467,
-      "inst": -835,
+      "foreign": -1029,
+      "inst": -273,
       "person": 754
     },
     "kosdaq": null
@@ -230,6 +230,11 @@
       "t": "16:01",
       "kospi": -0.06,
       "kosdaq": 0.47
+    },
+    {
+      "t": "19:22",
+      "kospi": -0.06,
+      "kosdaq": 0.47
     }
   ],
   "trails": {
@@ -268,6 +273,10 @@
       },
       {
         "t": "16:01",
+        "p": 1283.0
+      },
+      {
+        "t": "19:22",
         "p": 1283.0
       }
     ]
@@ -416,30 +425,30 @@
   ],
   "strong": {
     "checked": 106,
-    "beat": 58,
+    "beat": 65,
     "top": [
       {
         "code": "329180",
         "name": "HD현대중공업",
-        "now": 275500.0,
-        "rate": 6.37,
-        "rel": 6.43,
-        "vol_ratio": 299,
+        "now": 278500.0,
+        "rate": 7.53,
+        "rel": 7.59,
+        "vol_ratio": 303,
         "low_rate": 0.58,
         "high_rate": 8.88,
-        "score": 9.59,
+        "score": 10.79,
         "hot": false
       },
       {
         "code": "012330",
         "name": "현대모비스",
-        "now": 413000.0,
-        "rate": 5.9,
-        "rel": 5.96,
-        "vol_ratio": 263,
+        "now": 415000.0,
+        "rate": 6.41,
+        "rel": 6.47,
+        "vol_ratio": 265,
         "low_rate": -0.9,
         "high_rate": 8.21,
-        "score": 8.75,
+        "score": 9.28,
         "hot": false
       },
       {
@@ -448,34 +457,34 @@
         "now": 81100.0,
         "rate": 5.74,
         "rel": 5.8,
-        "vol_ratio": 227,
+        "vol_ratio": 231,
         "low_rate": 0.91,
         "high_rate": 6.78,
-        "score": 8.16,
-        "hot": false
-      },
-      {
-        "code": "000150",
-        "name": "두산",
-        "now": 671000.0,
-        "rate": 6.85,
-        "rel": 6.91,
-        "vol_ratio": 116,
-        "low_rate": -0.8,
-        "high_rate": 8.76,
-        "score": 7.35,
+        "score": 8.21,
         "hot": false
       },
       {
         "code": "034020",
         "name": "두산에너빌리티",
-        "now": 50800.0,
-        "rate": 4.1,
-        "rel": 4.16,
-        "vol_ratio": 285,
+        "now": 51000.0,
+        "rate": 4.51,
+        "rel": 4.57,
+        "vol_ratio": 291,
         "low_rate": 1.23,
         "high_rate": 6.56,
-        "score": 7.19,
+        "score": 7.65,
+        "hot": false
+      },
+      {
+        "code": "042660",
+        "name": "한화오션",
+        "now": 54200.0,
+        "rate": 5.04,
+        "rel": 5.1,
+        "vol_ratio": 235,
+        "low_rate": 0.0,
+        "high_rate": 5.62,
+        "score": 7.57,
         "hot": false
       }
     ]
@@ -483,6 +492,6 @@
   "summary": [
     "보합권 · 코스피 -0.06%, 코스닥 +0.47%",
     "코스피 907종목 중 상승 389 · 하락 468",
-    "수급: 외국인 -467억 · 기관 -835억 · 개인 +754억 → 기관 매도 주도"
+    "수급: 외국인 -1,029억 · 기관 -273억 · 개인 +754억 → 외국인 매도 주도"
   ]
 }
