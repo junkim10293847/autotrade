@@ -1645,6 +1645,61 @@
    },
    "rules": null,
    "slippage_pct": 0.11
+  },
+  {
+   "id": "0000024890:30:10307",
+   "code": "345290",
+   "name": "영광와이케이엠씨",
+   "bought_at": "2026-12-18T10:08+09:00",
+   "sold_at": "2026-12-18T12:48+09:00",
+   "held_min": 160,
+   "buy_price": 9940.0,
+   "sell_price": 10307,
+   "qty": 30,
+   "pnl": 11000,
+   "rate": 3.69,
+   "max_rate": 4.02,
+   "reason": "절반 익절 +4.0%",
+   "style": "attack",
+   "why": "모멘텀 · 오늘 +4.0%, 거래 속도 평소의 8.0배, 고가 근처",
+   "features": {
+    "tier": "mom",
+    "score": 19.937040923399763,
+    "day": 4.0,
+    "vr": 8.0,
+    "dd": 0.0,
+    "above60": 31.6,
+    "rebreak": false,
+    "loose": false,
+    "value_avg20_eok": 164,
+    "market": {
+     "vs20": 1.7,
+     "wk5": 3.2,
+     "m20": 6.8,
+     "ma20_over_60": false
+    },
+    "signal_price": 9910.0,
+    "sector": "금속",
+    "peers": [
+     "004890",
+     "017960"
+    ],
+    "peer_avg": 6.2,
+    "us": null,
+    "us_label": null,
+    "w52_pos": 60,
+    "picked_at": "2026-12-18T10:07+09:00"
+   },
+   "rules": {
+    "stop_loss_pct": -4,
+    "take_profit_pct": 4.5,
+    "trail_pct": 1.5,
+    "tp_mode": "trail",
+    "half_at": 3,
+    "lock_at": 2.5,
+    "lock_floor": 0.5
+   },
+   "slippage_pct": 0.3
   }
  ],
  "lessons": [
