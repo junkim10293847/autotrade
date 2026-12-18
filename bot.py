@@ -1742,7 +1742,8 @@ def main():
                 held = kis.holdings()
                 if now().strftime("%H:%M") >= "15:20" or now().weekday() >= 5:
                     try:
-                        recover_missing_sells(kis, state)  # v130: 장 마감 뒤 점검 때도 누락 매도 복구
+                        if recover_missing_sells(kis, state):  # v130: 장 마감 뒤 점검 때도 누락 매도 복구
+                            save(STATE, state)
                     except Exception as e:
                         log(f"누락 매도 복구 확인 실패: {type(e).__name__}: {e}")
                 write_status(plan, state, held, kis)
