@@ -1,0 +1,27 @@
+name: 학습 데이터 Firebase 저장
+
+# 매매·실험·탐색 기록을 Firestore 에 쌓는다 (FIREBASE_SA 가 없으면 건너뜀)
+on:
+  schedule:
+    - cron: "48 6 * * 1-5"   # 평일 15:48 (한국)
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests firebase-admin
+      - name: Firestore 에 저장
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
+        run: python firestore_sync.py
