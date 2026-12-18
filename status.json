@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-18T15:16+09:00",
+  "updated": "2026-12-18T15:20+09:00",
   "mode": "demo",
   "manual_done": {},
   "api": {
     "ok": true,
     "message": "계좌 잔고 조회 정상",
-    "checked": "2026-12-18T15:16:26+09:00",
+    "checked": "2026-12-18T15:20:30+09:00",
     "mode": "demo"
   },
   "positions": [],
