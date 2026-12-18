@@ -229,5 +229,7 @@
   "crash_idx_pct": -2,
   "day_stop_pct": -2,
   "theme_min_day": 5,
-  "rocket_test": true
+  "rocket_test": true,
+  "rocket_per_day": 2,
+  "rocket_until": "13:00"
 }

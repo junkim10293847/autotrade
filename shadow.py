@@ -60,7 +60,7 @@ def add(cands, rejected, minfo):
         per[reason] = per.get(reason, 0) + 1
         new.append({"code": code, "name": name, "entry": float(price), "at": t, "date": today,
                     "group": "탈락:" + reason, "features": None, "market": None})
-    room = MAX_OPEN - sum(1 for e in d["open"] if not str(e.get("group", "")).startswith("실험"))
+    room = MAX_OPEN - sum(1 for e in d["open"] if not str(e.get("group", "")).startswith(("실험", "탐색")))
     d["open"] += new[:max(0, room)]
     bot.save(FILE, d)
     print("그림자 매매 추가", len(new[:max(0, room)]), "· 열린 기록", len(d["open"]))
@@ -176,7 +176,7 @@ def summarize(closed):
     s["by_theme"] = {b: _stat([x for x in xs if x is not None]) for b, xs in g.items()}
     # 실험 B·C: 같은 종목을 여러 매도 규칙으로 (테마는 E_테마보유가 본 규칙)
     s["experiments"] = {}
-    for gname in sorted({e["group"] for e in closed if str(e["group"]).startswith("실험")}):  # B·C·D
+    for gname in sorted({e["group"] for e in closed if str(e["group"]).startswith(("실험", "탐색"))}):  # B~F·탐색
         es = [e for e in closed if e["group"] == gname]
         s["experiments"][gname] = {k: _stat([e["sim"][k]["result"] for e in es if "result" in e["sim"].get(k, {})])
                                    for k in ("A_현재", "D_추적만", "E_테마보유")}
@@ -491,6 +491,70 @@ def newlist_exp(kis, d):
     bot.save(FILE, d)
 
 
+def explore_exp(kis, d):
+    """탐색 표본 (12/18 존박 '끊임없이 다양한 종목 시도해 경험 쌓기' · 그림자 전용)
+    9:05~14:30 매 실행마다 거래대금·급증 상위 종목 중 아직 기록 안 한 업종의 종목 1개를 골라 기록 (하루 최대 15건).
+    오늘 상승률·거래 속도·고점 대비 위치·시각·업종을 남겨, 어떤 조건의 종목이 이후 올랐는지 데이터를 빨리 쌓는다."""
+    n = bot.now()
+    hm = n.strftime("%H:%M")
+    if n.weekday() >= 5 or not ("09:05" <= hm <= "14:30"):
+        return
+    import planner
+    today = n.date().isoformat()
+    todays = [e for e in d["open"] + d["closed"][-500:] if e.get("date") == today and str(e.get("group", "")).startswith("탐색")]
+    if len(todays) >= 15:
+        return
+    used = {(e.get("features") or {}).get("sector") for e in todays}
+    have = {(e["code"], e["date"]) for e in d["open"]} | {(e["code"], e["date"]) for e in d["closed"][-500:]}
+    pool = {}
+    for b in ("3", "1"):
+        try:
+            pool.update(planner.ranked(kis, 40, b))
+        except Exception:
+            pass
+    import random
+    items = list(pool.items())
+    random.shuffle(items)
+    frac = min(1.0, max(0.1, ((n.hour - 9) * 60 + n.minute) / 390))
+    for code, name in items[:12]:
+        if (code, today) in have:
+            continue
+        r = planner.RANK_RATE.get(code, 0)
+        if not (-5 <= r <= 25):
+            continue
+        sector = ""
+        try:
+            x = kis.get_read(f"{kis.base}/uapi/domestic-stock/v1/quotations/inquire-price", timeout=10,
+                             headers=kis._h("FHKST01010100"), params={"FID_COND_MRKT_DIV_CODE": "J", "FID_INPUT_ISCD": code})
+            sector = (x.json().get("output") or {}).get("bstp_kor_isnm") or ""
+        except Exception:
+            continue
+        time.sleep(0.1)
+        if sector in used:
+            continue
+        try:
+            closes = planner.daily(kis, code)
+        except Exception:
+            continue
+        td = planner.TODAY.get(code) or {}
+        v = planner.VALUES.get(code, [])
+        if len(closes) < 2 or not td.get("high") or not td.get("open") or not v:
+            continue
+        now = closes[0]
+        avgv = sum(v[1:21]) / max(1, len(v[1:21]))
+        d["open"].append({"code": code, "name": name, "entry": float(now), "at": n.isoformat(timespec="minutes"), "date": today,
+                          "group": "탐색",
+                          "features": {"day": round(r, 1), "sector": sector, "hour": n.hour,
+                                       "vr": round(v[0] / (avgv * frac), 1) if avgv else None,
+                                       "pullback": round((td["high"] - now) / td["high"] * 100, 1),
+                                       "above_open": now >= td["open"], "listed_days": len(closes),
+                                       "value_avg20_eok": round(avgv / 1e8)},
+                          "market": None})
+        print("탐색", name, sector, f"{r:+.1f}%")
+        break
+    bot.save(FILE, d)
+
+
 def main():
     if not bot.market_open() and "--force" not in sys.argv:
         n = bot.now()
@@ -511,6 +575,8 @@ def main():
         rebound_exp(kis, d)
         d = load()
         newlist_exp(kis, d)
+        d = load()
+        explore_exp(kis, d)
         d = load()
     except Exception as e:
         print("실험 B·C 기록 실패", e)

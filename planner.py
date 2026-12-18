@@ -779,7 +779,12 @@ def rocket_pick(plan, state, kis, busy, minfo):
     n = bot.now()
     hm = n.strftime("%H:%M")
     today = n.date().isoformat()
-    if not plan.get("rocket_test") or n.weekday() >= 5 or not ("09:05" <= hm <= "10:30") or state.get("rocket_day") == today:
+    # v128 (12/18 존박 '다양한 종목 시도해서 경험 쌓기'): 하루 2종목까지, 9:05~13:00, 같은 업종은 한 번만
+    rk = state.get("rocket") or {}
+    if rk.get("day") != today:
+        rk = {"day": today, "n": 0, "sectors": []}
+    if not plan.get("rocket_test") or n.weekday() >= 5 or not ("09:05" <= hm <= plan.get("rocket_until", "13:00")) \
+            or rk["n"] >= int(plan.get("rocket_per_day", 2)):
         return None
     pool = {}
     for blng in ("3", "1"):
@@ -828,9 +833,13 @@ def rocket_pick(plan, state, kis, busy, minfo):
             sector = (r_.json().get("output") or {}).get("bstp_kor_isnm") or ""
         except Exception:
             pass
+        if sector and sector in rk["sectors"]:
+            continue  # 같은 업종 급등주는 하루 한 번만 (다양하게 시도)
         cap = float(plan.get("max_total_krw", 2000000))
         budget = int((cap / 3) // 10000 * 10000)
-        state["rocket_day"] = today
+        rk["n"] += 1
+        rk["sectors"].append(sector)
+        state["rocket"] = rk
         bot.save(bot.STATE, state)
         bot.log(f"급등주 시험 · {c['name']} 오늘 {c['day']:+.1f}%, 거래 속도 {c['vr']}배, 고점 대비 -{c['pb']}%")
         return {
