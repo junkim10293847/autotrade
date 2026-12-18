@@ -1600,3 +1600,11 @@
 - 2026-12-18 10:18 KST · API/매매 오류: RuntimeError: 조회 재시도 4회 실패: ConnectTimeout: HTTPSConnectionPool(host='openapivts.koreainvestment.com', port=29443): Max retries exceeded with url: /uapi/domestic-stock/v1/trading/inquire-balance?CANO=****&ACNT_PRDT_CD=****&AFHR_FLPR_YN=N&OFL_YN=&INQR_DVSN=02&UNPR_DVSN=01&FUND_STTL_ICLD_YN=N&FNCG_AMT_AUTO_RDPT_YN=N&PRCS_DVSN=00&CTX_AREA_FK100=&CTX_AREA_NK100= (Caused by ConnectTimeoutError(<HTTPSConnection(host='openapivts.koreainvestment.com', port=29443) at 0x7f3d0dabe570>, 'Connection to openapivts.koreainvestment.com timed out. (connect timeout=20)'))
 - 2026-12-18 10:20 KST · API/매매 오류: RuntimeError: 조회 재시도 4회 실패: ConnectTimeout: HTTPSConnectionPool(host='openapivts.koreainvestment.com', port=29443): Max retries exceeded with url: /uapi/domestic-stock/v1/trading/inquire-balance?CANO=****&ACNT_PRDT_CD=****&AFHR_FLPR_YN=N&OFL_YN=&INQR_DVSN=02&UNPR_DVSN=01&FUND_STTL_ICLD_YN=N&FNCG_AMT_AUTO_RDPT_YN=N&PRCS_DVSN=00&CTX_AREA_FK100=&CTX_AREA_NK100= (Caused by ConnectTimeoutError(<HTTPSConnection(host='openapivts.koreainvestment.com', port=29443) at 0x7efced1be2a0>, 'Connection to openapivts.koreainvestment.com timed out. (connect timeout=20)'))
 - 2026-12-18 10:25 KST · 시황 지수 조회 실패 · real kospi: RuntimeError: 조회 재시도 4회 실패: ConnectTimeout: HTTPSConnectionPool(host='openapi.koreainvestment.com', port=9443): Max retries exceeded with url: /uapi/domestic-stock/v1/quotations/inquire-index-price?FID_COND_MRKT_DIV_CODE=U&FID_INPUT_ISCD=0001 (Caused by ConnectTimeoutError(
+- 2026-12-18 11:56 KST · **매도** 현대해상 13주 시장가 (횡보 정리 1거래일 -1.5%) → 접수
+- 2026-12-18 11:56 KST · 현대해상 주문번호 0000022930 저장 · 체결 확인 대기
+- 2026-12-18 11:56 KST · 자동 운용 · 투자 가능액 1,234,837원 → 새 추천 요청
+- 2026-12-18 11:56 KST · 자동 운용 · 놀고 있는 돈 투자 가능액 1,234,837원 → 새 매수 계획 자동 작성
+- 2026-12-18 11:59 KST · 지금은 조건에 맞는 움직이는 종목이 없어 현금으로 쉼 · 30분 뒤 다시 확인
+- 2026-12-18 12:00 KST · 실제 매도 체결 현대해상 13주 @ 43,635원 · 실현손익 -9,950원
+- 2026-12-18 12:02 KST · 현대해상 정리로 투자 가능액 1,234,837원 → 새 매수 계획 자동 작성
+- 2026-12-18 12:06 KST · API/매매 오류: TimeoutExpired: Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', 'planner.py', '--auto']' timed out after 239.99997674499997 seconds
