@@ -4,30 +4,37 @@
   "take_profit_pct": 5,
   "stop_loss_pct": -5,
   "hold_days": 10,
-  "max_total_krw": 1831087,
+  "max_total_krw": 1818486,
   "review_every": "2주",
   "stocks": [
     {
-      "code": "114800",
-      "name": "KODEX 인버스",
-      "budget_krw": 540000,
-      "max_buy_price": 1291,
-      "style": "hedge",
-      "why": "하락장 대응 · 지수 장중 고점 대비 -2.0%p 밀림 · 지수가 빠지면 오르는 ETF",
-      "rules": {
-        "stop_loss_pct": -2.5,
-        "half_at": 2,
-        "take_profit_pct": 3,
-        "trail_pct": 1,
-        "tp_mode": "trail",
-        "lock_at": 1.5,
-        "lock_floor": 0.3
-      },
+      "code": "136540",
+      "name": "윈스테크넷",
+      "budget_krw": 600000,
+      "max_buy_price": 28450,
+      "style": "attack",
+      "why": "오늘 가장 가파르게 오르는 종목 · +11.9%, 거래 속도 8.6배",
       "reasons": [
-        "하락장 대응: 지수 장중 고점 대비 -2.0%p 밀림. 지수가 빠지는 장에서는 개별 종목을 사도 같이 빠지기 쉬워, 코스피200과 반대로 움직이는 ETF로 하락에서 수익을 노립니다.",
-        "레버리지 없는 1배 상품이고, 한도의 절반만 씁니다. 손절 -2.5%, +2%에서 절반 익절, +1.5%를 찍으면 +0.3% 아래로는 내주지 않습니다.",
-        "주의: 지수가 반등하면 손실이 나므로 빠르게 손절합니다."
-      ]
+        "존박 요청으로 시험하는 급등주 매수 (모의 전용, 하루 1종목).",
+        "고점 근처·시가 위에서 거래가 평소의 5배 이상 몰리는 중.",
+        "매도는 작게 팔지 않고 추적, 손절 -4%."
+      ],
+      "features": {
+        "tier": "mom",
+        "rocket": true,
+        "day": 11.9,
+        "vr": 8.6,
+        "pullback": 0.0,
+        "theme": "IT 서비스",
+        "market": {
+          "vs20": 0.6,
+          "wk5": 1.4,
+          "m20": 9.5,
+          "ma20_over_60": false
+        },
+        "signal_price": 28150.0,
+        "picked_at": "2026-12-21T09:16+09:00"
+      }
     }
   ],
   "monitor_all_holdings": true,
@@ -36,7 +43,7 @@
     "sell_codes": [],
     "mode": "keep"
   },
-  "confirmed_at": "2026-12-18T05:34:42.002482Z",
+  "confirmed_at": "2026-12-21T00:17:12.346605Z",
   "trial": {
     "start": "2026-11-05",
     "days": 28
