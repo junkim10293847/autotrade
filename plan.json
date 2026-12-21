@@ -262,9 +262,9 @@
   "day_stop_pct": -2,
   "theme_min_day": 5,
   "rocket_test": true,
-  "rocket_per_day": 2,
+  "rocket_per_day": 1,
   "rocket_until": "13:00",
   "theme_fresh_days": 1,
   "fade_max_idx": 0.5,
-  "rocket_max_day": 15
+  "rocket_max_day": 12
 }
