@@ -1685,3 +1685,9 @@
 - 2026-12-21 10:57 KST · API/매매 오류: RuntimeError: 조회 재시도 4회 실패: ConnectTimeout: HTTPSConnectionPool(host='openapivts.koreainvestment.com', port=29443): Max retries exceeded with url: /uapi/domestic-stock/v1/trading/inquire-balance?CANO=****&ACNT_PRDT_CD=****&AFHR_FLPR_YN=N&OFL_YN=&INQR_DVSN=02&UNPR_DVSN=01&FUND_STTL_ICLD_YN=N&FNCG_AMT_AUTO_RDPT_YN=N&PRCS_DVSN=00&CTX_AREA_FK100=&CTX_AREA_NK100= (Caused by ConnectTimeoutError(<HTTPSConnection(host='openapivts.koreainvestment.com', port=29443) at 0x7f1edebb6e40>, 'Connection to openapivts.koreainvestment.com timed out. (connect timeout=20)'))
 - 2026-12-21 10:59 KST · API/매매 오류: RuntimeError: 조회 재시도 4회 실패: ConnectTimeout: HTTPSConnectionPool(host='openapivts.koreainvestment.com', port=29443): Max retries exceeded with url: /uapi/domestic-stock/v1/trading/inquire-balance?CANO=****&ACNT_PRDT_CD=****&AFHR_FLPR_YN=N&OFL_YN=&INQR_DVSN=02&UNPR_DVSN=01&FUND_STTL_ICLD_YN=N&FNCG_AMT_AUTO_RDPT_YN=N&PRCS_DVSN=00&CTX_AREA_FK100=&CTX_AREA_NK100= (Caused by ConnectTimeoutError(<HTTPSConnection(host='openapivts.koreainvestment.com', port=29443) at 0x7f6a2c942a20>, 'Connection to openapivts.koreainvestment.com timed out. (connect timeout=20)'))
 - 2026-12-21 11:03 KST · 시황 지수 조회 실패 · real kospi: RuntimeError: 조회 재시도 4회 실패: ConnectTimeout: HTTPSConnectionPool(host='openapi.koreainvestment.com', port=9443): Max retries exceeded with url: /uapi/domestic-stock/v1/quotations/inquire-index-price?FID_COND_MRKT_DIV_CODE=U&FID_INPUT_ISCD=0001 (Caused by ConnectTimeoutError(
+- 2026-12-21 13:48 KST · **매도** 윈스테크넷 20주 시장가 (손절 -6.0%) → 접수
+- 2026-12-21 13:48 KST · 윈스테크넷 주문번호 0000026004 저장 · 체결 확인 대기
+- 2026-12-21 13:49 KST · 윈스테크넷 오늘 이미 증권사에 매수 주문이 있음 · 중복 매수 방지로 건너뜀 (같은 날 반복 기록 생략)
+- 2026-12-21 13:50 KST · 실제 매도 체결 윈스테크넷 20주 @ 26,950원 · 실현손익 -33,600원
+- 2026-12-21 13:52 KST · 윈스테크넷 정리로 투자 가능액 714,786원 → 새 매수 계획 자동 작성
+- 2026-12-21 13:53 KST · 지금은 조건에 맞는 움직이는 종목이 없어 현금으로 쉼 · 30분 뒤 다시 확인
