@@ -1,50 +1,50 @@
 {
-  "updated": "2026-12-22T11:40+09:00",
+  "updated": "2026-12-22T11:53+09:00",
   "date": "2026-12-22",
   "src": "real",
   "kospi": {
-    "now": 5206.31,
-    "chg": -84.03,
-    "rate": -1.59,
+    "now": 5197.04,
+    "chg": -93.3,
+    "rate": -1.76,
     "open": 5261.63,
     "high": 5289.79,
     "low": 5179.83,
     "low_rate": -2.09,
     "high_rate": -0.01,
-    "up": 414,
-    "down": 434,
-    "flat": 59,
+    "up": 403,
+    "down": 446,
+    "flat": 58,
     "limit_up": 0,
     "limit_down": 0,
-    "amount_eok": 58991,
+    "amount_eok": 60811,
     "prev_amount_eok": 156082,
     "year_high": 9385.59,
-    "from_year_high": 44.53
+    "from_year_high": 44.63
   },
   "kosdaq": {
-    "now": 748.66,
-    "chg": -10.53,
-    "rate": -1.39,
+    "now": 748.01,
+    "chg": -11.18,
+    "rate": -1.47,
     "open": 759.56,
     "high": 759.99,
     "low": 746.09,
     "low_rate": -1.73,
     "high_rate": 0.11,
-    "up": 607,
-    "down": 1058,
-    "flat": 82,
-    "limit_up": 2,
+    "up": 605,
+    "down": 1064,
+    "flat": 78,
+    "limit_up": 3,
     "limit_down": 0,
-    "amount_eok": 43293,
+    "amount_eok": 44338,
     "prev_amount_eok": 92264,
     "year_high": 1229.42,
-    "from_year_high": 39.1
+    "from_year_high": 39.16
   },
   "flows": {
     "kospi": {
-      "foreign": -1980,
-      "inst": 642,
-      "person": 1088
+      "foreign": -2079,
+      "inst": 707,
+      "person": 1122
     },
     "kosdaq": null
   },
@@ -52,9 +52,9 @@
     "114800": {
       "name": "KODEX 인버스",
       "held": true,
-      "now": 1270.0,
-      "chg": 26.0,
-      "rate": 2.09,
+      "now": 1272.0,
+      "chg": 28.0,
+      "rate": 2.25,
       "prev": 1244.0,
       "open": 1254.0,
       "high": 1277.0,
@@ -63,16 +63,16 @@
       "low_rate": 0.0,
       "w52_high": 2555.0,
       "w52_low": 828.0,
-      "vol": 319944854,
-      "vol_ratio": 46.61,
+      "vol": 329020988,
+      "vol_ratio": 47.93,
       "sector": "ETF(실물복제/수익증권)"
     },
     "066570": {
       "name": "LG전자",
       "held": false,
-      "now": 168100.0,
-      "chg": -500.0,
-      "rate": -0.3,
+      "now": 167800.0,
+      "chg": -800.0,
+      "rate": -0.47,
       "prev": 168600.0,
       "open": 167500.0,
       "high": 171000.0,
@@ -81,20 +81,25 @@
       "low_rate": -1.25,
       "w52_high": 438000.0,
       "w52_low": 86600.0,
-      "vol": 281122,
-      "vol_ratio": 21.78,
+      "vol": 286756,
+      "vol_ratio": 22.21,
       "sector": "전기·전자"
     }
   },
   "news": [
     {
-      "time": "11:39",
-      "title": "트럼프 압박·세액공제 종료·수출통제…韓 반도체, 美투자 ‘삼중고’",
-      "src": "헤럴드경제"
+      "time": "11:50",
+      "title": "전일대비 거래량 증가 종목(코스닥)",
+      "src": "인포스탁"
     },
     {
-      "time": "11:36",
-      "title": "동부건설, 1903억 반도체 테스트 공장 준공…첨단산업시설 경쟁력 강화",
+      "time": "11:50",
+      "title": "전일대비 거래량 증가 종목(코스피)",
+      "src": "인포스탁"
+    },
+    {
+      "time": "11:45",
+      "title": "美 반도체 규제에 신중한 亞 증시…일단 보합세[Asia오전]",
       "src": "머니투데이"
     }
   ],
@@ -163,6 +168,11 @@
       "t": "11:40",
       "kospi": -1.59,
       "kosdaq": -1.39
+    },
+    {
+      "t": "11:53",
+      "kospi": -1.76,
+      "kosdaq": -1.47
     }
   ],
   "trails": {
@@ -218,6 +228,10 @@
       {
         "t": "11:40",
         "p": 168100.0
+      },
+      {
+        "t": "11:53",
+        "p": 167800.0
       }
     ],
     "114800": [
@@ -264,6 +278,10 @@
       {
         "t": "11:40",
         "p": 1270.0
+      },
+      {
+        "t": "11:53",
+        "p": 1272.0
       }
     ]
   },
@@ -403,81 +421,81 @@
     },
     {
       "date": "2026-12-22",
-      "kospi": 5206.31,
-      "kospi_rate": -1.59,
-      "kosdaq": 748.66,
-      "kosdaq_rate": -1.39
+      "kospi": 5197.04,
+      "kospi_rate": -1.76,
+      "kosdaq": 748.01,
+      "kosdaq_rate": -1.47
     }
   ],
   "strong": {
     "checked": 106,
-    "beat": 89,
+    "beat": 90,
     "top": [
       {
         "code": "047810",
         "name": "한국항공우주",
         "now": 107300.0,
         "rate": 7.73,
-        "rel": 9.32,
-        "vol_ratio": 204,
+        "rel": 9.49,
+        "vol_ratio": 208,
         "low_rate": 1.31,
         "high_rate": 10.54,
-        "score": 11.38,
+        "score": 11.6,
         "hot": false
       },
       {
         "code": "011170",
         "name": "롯데케미칼",
-        "now": 55600.0,
-        "rate": 6.51,
-        "rel": 8.1,
-        "vol_ratio": 161,
+        "now": 55700.0,
+        "rate": 6.7,
+        "rel": 8.46,
+        "vol_ratio": 169,
         "low_rate": -0.77,
         "high_rate": 7.47,
-        "score": 9.47,
+        "score": 9.97,
         "hot": false
       },
       {
         "code": "004990",
         "name": "롯데지주",
-        "now": 26800.0,
-        "rate": 6.77,
-        "rel": 8.36,
-        "vol_ratio": 124,
+        "now": 26950.0,
+        "rate": 7.37,
+        "rel": 9.13,
+        "vol_ratio": 132,
         "low_rate": -1.0,
-        "high_rate": 7.17,
-        "score": 8.99,
+        "high_rate": 7.77,
+        "score": 9.92,
+        "hot": false
+      },
+      {
+        "code": "079550",
+        "name": "LIG넥스원",
+        "now": 441500.0,
+        "rate": 5.5,
+        "rel": 7.26,
+        "vol_ratio": 93,
+        "low_rate": 2.39,
+        "high_rate": 11.59,
+        "score": 7.05,
         "hot": false
       },
       {
         "code": "000880",
         "name": "한화",
-        "now": 96700.0,
-        "rate": 5.57,
-        "rel": 7.16,
-        "vol_ratio": 77,
+        "now": 96800.0,
+        "rate": 5.68,
+        "rel": 7.44,
+        "vol_ratio": 80,
         "low_rate": 0.11,
         "high_rate": 7.75,
-        "score": 6.41,
-        "hot": false
-      },
-      {
-        "code": "352820",
-        "name": "하이브",
-        "now": 177000.0,
-        "rate": 4.06,
-        "rel": 5.65,
-        "vol_ratio": 115,
-        "low_rate": 0.18,
-        "high_rate": 5.0,
-        "score": 6.04,
+        "score": 6.79,
         "hot": false
       }
     ]
   },
   "summary": [
-    "약세 · 코스피 -1.59%, 코스닥 -1.39%",
-    "코스피 907종목 중 상승 414 · 하락 434",
-    "수급: 외국인 -1,980억 · 기관 +642억 · 개인 +1,088억 → 외국인 매도 주도"
+    "약세 · 코스피 -1.76%, 코스닥 -1.47%",
+    "코스피 907종목 중 상승 403 · 하락 446",
+    "수급: 외국인 -2,079억 · 기관 +707억 · 개인 +1,122억 → 외국인 매도 주도"
   ]
 }
