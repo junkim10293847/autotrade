@@ -1,50 +1,50 @@
 {
-  "updated": "2026-12-22T13:48+09:00",
+  "updated": "2026-12-22T13:59+09:00",
   "date": "2026-12-22",
   "src": "real",
   "kospi": {
-    "now": 5176.1,
-    "chg": -114.24,
-    "rate": -2.16,
+    "now": 5182.16,
+    "chg": -108.18,
+    "rate": -2.04,
     "open": 5261.63,
     "high": 5289.79,
     "low": 5154.63,
     "low_rate": -2.57,
     "high_rate": -0.01,
-    "up": 416,
-    "down": 439,
-    "flat": 52,
+    "up": 441,
+    "down": 415,
+    "flat": 51,
     "limit_up": 0,
     "limit_down": 0,
-    "amount_eok": 81549,
+    "amount_eok": 83670,
     "prev_amount_eok": 156082,
     "year_high": 9385.59,
-    "from_year_high": 44.85
+    "from_year_high": 44.79
   },
   "kosdaq": {
-    "now": 745.12,
-    "chg": -14.07,
-    "rate": -1.85,
+    "now": 746.18,
+    "chg": -13.01,
+    "rate": -1.71,
     "open": 759.56,
     "high": 759.99,
     "low": 742.63,
     "low_rate": -2.18,
     "high_rate": 0.11,
-    "up": 535,
-    "down": 1143,
-    "flat": 70,
-    "limit_up": 3,
+    "up": 557,
+    "down": 1116,
+    "flat": 75,
+    "limit_up": 4,
     "limit_down": 0,
-    "amount_eok": 56809,
+    "amount_eok": 57874,
     "prev_amount_eok": 92264,
     "year_high": 1229.42,
-    "from_year_high": 39.39
+    "from_year_high": 39.31
   },
   "flows": {
     "kospi": {
-      "foreign": -1865,
-      "inst": 307,
-      "person": 1303
+      "foreign": -1946,
+      "inst": 375,
+      "person": 1316
     },
     "kosdaq": null
   },
@@ -52,9 +52,9 @@
     "114800": {
       "name": "KODEX 인버스",
       "held": true,
-      "now": 1276.0,
-      "chg": 32.0,
-      "rate": 2.57,
+      "now": 1275.0,
+      "chg": 31.0,
+      "rate": 2.49,
       "prev": 1244.0,
       "open": 1254.0,
       "high": 1283.0,
@@ -63,16 +63,16 @@
       "low_rate": 0.0,
       "w52_high": 2555.0,
       "w52_low": 828.0,
-      "vol": 431353477,
-      "vol_ratio": 62.83,
+      "vol": 443683640,
+      "vol_ratio": 64.63,
       "sector": "ETF(실물복제/수익증권)"
     },
     "066570": {
       "name": "LG전자",
       "held": false,
-      "now": 167800.0,
-      "chg": -800.0,
-      "rate": -0.47,
+      "now": 168300.0,
+      "chg": -300.0,
+      "rate": -0.18,
       "prev": 168600.0,
       "open": 167500.0,
       "high": 171000.0,
@@ -81,21 +81,16 @@
       "low_rate": -1.42,
       "w52_high": 438000.0,
       "w52_low": 86600.0,
-      "vol": 379617,
-      "vol_ratio": 29.41,
+      "vol": 389028,
+      "vol_ratio": 30.14,
       "sector": "전기·전자"
     }
   },
   "news": [
     {
-      "time": "13:46",
-      "title": "외국인 2000만명 왔지만 덜 썼다",
-      "src": "매일경제"
-    },
-    {
-      "time": "13:45",
-      "title": "美 대중 반도체 통제 강화…삼전·SK하닉 주가 동반 하락",
-      "src": "매일경제"
+      "time": "13:57",
+      "title": "[2026 증시 결산] ①최고·최대 기록 쏟아졌지만… 증시 체력은 ‘뒷걸음질’",
+      "src": "조선경제i"
     }
   ],
   "intraday": [
@@ -218,6 +213,11 @@
       "t": "13:48",
       "kospi": -2.16,
       "kosdaq": -1.85
+    },
+    {
+      "t": "13:59",
+      "kospi": -2.04,
+      "kosdaq": -1.71
     }
   ],
   "trails": {
@@ -317,6 +317,10 @@
       {
         "t": "13:48",
         "p": 167800.0
+      },
+      {
+        "t": "13:59",
+        "p": 168300.0
       }
     ],
     "114800": [
@@ -407,6 +411,10 @@
       {
         "t": "13:48",
         "p": 1276.0
+      },
+      {
+        "t": "13:59",
+        "p": 1275.0
       }
     ]
   },
@@ -546,10 +554,10 @@
     },
     {
       "date": "2026-12-22",
-      "kospi": 5176.1,
-      "kospi_rate": -2.16,
-      "kosdaq": 745.12,
-      "kosdaq_rate": -1.85
+      "kospi": 5182.16,
+      "kospi_rate": -2.04,
+      "kosdaq": 746.18,
+      "kosdaq_rate": -1.71
     }
   ],
   "strong": {
@@ -561,66 +569,66 @@
         "name": "롯데케미칼",
         "now": 56800.0,
         "rate": 8.81,
-        "rel": 10.97,
-        "vol_ratio": 285,
+        "rel": 10.85,
+        "vol_ratio": 294,
         "low_rate": -0.77,
         "high_rate": 9.2,
-        "score": 13.99,
-        "hot": false
-      },
-      {
-        "code": "004990",
-        "name": "롯데지주",
-        "now": 27000.0,
-        "rate": 7.57,
-        "rel": 9.73,
-        "vol_ratio": 184,
-        "low_rate": -1.0,
-        "high_rate": 7.77,
-        "score": 11.48,
+        "score": 13.96,
         "hot": false
       },
       {
         "code": "047810",
         "name": "한국항공우주",
-        "now": 106100.0,
-        "rate": 6.53,
-        "rel": 8.69,
-        "vol_ratio": 254,
+        "now": 106400.0,
+        "rate": 6.83,
+        "rel": 8.87,
+        "vol_ratio": 257,
         "low_rate": 1.31,
         "high_rate": 10.54,
-        "score": 11.38,
+        "score": 11.6,
+        "hot": false
+      },
+      {
+        "code": "004990",
+        "name": "롯데지주",
+        "now": 26900.0,
+        "rate": 7.17,
+        "rel": 9.21,
+        "vol_ratio": 188,
+        "low_rate": -1.0,
+        "high_rate": 7.77,
+        "score": 11.03,
         "hot": false
       },
       {
         "code": "000880",
         "name": "한화",
-        "now": 98000.0,
-        "rate": 6.99,
-        "rel": 9.15,
-        "vol_ratio": 113,
+        "now": 97500.0,
+        "rate": 6.44,
+        "rel": 8.48,
+        "vol_ratio": 116,
         "low_rate": 0.11,
         "high_rate": 7.75,
-        "score": 9.49,
+        "score": 8.92,
         "hot": false
       },
       {
         "code": "352820",
         "name": "하이브",
-        "now": 176700.0,
-        "rate": 3.88,
-        "rel": 6.04,
-        "vol_ratio": 152,
+        "now": 176800.0,
+        "rate": 3.94,
+        "rel": 5.98,
+        "vol_ratio": 154,
         "low_rate": 0.18,
         "high_rate": 5.0,
-        "score": 7.24,
+        "score": 7.23,
         "hot": false
       }
     ]
   },
   "summary": [
-    "약세 · 코스피 -2.16%, 코스닥 -1.85%",
-    "코스피 907종목 중 상승 416 · 하락 439",
-    "수급: 외국인 -1,865억 · 기관 +307억 · 개인 +1,303억 → 외국인 매도 주도"
+    "약세 · 코스피 -2.04%, 코스닥 -1.71%",
+    "코스피 907종목 중 상승 441 · 하락 415",
+    "수급: 외국인 -1,946억 · 기관 +375억 · 개인 +1,316억 → 외국인 매도 주도"
   ]
 }
