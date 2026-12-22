@@ -1818,6 +1818,64 @@
    },
    "rules": null,
    "slippage_pct": 1.71
+  },
+  {
+   "id": "0000005044:7:78900",
+   "code": "437730",
+   "name": "삼현",
+   "bought_at": "2026-12-21T09:39+09:00",
+   "sold_at": "2026-12-22T09:04+09:00",
+   "held_min": 1405,
+   "buy_price": 82500.0,
+   "sell_price": 78900,
+   "qty": 7,
+   "pnl": -25200,
+   "rate": -4.36,
+   "max_rate": -0.12,
+   "reason": "손절 -5.1%",
+   "style": "attack",
+   "why": "모멘텀 · 오늘 +2.1%, 거래 속도 평소의 1.8배, 고가 근처",
+   "features": {
+    "tier": "mom",
+    "score": 3.7145527903104187,
+    "day": 2.1,
+    "vr": 1.8,
+    "dd": -3.6,
+    "above60": 53.3,
+    "rebreak": false,
+    "loose": false,
+    "value_avg20_eok": 955,
+    "market": {
+     "vs20": 0.7,
+     "wk5": 1.5,
+     "m20": 9.6,
+     "ma20_over_60": false
+    },
+    "signal_price": 82800.0,
+    "sector": "운송장비·부품",
+    "peers": [
+     "012330",
+     "005380",
+     "000270",
+     "125490",
+     "010690"
+    ],
+    "peer_avg": 6.1,
+    "us": null,
+    "us_label": null,
+    "w52_pos": 90,
+    "picked_at": "2026-12-21T09:38+09:00"
+   },
+   "rules": {
+    "stop_loss_pct": -4,
+    "take_profit_pct": 4.5,
+    "trail_pct": 1.5,
+    "tp_mode": "trail",
+    "half_at": 3,
+    "lock_at": 2.5,
+    "lock_floor": 0.5
+   },
+   "slippage_pct": -0.36
   }
  ],
  "lessons": [
