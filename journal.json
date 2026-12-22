@@ -1876,6 +1876,41 @@
     "lock_floor": 0.5
    },
    "slippage_pct": -0.36
+  },
+  {
+   "id": "0000019083:3:168600",
+   "code": "066570",
+   "name": "LG전자",
+   "bought_at": "2026-12-21T09:33+09:00",
+   "sold_at": "2026-12-22T11:03+09:00",
+   "held_min": 1530,
+   "buy_price": 175400.0,
+   "sell_price": 168600,
+   "qty": 3,
+   "pnl": -20400,
+   "rate": -3.88,
+   "max_rate": 0.06,
+   "reason": "횡보 정리 1거래일 -3.8%",
+   "style": "attack",
+   "why": "오늘 가장 가파르게 오르는 종목 · +8.7%, 거래 속도 7.3배",
+   "features": {
+    "tier": "mom",
+    "rocket": true,
+    "day": 8.7,
+    "vr": 7.3,
+    "pullback": 2.1,
+    "theme": "전기·전자",
+    "market": {
+     "vs20": 0.7,
+     "wk5": 1.6,
+     "m20": 9.7,
+     "ma20_over_60": false
+    },
+    "signal_price": 175700.0,
+    "picked_at": "2026-12-21T09:31+09:00"
+   },
+   "rules": null,
+   "slippage_pct": -0.17
   }
  ],
  "lessons": [
