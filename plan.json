@@ -37,6 +37,35 @@
         "signal_price": 52800.0,
         "picked_at": "2026-12-23T09:17+09:00"
       }
+    },
+    {
+      "code": "083650",
+      "name": "비에이치아이",
+      "budget_krw": 570000,
+      "max_buy_price": 49300,
+      "style": "attack",
+      "why": "오늘 가장 가파르게 오르는 종목 · +9.9%, 거래 속도 13.2배",
+      "reasons": [
+        "존박 요청으로 시험하는 급등주 매수 (모의 전용, 하루 1종목).",
+        "고점 근처·시가 위에서 거래가 평소의 5배 이상 몰리는 중.",
+        "매도는 작게 팔지 않고 추적, 손절 -4%."
+      ],
+      "features": {
+        "tier": "mom",
+        "rocket": true,
+        "day": 9.9,
+        "vr": 13.2,
+        "pullback": 0.0,
+        "theme": "기계·장비",
+        "market": {
+          "vs20": 1.9,
+          "wk5": 5.3,
+          "m20": 12.7,
+          "ma20_over_60": false
+        },
+        "signal_price": 48800.0,
+        "picked_at": "2026-12-23T09:31+09:00"
+      }
     }
   ],
   "monitor_all_holdings": true,
@@ -45,7 +74,7 @@
     "sell_codes": [],
     "mode": "keep"
   },
-  "confirmed_at": "2026-12-23T00:18:14.491639Z",
+  "confirmed_at": "2026-12-23T00:32:24.772203Z",
   "trial": {
     "start": "2026-11-05",
     "days": 28

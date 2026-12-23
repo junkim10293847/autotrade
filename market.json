@@ -1,50 +1,50 @@
 {
-  "updated": "2026-12-23T09:25+09:00",
+  "updated": "2026-12-23T09:39+09:00",
   "date": "2026-12-23",
   "src": "real",
   "kospi": {
-    "now": 5272.67,
-    "chg": 99.26,
-    "rate": 1.92,
+    "now": 5308.88,
+    "chg": 135.47,
+    "rate": 2.62,
     "open": 5200.64,
-    "high": 5281.99,
+    "high": 5312.77,
     "low": 5198.95,
     "low_rate": 0.49,
-    "high_rate": 2.1,
-    "up": 636,
-    "down": 202,
-    "flat": 48,
+    "high_rate": 2.69,
+    "up": 656,
+    "down": 187,
+    "flat": 55,
     "limit_up": 1,
     "limit_down": 0,
-    "amount_eok": 20399,
+    "amount_eok": 29072,
     "prev_amount_eok": 120163,
     "year_high": 9385.59,
-    "from_year_high": 43.82
+    "from_year_high": 43.44
   },
   "kosdaq": {
-    "now": 744.69,
-    "chg": 0.42,
-    "rate": 0.06,
+    "now": 746.15,
+    "chg": 1.88,
+    "rate": 0.25,
     "open": 745.65,
-    "high": 745.65,
+    "high": 747.13,
     "low": 740.23,
     "low_rate": -0.54,
-    "high_rate": 0.19,
-    "up": 812,
-    "down": 804,
-    "flat": 116,
+    "high_rate": 0.38,
+    "up": 907,
+    "down": 706,
+    "flat": 125,
     "limit_up": 2,
     "limit_down": 0,
-    "amount_eok": 14924,
+    "amount_eok": 19314,
     "prev_amount_eok": 75535,
     "year_high": 1229.42,
-    "from_year_high": 39.43
+    "from_year_high": 39.31
   },
   "flows": {
     "kospi": {
-      "foreign": 547,
-      "inst": -637,
-      "person": 87
+      "foreign": 706,
+      "inst": -947,
+      "person": 229
     },
     "kosdaq": null
   },
@@ -57,42 +57,55 @@
       "rate": 8.22,
       "prev": 49250.0,
       "open": 51800.0,
-      "high": 53400.0,
+      "high": 53600.0,
       "low": 51000.0,
-      "high_rate": 8.43,
+      "high_rate": 8.83,
       "low_rate": 3.55,
       "w52_high": 91200.0,
       "w52_low": 44700.0,
-      "vol": 282356,
-      "vol_ratio": 76.14,
+      "vol": 415584,
+      "vol_ratio": 112.06,
       "sector": "유통"
+    },
+    "083650": {
+      "name": "비에이치아이",
+      "held": true,
+      "now": 49750.0,
+      "chg": 5350.0,
+      "rate": 12.05,
+      "prev": 44400.0,
+      "open": 44400.0,
+      "high": 49900.0,
+      "low": 44300.0,
+      "high_rate": 12.39,
+      "low_rate": -0.23,
+      "w52_high": 114200.0,
+      "w52_low": 31800.0,
+      "vol": 417296,
+      "vol_ratio": 58.14,
+      "sector": "기계·장비"
     }
   },
   "news": [
     {
-      "time": "09:24",
-      "title": "[외환] 코스피 상승세 속 보합권…1,330원 후반대 유지",
+      "time": "09:38",
+      "title": "MUFG \"연준, 중립적 수준보다 더 긴축적…경제에 역풍\"",
       "src": "연합뉴스"
     },
     {
-      "time": "09:23",
-      "title": "日 증시, 美 반도체주 급락에 하락 개장",
-      "src": "연합뉴스"
+      "time": "09:36",
+      "title": "증시 변동성에 대기자금 몰렸다…한화운용 머니마켓 ETF 순자산 1조 돌파",
+      "src": "파이낸셜"
     },
     {
-      "time": "09:22",
-      "title": "★ 코스닥 외국인 매매 종목",
-      "src": "한국투자증권"
+      "time": "09:36",
+      "title": "KT인베스트먼트, '역대 최대' 800억 펀드 결성…AI 반도체·피지컬AI 투자",
+      "src": "이데일리"
     },
     {
-      "time": "09:21",
-      "title": "★ 거래소 외국인 매매 종목",
-      "src": "한국투자증권"
-    },
-    {
-      "time": "09:21",
-      "title": "[개장시황] 코스피, 美 반도체주 급락에도 2% 반등…외인·기관 '사자'",
-      "src": "뉴스핌"
+      "time": "09:35",
+      "title": "외국계 순매수,도 상위종목(코스닥) 금액기준",
+      "src": "인포스탁"
     }
   ],
   "intraday": [
@@ -105,6 +118,11 @@
       "t": "09:25",
       "kospi": 1.92,
       "kosdaq": 0.06
+    },
+    {
+      "t": "09:40",
+      "kospi": 2.62,
+      "kosdaq": 0.25
     }
   ],
   "trails": {
@@ -112,6 +130,16 @@
       {
         "t": "09:25",
         "p": 53300.0
+      },
+      {
+        "t": "09:40",
+        "p": 53300.0
+      }
+    ],
+    "083650": [
+      {
+        "t": "09:40",
+        "p": 49750.0
       }
     ]
   },
@@ -251,81 +279,82 @@
     },
     {
       "date": "2026-12-23",
-      "kospi": 5272.67,
-      "kospi_rate": 1.92,
-      "kosdaq": 744.69,
-      "kosdaq_rate": 0.06
+      "kospi": 5308.88,
+      "kospi_rate": 2.62,
+      "kosdaq": 746.15,
+      "kosdaq_rate": 0.25
     }
   ],
   "strong": {
     "checked": 106,
-    "beat": 29,
+    "beat": 24,
     "top": [
       {
-        "code": "010130",
-        "name": "고려아연",
-        "now": 1079000.0,
-        "rate": 10.1,
-        "rel": 8.18,
-        "vol_ratio": 83,
-        "low_rate": 6.33,
-        "high_rate": 11.53,
-        "score": 7.64,
+        "code": "034020",
+        "name": "두산에너빌리티",
+        "now": 57400.0,
+        "rate": 10.6,
+        "rel": 7.98,
+        "vol_ratio": 103,
+        "low_rate": -0.58,
+        "high_rate": 11.18,
+        "score": 8.06,
         "hot": true
       },
       {
         "code": "047050",
         "name": "포스코인터내셔널",
-        "now": 53300.0,
-        "rate": 8.22,
-        "rel": 6.3,
-        "vol_ratio": 79,
+        "now": 53100.0,
+        "rate": 7.82,
+        "rel": 5.2,
+        "vol_ratio": 113,
         "low_rate": 3.55,
-        "high_rate": 8.63,
-        "score": 5.63,
-        "hot": false
-      },
-      {
-        "code": "006260",
-        "name": "LS",
-        "now": 236500.0,
-        "rate": 6.29,
-        "rel": 4.37,
-        "vol_ratio": 60,
-        "low_rate": 2.02,
-        "high_rate": 7.64,
-        "score": 2.89,
-        "hot": false
-      },
-      {
-        "code": "034020",
-        "name": "두산에너빌리티",
-        "now": 55200.0,
-        "rate": 6.36,
-        "rel": 4.44,
-        "vol_ratio": 48,
-        "low_rate": -0.58,
-        "high_rate": 6.55,
-        "score": 2.3,
+        "high_rate": 8.83,
+        "score": 5.56,
         "hot": false
       },
       {
         "code": "000720",
         "name": "현대건설",
-        "now": 88500.0,
-        "rate": 5.11,
-        "rel": 3.19,
-        "vol_ratio": 35,
+        "now": 91800.0,
+        "rate": 9.03,
+        "rel": 6.41,
+        "vol_ratio": 73,
         "low_rate": -0.36,
-        "high_rate": 6.53,
-        "score": 0.2,
+        "high_rate": 9.03,
+        "score": 5.52,
+        "hot": false
+      },
+      {
+        "code": "010130",
+        "name": "고려아연",
+        "now": 1051000.0,
+        "rate": 7.24,
+        "rel": 4.62,
+        "vol_ratio": 106,
+        "low_rate": 6.33,
+        "high_rate": 11.53,
+        "score": 4.79,
+        "hot": false
+      },
+      {
+        "code": "006260",
+        "name": "LS",
+        "now": 235500.0,
+        "rate": 5.84,
+        "rel": 3.22,
+        "vol_ratio": 70,
+        "low_rate": 2.02,
+        "high_rate": 7.64,
+        "score": 2.21,
         "hot": false
       }
     ]
   },
   "summary": [
-    "강세 · 코스피 +1.92%, 코스닥 +0.06%",
-    "코스피 886종목 중 상승 636 · 하락 202 (상한가 1)",
-    "수급: 외국인 +547억 · 기관 -637억 · 개인 +87억 → 기관 매도 주도"
+    "강세 · 코스피 +2.62%, 코스닥 +0.25%",
+    "장중 저점 +0.5%에서 2.1%p 회복한 상태",
+    "코스피 898종목 중 상승 656 · 하락 187 (상한가 1)",
+    "수급: 외국인 +706억 · 기관 -947억 · 개인 +229억 → 기관 매도 주도"
   ]
 }
