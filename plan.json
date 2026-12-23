@@ -4,59 +4,39 @@
   "take_profit_pct": 5,
   "stop_loss_pct": -5,
   "hold_days": 10,
-  "max_total_krw": 1759686,
+  "max_total_krw": 1738358,
   "review_every": "2주",
   "stocks": [
     {
-      "code": "066570",
-      "name": "LG전자",
-      "budget_krw": 600000,
-      "max_buy_price": 177500,
+      "code": "047050",
+      "name": "포스코인터내셔널",
+      "budget_krw": 570000,
+      "max_buy_price": 53400,
       "style": "attack",
-      "why": "오늘 가장 가파르게 오르는 종목 · +8.7%, 거래 속도 7.3배",
+      "why": "테마 유통 동반 급등 · 2등주 조기 진입 · 오늘 +7.1%, 고점 근처",
       "reasons": [
-        "존박 요청으로 시험하는 급등주 매수 (모의 전용, 하루 1종목).",
-        "고점 근처·시가 위에서 거래가 평소의 5배 이상 몰리는 중.",
-        "매도는 작게 팔지 않고 추적, 손절 -4%."
+        "유통 업종이 함께 오르는 중(관련주 평균 +8.9%). 대장주 추격 대신 아직 덜 오른 종목을 일찍 삽니다.",
+        "고점 대비 3% 안쪽, 시가 위에서 버티는 중이고 20일 평균 거래대금 100억 이상입니다.",
+        "매도는 테마 보유 모드: 관련주 흐름이 꺾이면 정리, 손절 -4%."
       ],
       "features": {
         "tier": "mom",
-        "rocket": true,
-        "day": 8.7,
-        "vr": 7.3,
-        "pullback": 2.1,
-        "theme": "전기·전자",
+        "day": 7.1,
+        "vr": 4.2,
+        "theme": "유통",
+        "early": true,
+        "pullback": 0.9,
+        "theme_avg": 8.9,
+        "value_avg20_eok": 286,
         "market": {
-          "vs20": 0.7,
-          "wk5": 1.6,
-          "m20": 9.7,
+          "vs20": 1.1,
+          "wk5": 4.5,
+          "m20": 11.8,
           "ma20_over_60": false
         },
-        "signal_price": 175700.0,
-        "picked_at": "2026-12-21T09:31+09:00"
+        "signal_price": 52800.0,
+        "picked_at": "2026-12-23T09:17+09:00"
       }
-    },
-    {
-      "code": "114800",
-      "name": "KODEX 인버스",
-      "budget_krw": 870000,
-      "max_buy_price": 1269,
-      "style": "hedge",
-      "why": "하락장 대응 · 오늘 지수 -1.3% 밀림 · 지수가 빠지면 오르는 ETF",
-      "rules": {
-        "stop_loss_pct": -2.5,
-        "half_at": 2,
-        "take_profit_pct": 3,
-        "trail_pct": 1,
-        "tp_mode": "trail",
-        "lock_at": 1.5,
-        "lock_floor": 0.3
-      },
-      "reasons": [
-        "하락장 대응: 오늘 지수 -1.3% 밀림. 지수가 빠지는 장에서는 개별 종목을 사도 같이 빠지기 쉬워, 코스피200과 반대로 움직이는 ETF로 하락에서 수익을 노립니다.",
-        "레버리지 없는 1배 상품이고, 한도의 절반만 씁니다. 손절 -2.5%, +2%에서 절반 익절, +1.5%를 찍으면 +0.3% 아래로는 내주지 않습니다.",
-        "주의: 지수가 반등하면 손실이 나므로 빠르게 손절합니다."
-      ]
     }
   ],
   "monitor_all_holdings": true,
@@ -65,7 +45,7 @@
     "sell_codes": [],
     "mode": "keep"
   },
-  "confirmed_at": "2026-12-22T00:31:44.736593Z",
+  "confirmed_at": "2026-12-23T00:18:14.491639Z",
   "trial": {
     "start": "2026-11-05",
     "days": 28

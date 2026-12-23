@@ -1,101 +1,98 @@
 {
-  "updated": "2026-12-23T09:08+09:00",
+  "updated": "2026-12-23T09:25+09:00",
   "date": "2026-12-23",
   "src": "real",
   "kospi": {
-    "now": 5274.55,
-    "chg": 101.14,
-    "rate": 1.95,
+    "now": 5272.67,
+    "chg": 99.26,
+    "rate": 1.92,
     "open": 5200.64,
     "high": 5281.99,
     "low": 5198.95,
     "low_rate": 0.49,
     "high_rate": 2.1,
-    "up": 584,
-    "down": 212,
-    "flat": 70,
+    "up": 636,
+    "down": 202,
+    "flat": 48,
     "limit_up": 1,
     "limit_down": 0,
-    "amount_eok": 10316,
+    "amount_eok": 20399,
     "prev_amount_eok": 120163,
     "year_high": 9385.59,
-    "from_year_high": 43.8
+    "from_year_high": 43.82
   },
   "kosdaq": {
-    "now": 743.3,
-    "chg": -0.97,
-    "rate": -0.13,
+    "now": 744.69,
+    "chg": 0.42,
+    "rate": 0.06,
     "open": 745.65,
     "high": 745.65,
-    "low": 741.71,
-    "low_rate": -0.34,
+    "low": 740.23,
+    "low_rate": -0.54,
     "high_rate": 0.19,
-    "up": 729,
-    "down": 796,
-    "flat": 160,
+    "up": 812,
+    "down": 804,
+    "flat": 116,
     "limit_up": 2,
     "limit_down": 0,
-    "amount_eok": 6981,
+    "amount_eok": 14924,
     "prev_amount_eok": 75535,
     "year_high": 1229.42,
-    "from_year_high": 39.54
+    "from_year_high": 39.43
   },
   "flows": {
     "kospi": {
-      "foreign": 111,
-      "inst": -28,
-      "person": -89
+      "foreign": 547,
+      "inst": -637,
+      "person": 87
     },
     "kosdaq": null
   },
   "quotes": {
-    "066570": {
-      "name": "LG전자",
-      "held": false,
-      "now": 168200.0,
-      "chg": 600.0,
-      "rate": 0.36,
-      "prev": 167600.0,
-      "open": 167400.0,
-      "high": 168800.0,
-      "low": 165300.0,
-      "high_rate": 0.72,
-      "low_rate": -1.37,
-      "w52_high": 438000.0,
-      "w52_low": 86600.0,
-      "vol": 48007,
-      "vol_ratio": 9.25,
-      "sector": "전기·전자"
-    },
-    "114800": {
-      "name": "KODEX 인버스",
-      "held": false,
-      "now": 1251.0,
-      "chg": -28.0,
-      "rate": -2.19,
-      "prev": 1279.0,
-      "open": 1270.0,
-      "high": 1273.0,
-      "low": 1248.0,
-      "high_rate": -0.47,
-      "low_rate": -2.42,
-      "w52_high": 2535.0,
-      "w52_low": 828.0,
-      "vol": 81358779,
-      "vol_ratio": 15.31,
-      "sector": "ETF(실물복제/수익증권)"
+    "047050": {
+      "name": "포스코인터내셔널",
+      "held": true,
+      "now": 53300.0,
+      "chg": 4050.0,
+      "rate": 8.22,
+      "prev": 49250.0,
+      "open": 51800.0,
+      "high": 53400.0,
+      "low": 51000.0,
+      "high_rate": 8.43,
+      "low_rate": 3.55,
+      "w52_high": 91200.0,
+      "w52_low": 44700.0,
+      "vol": 282356,
+      "vol_ratio": 76.14,
+      "sector": "유통"
     }
   },
   "news": [
     {
-      "time": "09:08",
-      "title": "對中 수출통제 법안에 신용 강등까지…엔비디아 4.6%↓[뉴욕증시]",
-      "src": "매일경제"
+      "time": "09:24",
+      "title": "[외환] 코스피 상승세 속 보합권…1,330원 후반대 유지",
+      "src": "연합뉴스"
     },
     {
-      "time": "09:07",
-      "title": "'매커스' 52주 신고가 경신, 최근 5일간 외국인 대량 순매수",
-      "src": "한국경제신문"
+      "time": "09:23",
+      "title": "日 증시, 美 반도체주 급락에 하락 개장",
+      "src": "연합뉴스"
+    },
+    {
+      "time": "09:22",
+      "title": "★ 코스닥 외국인 매매 종목",
+      "src": "한국투자증권"
+    },
+    {
+      "time": "09:21",
+      "title": "★ 거래소 외국인 매매 종목",
+      "src": "한국투자증권"
+    },
+    {
+      "time": "09:21",
+      "title": "[개장시황] 코스피, 美 반도체주 급락에도 2% 반등…외인·기관 '사자'",
+      "src": "뉴스핌"
     }
   ],
   "intraday": [
@@ -103,19 +100,18 @@
       "t": "09:08",
       "kospi": 1.95,
       "kosdaq": -0.13
+    },
+    {
+      "t": "09:25",
+      "kospi": 1.92,
+      "kosdaq": 0.06
     }
   ],
   "trails": {
-    "066570": [
+    "047050": [
       {
-        "t": "09:08",
-        "p": 168200.0
-      }
-    ],
-    "114800": [
-      {
-        "t": "09:08",
-        "p": 1251.0
+        "t": "09:25",
+        "p": 53300.0
       }
     ]
   },
@@ -255,81 +251,81 @@
     },
     {
       "date": "2026-12-23",
-      "kospi": 5274.55,
-      "kospi_rate": 1.95,
-      "kosdaq": 743.3,
-      "kosdaq_rate": -0.13
+      "kospi": 5272.67,
+      "kospi_rate": 1.92,
+      "kosdaq": 744.69,
+      "kosdaq_rate": 0.06
     }
   ],
   "strong": {
     "checked": 106,
-    "beat": 27,
+    "beat": 29,
     "top": [
       {
         "code": "010130",
         "name": "고려아연",
-        "now": 1063000.0,
-        "rate": 8.47,
-        "rel": 6.52,
-        "vol_ratio": 46,
+        "now": 1079000.0,
+        "rate": 10.1,
+        "rel": 8.18,
+        "vol_ratio": 83,
         "low_rate": 6.33,
         "high_rate": 11.53,
-        "score": 4.31,
-        "hot": false
+        "score": 7.64,
+        "hot": true
       },
       {
         "code": "047050",
         "name": "포스코인터내셔널",
-        "now": 52400.0,
-        "rate": 6.4,
-        "rel": 4.45,
-        "vol_ratio": 48,
+        "now": 53300.0,
+        "rate": 8.22,
+        "rel": 6.3,
+        "vol_ratio": 79,
         "low_rate": 3.55,
-        "high_rate": 8.22,
-        "score": 2.35,
+        "high_rate": 8.63,
+        "score": 5.63,
         "hot": false
       },
       {
         "code": "006260",
         "name": "LS",
-        "now": 237500.0,
-        "rate": 6.74,
-        "rel": 4.79,
-        "vol_ratio": 37,
+        "now": 236500.0,
+        "rate": 6.29,
+        "rel": 4.37,
+        "vol_ratio": 60,
         "low_rate": 2.02,
-        "high_rate": 7.42,
-        "score": 1.92,
+        "high_rate": 7.64,
+        "score": 2.89,
+        "hot": false
+      },
+      {
+        "code": "034020",
+        "name": "두산에너빌리티",
+        "now": 55200.0,
+        "rate": 6.36,
+        "rel": 4.44,
+        "vol_ratio": 48,
+        "low_rate": -0.58,
+        "high_rate": 6.55,
+        "score": 2.3,
         "hot": false
       },
       {
         "code": "000720",
         "name": "현대건설",
-        "now": 89700.0,
-        "rate": 6.53,
-        "rel": 4.58,
-        "vol_ratio": 12,
+        "now": 88500.0,
+        "rate": 5.11,
+        "rel": 3.19,
+        "vol_ratio": 35,
         "low_rate": -0.36,
         "high_rate": 6.53,
-        "score": 0.58,
-        "hot": false
-      },
-      {
-        "code": "032830",
-        "name": "삼성생명",
-        "now": 289500.0,
-        "rate": 4.51,
-        "rel": 2.56,
-        "vol_ratio": 11,
-        "low_rate": 0.18,
-        "high_rate": 5.05,
-        "score": -1.44,
+        "score": 0.2,
         "hot": false
       }
     ]
   },
   "summary": [
-    "강세 · 코스피 +1.95%, 코스닥 -0.13%",
-    "코스피 866종목 중 상승 584 · 하락 212 (상한가 1)",
-    "수급: 외국인 +111억 · 기관 -28억 · 개인 -89억 → 외국인 매수 주도"
+    "강세 · 코스피 +1.92%, 코스닥 +0.06%",
+    "코스피 886종목 중 상승 636 · 하락 202 (상한가 1)",
+    "수급: 외국인 +547억 · 기관 -637억 · 개인 +87억 → 기관 매도 주도"
   ]
 }
