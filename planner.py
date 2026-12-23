@@ -820,6 +820,8 @@ def rocket_pick(plan, state, kis, busy, minfo):
         pb = (td["high"] - now) / td["high"] * 100
         if vr < 5 or now < td["open"] or pb > 3:
             continue
+        if pb < float(plan.get("rocket_min_pull", 1)):
+            continue  # v133: 고점 바로 그 자리에서는 사지 않는다 (윈스테크넷·비에이치아이 고점 -0.0%에서 사서 손실)
         cands.append({"code": code, "name": name, "close": now, "day": round(r, 1), "vr": round(vr, 1), "pb": round(pb, 1)})
     cands.sort(key=lambda c: (-c["day"] * min(c["vr"], 20)))
     for c in cands[:5]:
@@ -948,6 +950,16 @@ def inverse_plan(plan, kis, minfo, why):
             str(plan.get("confirmed_at") or "")[:10] >= (bot.now() - __import__("datetime").timedelta(days=1)).date().isoformat():
         print("인버스 계획이 이미 진행 중 → 다시 만들지 않음")
         return None
+    # v133: 오늘 판 인버스는 다시 사지 않으므로(v113) 계획도 만들지 않는다 (12/23 계획만 만들고 주문 없이 자리 차지)
+    try:
+        _st = json.load(open(bot.STATE, encoding="utf-8"))
+        _td = bot.now().date().isoformat()
+        if any(t.get("code") == inv["code"] and t.get("side") == "sell" and str(t.get("date", ""))[:10] == _td
+               for t in _st.get("trades", [])):
+            print("인버스를 오늘 이미 팔았음 → 같은 날 다시 사지 않으므로 계획 안 만듦")
+            return None
+    except Exception:
+        pass
     c = daily(kis, inv["code"])
     if not c:
         return None

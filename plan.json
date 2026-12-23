@@ -209,5 +209,6 @@
   "rocket_until": "13:00",
   "theme_fresh_days": 1,
   "fade_max_idx": 0.5,
-  "rocket_max_day": 12
+  "rocket_max_day": 12,
+  "rocket_min_pull": 1
 }
