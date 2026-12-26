@@ -637,6 +637,11 @@ def make(plan, state, kis):
             if not m:
                 REJ["모멘텀 미달"] = REJ.get("모멘텀 미달", 0) + 1
                 REJ_LIST.append((code, name, closes[0] if closes else None, "모멘텀 미달"))
+            if m and plan.get("near_high_pct") and isinstance(m.get("dd"), (int, float)) and m["dd"] > -float(plan["near_high_pct"]):
+                REJ['60일 고점 근처'] = REJ.get('60일 고점 근처', 0) + 1
+                REJ_LIST.append((code, name, closes[0], "60일 고점 근처"))
+                time.sleep(0.12)
+                continue  # v137: 60일 고점 5% 안쪽은 사지 않는다 (실제 8건 -6.2만 원·2승 vs 8% 넘게 내려와 있던 10건 +4.1만 원·7승) — 걸러진 종목은 그림자로 계속 확인
             if m and m.get("loose"):
                 LOOSE.append({"code": code, "name": name, **m, "score": m["score"] * 0.5})
                 time.sleep(0.12)

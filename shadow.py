@@ -291,6 +291,8 @@ def experiments(kis, d):
             continue
         r = planner.RANK_RATE.get(code, 0)
         kind = "B" if 12 < r < 27 else "C" if 3 <= r <= 8 else None
+        if kind == "B":
+            kind = None  # v137: 실험 B(테마 대장 눌림) 종료 — 17건 모든 매도 규칙에서 마이너스(비용 후 -1.75%)
         if not kind or cnt[kind] >= 3:
             continue
         try:

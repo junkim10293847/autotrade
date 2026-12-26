@@ -1136,6 +1136,8 @@ def top_up(plan, state, kis, held_now, available, cap, plan_key):
         lim = round_down_tick(float(item["max_buy_price"]))
         if h["now"] > lim or h["rate"] <= sl / 2:
             continue
+        if h["rate"] < float(plan.get("topup_min_rate", -99)):
+            continue  # v137: 잔돈 채우기는 수익 중인 종목에만 (손실 중 추가 매수가 손실을 키움, L27)
         room = cap / 3 - h["avg"] * h["qty"]
         if room >= lim:
             cands.append((lim, code, item.get("name", code), room, h))
