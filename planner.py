@@ -555,6 +555,10 @@ def make(plan, state, kis):
         # 시장 필터: 코스피(KODEX 200)가 20일 평균선 아래면 새로 사지 않고 현금으로 쉰다
         bot.log(f"시장 필터 · 코스피가 20일선 아래({minfo['vs20']:+.1f}%)라 새 매수 쉬어감")
         return None
+    if plan.get("selection") == "momentum" and bot.now().strftime("%H:%M") >= plan.get("new_buy_until", "23:59"):
+        # v135: 11시 이후 새 종목 매수 안 함 (12/7~12/24 11~12시에 산 8건 합계 -11.9만 원)
+        bot.log(f"{plan.get('new_buy_until')} 이후라 새 종목은 사지 않음 (오후 매수 성적이 나빠 쉼)")
+        return None
     cands = []
     late = bot.now().strftime("%H:%M") >= plan.get("theme_entry_until", "11:30")
     for code, name in universe.items():
@@ -581,7 +585,13 @@ def make(plan, state, kis):
             REJ["과열 이력"] = REJ.get("과열 이력", 0) + 1
             REJ_LIST.append((code, name, closes[0] if closes else None, "과열 이력"))
             continue  # 과열 이력: 같은 기간 저점 대비 3배 넘게 오른 적이 있으면 제외 (작전·테마 급등주 위험)
-        if plan.get("no_chase", True) and len(closes) > 1 and closes[0] / closes[1] - 1 > (0.12 if (hot(code) or code in RECLAIMED) else 0.07):
+        if plan.get("skip_day_band") and len(closes) > 1 and plan.get("selection") == "momentum":
+            lo, hi = plan["skip_day_band"]
+            if lo <= (closes[0] / closes[1] - 1) * 100 < hi:
+                REJ['애매한 상승폭'] = REJ.get('애매한 상승폭', 0) + 1
+                REJ_LIST.append((code, name, closes[0], "애매한 상승폭"))
+                continue  # v135: 오늘 +3~5%에 산 6건 중 5건 손실(-7.8만 원) — 힘이 덜 붙은 구간
+        if plan.get("no_chase", True) and len(closes) > 1 and closes[0] / closes[1] - 1 > (float(plan.get("chase_hot_max", 12)) / 100 if (hot(code) or code in RECLAIMED) else 0.07):
             REJ['추격 금지'] = REJ.get('추격 금지', 0) + 1
             REJ_LIST.append((code, name, closes[0] if closes else None, "추격 금지"))
             continue  # 추격 금지: 오늘 +7% 넘게 오른 종목은 고점에 살 위험이 커서 제외

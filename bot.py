@@ -710,6 +710,9 @@ def run(plan, state, kis):
         lock_at = float(rule.get("lock_at", plan.get("lock_at", 0)) or 0)
         if lock_at and mx[code] >= lock_at:
             sl_c = max(sl_c, float(rule.get("lock_floor", plan.get("lock_floor", 0.5))))
+        if plan.get("lock2_at") and mx[code] >= float(plan["lock2_at"]):
+            # v135: +1.5% 넘게 갔던 종목은 -1%에서 정리 (+1~3%까지 갔다가 손실로 끝난 11건 합계 -15.8만 원)
+            sl_c = max(sl_c, float(plan.get("lock2_floor", -1.0)))
         if h["rate"] <= sl_c and sl_c < 0 and h["rate"] > float(plan.get("peer_grace_floor", -6)) and plan.get("peer_grace", True):
             # 흔들기인지 추세가 꺾인 건지: 같은 업종 관련주가 오늘 +1% 이상 버티면 하루 한 번 손절을 -6%까지 미룬다
             g = state.setdefault("peer_grace", {})
@@ -756,10 +759,11 @@ def run(plan, state, kis):
                     pass  # 테마가 살아 있으면(관련주 평균 플러스) 3거래일까지는 횡보로 정리하지 않는다
                 else:
                     cut = f"횡보 정리 {tdays}거래일 {h['rate']:+.1f}%"
-        if not cut and is_theme and plan.get("theme_eod_close") and now().strftime("%H:%M") >= "15:10" \
+        eod_target = is_theme or (plan.get("eod_close_all") and code != ((plan.get("inverse") or {}).get("code") or "114800"))
+        if not cut and eod_target and plan.get("theme_eod_close") and now().strftime("%H:%M") >= "15:10" \
                 and h["rate"] < float(plan.get("theme_eod_keep", 3)):
             # v134 (존박 결정 12/27): 테마주·급등주는 +3% 미만이면 그날 정리 — 밤사이 갭하락 손절이 2주 손실의 대부분이었음
-            cut = f"테마주 당일 정리 {h['rate']:+.1f}% (+{float(plan.get('theme_eod_keep', 3)):.0f}% 미만은 하룻밤 넘기지 않음)"
+            cut = f"당일 정리 {h['rate']:+.1f}% (+{float(plan.get('theme_eod_keep', 3)):.0f}% 미만은 하룻밤 넘기지 않음)"
         if cut and cut.startswith("손절") and str(plan.get("stop_hold_until", "")) >= now().date().isoformat():
             # 급락장 손절 보류: 앱에서 정한 날까지 손절 매도를 하지 않고 지켜본다 (익절은 그대로)
             held_log = state.setdefault("stop_hold_logged", {})
