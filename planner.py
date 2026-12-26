@@ -585,6 +585,12 @@ def make(plan, state, kis):
             REJ["과열 이력"] = REJ.get("과열 이력", 0) + 1
             REJ_LIST.append((code, name, closes[0] if closes else None, "과열 이력"))
             continue  # 과열 이력: 같은 기간 저점 대비 3배 넘게 오른 적이 있으면 제외 (작전·테마 급등주 위험)
+        tdy = TODAY.get(code) or {}
+        if plan.get("min_pullback") and tdy.get("high") and plan.get("selection") == "momentum" and code not in RECLAIMED \
+                and (tdy["high"] - closes[0]) / tdy["high"] * 100 < float(plan["min_pullback"]):
+            REJ['고점 바로 그 자리'] = REJ.get('고점 바로 그 자리', 0) + 1
+            REJ_LIST.append((code, name, closes[0], "고점 바로 그 자리"))
+            continue  # v136: 오늘 고점에서 0.5% 안쪽이면 사지 않는다 (그림자 22건 평균 -1.0%, 승 41% · 윈스테크넷·비에이치아이 고점 매수 손실)
         if plan.get("skip_day_band") and len(closes) > 1 and plan.get("selection") == "momentum":
             lo, hi = plan["skip_day_band"]
             if lo <= (closes[0] / closes[1] - 1) * 100 < hi:
@@ -910,6 +916,8 @@ def theme_early(plan, kis, universe, busy, minfo, why):
         pb = (td["high"] - now) / td["high"] * 100
         if pb > 3 or now < td["open"]:
             continue
+        if pb < float(plan.get("min_pullback", 0)):
+            continue  # v136: 오늘 고점 바로 그 자리(0.5% 안쪽)에서는 사지 않는다
         v = VALUES.get(code, [])
         n_ = bot.now()
         frac = min(1.0, max(0.1, ((n_.hour - 9) * 60 + n_.minute) / 390))
