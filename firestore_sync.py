@@ -29,7 +29,22 @@ def client():
     import firebase_admin
     from firebase_admin import credentials, firestore
     if not firebase_admin._apps:
-        firebase_admin.initialize_app(credentials.Certificate(json.loads(raw)))
+        txt = raw.strip().lstrip("\ufeff")  # 앞뒤 빈칸·BOM 제거
+        if not txt.startswith("{"):
+            # 키 내용은 찍지 않고 모양만 알려 준다
+            kind = "파일 경로처럼 보임" if txt.lower().endswith(".json") else "예시 코드처럼 보임" if "require" in txt or "admin" in txt[:40] else "JSON이 아님"
+            print(f"FIREBASE_SA 형식 오류: 첫 글자가 '{{' 가 아님 ({kind}, 길이 {len(txt)}자). "
+                  "서비스 계정 json 파일을 메모장으로 열어 전체를 복사해 다시 넣어 주세요.")
+            raise SystemExit(1)
+        try:
+            info = json.loads(txt)
+        except json.JSONDecodeError as e:
+            print(f"FIREBASE_SA 형식 오류: JSON 일부가 잘렸거나 깨짐 (위치 {e.pos}, 길이 {len(txt)}자). 파일 전체를 다시 복사해 넣어 주세요.")
+            raise SystemExit(1)
+        if info.get("type") != "service_account" or info.get("project_id") != "johnpark-trade":
+            print(f"FIREBASE_SA 내용 확인 필요: type={info.get('type')}, project_id={info.get('project_id')} (service_account / johnpark-trade 여야 함)")
+            raise SystemExit(1)
+        firebase_admin.initialize_app(credentials.Certificate(info))
     return firestore.client()
 
 
