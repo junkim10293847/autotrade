@@ -1,3 +1,20 @@
 __pycache__/
 *.pyc
 .kis_token_*.json
+# 기록은 비공개 저장소 autotrade-data 에만 둔다 (이 저장소는 공개, 코드만)
+state.json
+status.json
+log.md
+plan.json
+market.json
+answers.json
+state_archive.json
+journal.json
+shadow.json
+weekend.json
+themes.json
+premarket.json
+ai_usage.json
+reviews.json
+notify.txt
+_code/

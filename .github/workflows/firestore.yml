@@ -14,9 +14,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4   # 기록: 비공개 저장소 autotrade-data (이 폴더 = 기록 저장소)
         with:
-          ref: main
+          repository: junkim10293847/autotrade-data
+          token: ${{ secrets.DATA_TOKEN }}
+          ref: main  # 대기열에 있던 실행도 시작 시점의 최신 기록으로 (예전 기록으로 덮어쓰기 방지)
+      - uses: actions/checkout@v4   # 코드: 이 저장소(공개)
+        with:
+          path: _code
+          persist-credentials: false
+      - name: 코드 가져오기
+        run: rsync -a --exclude .git --exclude .github _code/ ./ && rm -rf _code
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

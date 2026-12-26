@@ -29,12 +29,7 @@ jobs:
       - name: 1. 문법 점검
         run: |
           python -m py_compile *.py && echo "✅ 파이썬 문법" >> $GITHUB_STEP_SUMMARY
-          python -c "import json; [json.load(open(f)) for f in ['plan.json','state.json','journal.json']]" && echo "✅ 설정·기록 JSON" >> $GITHUB_STEP_SUMMARY
       - name: 2. 불러오기 점검 (주문·API 호출 없음)
         run: |
           pip install -q requests
           python -c "import bot, planner, shadow, market, premarket, weekend; print('ok')" && echo "✅ 모듈 불러오기" >> $GITHUB_STEP_SUMMARY
-      - name: 실패하면 휴대폰 알림
-        if: failure()
-        run: |
-          curl -s -H "Content-Type: application/json" -d "{\"topic\":\"$(cat notify.txt | head -1)\",\"title\":\"자동매매 코드 점검 실패\",\"message\":\"방금 바뀐 코드가 점검을 통과하지 못했어요. 저장소 Actions를 확인하세요.\",\"priority\":4}" https://ntfy.sh/ || true
