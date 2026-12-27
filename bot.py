@@ -989,7 +989,8 @@ def run(plan, state, kis):
         inv_code = (plan.get("inverse") or {}).get("code") or "114800"
         eligible = [x for x in eligible if x["code"] == inv_code] + [x for x in eligible if x["code"] != inv_code][:slots]  # 인버스(하락장 방어)는 예외
     # 남은 한도를 미매수 후보 수로 나눠 특정 종목 하나가 현금을 독점하지 않도록 한다.
-    per_stock_room = min(cap / 3, available / max(1, len(eligible))) if eligible else 0
+    per_stock_room = (min(cap * float(plan.get("max_single_ratio", 0.5)), available) if plan.get("conviction_sizing")
+                      else min(cap / 3, available / max(1, len(eligible)))) if eligible else 0  # v141: 확신 비중이면 계획 예산대로(한 종목 최대 한도의 50%)
 
     if plan.get("selection") == "momentum" and eligible:
         ca = str(plan.get("confirmed_at") or "")

@@ -386,6 +386,20 @@ def mom_score(code, closes):
                        "vr": round(vr, 1), "ma20": round(ma20)}}
 
 
+def size_mult(day=None, pb=None, dd=None, theme_avg=None, vr=None, loose=False, defensive=False):
+    """v141 (존박 12/27 '똑같이 나누지 말고 많이 오를 것 같으면 많이 사라'): 확신 점수로 한 종목에 넣을 돈을 정한다.
+    근거(12/7~12/24 실제·그림자): 당일 +5~8%, 고점에서 0.5~1.5% 눌림, 60일 고점에서 8% 넘게 내려와 있음이 성적이 가장 좋았음.
+    기본 몫(한도의 1/3) × 0.5~1.6배. 반환: (배수, 이유 목록)"""
+    m, why = 1.0, []
+    if day is not None and 5 <= day < 8: m += 0.25; why.append("상승폭 +5~8%")
+    if pb is not None and 0.5 <= pb <= 1.5: m += 0.25; why.append("고점에서 살짝 눌림")
+    if dd is not None and dd <= -8: m += 0.25; why.append("60일 고점과 거리 있음")
+    if theme_avg is not None and theme_avg >= 2: m += 0.2; why.append("테마 관련주 강함")
+    if vr is not None and vr >= 3: m += 0.15; why.append("거래 속도 3배 이상")
+    if loose: m -= 0.3; why.append("차선 후보")
+    if defensive: m -= 0.2; why.append("역행 강세(시장 약함)")
+    return max(0.5, min(1.6, round(m, 2))), why
+
 def reasons(p):
     """앱에서 종목을 눌렀을 때 보여줄 추천 사유 (쉬운 말로)"""
     d = p["detail"]
@@ -764,7 +778,16 @@ def make(plan, state, kis):
     stocks = []
     for p in picks:
         a = p["tier"] in ("attack", "mom")
-        item = {"code": p["code"], "name": p["name"], "budget_krw": each_att if a else each_core,
+        _bud = each_att if a else each_core
+        if a and plan.get("conviction_sizing"):
+            _td = TODAY.get(p["code"]) or {}
+            _pb = round((_td["high"] - p["close"]) / _td["high"] * 100, 2) if _td.get("high") else None
+            _m, _mw = size_mult(p.get("day"), _pb, p.get("dd"), (p.get("ctx") or {}).get("peer_avg") if p.get("theme") else None,
+                                p.get("vr"), bool(p.get("loose")), bool(p.get("defensive")))
+            _bud = int(min(cap / 3 * _m, cap * float(plan.get("max_single_ratio", 0.5))) // 10000 * 10000)
+            p["size_mult"] = _m
+            bot.log(f"비중 · {p['name']} 기본 몫의 {_m}배 ({', '.join(_mw) or '기본'}) → {bot.won(_bud)}")
+        item = {"code": p["code"], "name": p["name"], "budget_krw": _bud,
                 "max_buy_price": bot.round_up_tick(p["close"] * 1.01), "style": "attack" if a else "core",
                 "why": (f"{'테마 ' + p['theme'] + ' 동반 급등 · ' if p.get('theme') else ''}{'고가 재돌파 · ' if p.get('rebreak') else ''}{'차선 ' if p.get('loose') else ''}{'역행 강세 ' if p.get('defensive') else ''}모멘텀 · 오늘 {p['day']:+.1f}%, 거래 속도 평소의 {p['vr']}배, 고가 근처"
                         if p["tier"] == "mom" else f"{label[p['tier']]} · 60일 고점 대비 {p['dd']}%, 60일선 {p['above60']:+}%"),
@@ -775,7 +798,7 @@ def make(plan, state, kis):
                                          if p.get("ctx") else []),
                 "news": p.get("news"),
                 # 매매 일지용 선정 근거 수치 (나중에 어떤 조건이 수익을 냈는지 분석)
-                "features": {k: p.get(k) for k in ("tier", "score", "day", "vr", "dd", "above60", "theme", "rebreak", "loose") if p.get(k) is not None}
+                "features": {k: p.get(k) for k in ("tier", "score", "day", "vr", "dd", "above60", "theme", "rebreak", "loose", "size_mult") if p.get(k) is not None}
                             | {"value_avg20_eok": round(avg_value(p["code"]) / 1e8), "market": minfo,
                                "signal_price": p.get("close"), **(p.get("ctx") or {}),  # 고를 때 가격 → 실제 체결가와 비교해 미끄러짐(슬리피지) 측정
                                "picked_at": bot.now().isoformat(timespec="minutes")}}
@@ -942,6 +965,10 @@ def theme_early(plan, kis, universe, busy, minfo, why):
             continue
         cap = float(plan.get("max_total_krw", 2000000))
         budget = int((cap / 3) // 10000 * 10000)
+        if plan.get("conviction_sizing"):
+            _m, _mw = size_mult(c["day"], c["pb"], None, c.get("theme_avg"), c.get("vr"))
+            budget = int(min(cap / 3 * _m, cap * float(plan.get("max_single_ratio", 0.5))) // 10000 * 10000)
+            bot.log(f"비중 · {c['name']} 기본 몫의 {_m}배 ({', '.join(_mw) or '기본'})")
         bot.log(f"테마 조기 진입 · {why} · {c['theme']} 테마(관련주 평균 {c['theme_avg']:+.1f}%) 2등주 {c['name']} "
                 f"오늘 {c['day']:+.1f}%, 고점 대비 -{c['pb']}%")
         return {
