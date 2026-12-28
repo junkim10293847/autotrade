@@ -545,6 +545,9 @@ def make(plan, state, kis):
         except Exception as e:
             print("지수 확인 실패", e)
         if not crash:
+            r = event_pick(plan, state, kis, busy, minfo)  # v144: 이벤트 테마 실험 (계획에 적힌 날만)
+            if r:
+                return r
             r = rocket_pick(plan, state, kis, busy, minfo)  # v125: 급등주 시험 (하루 1번, 9:05~10:30)
             if r:
                 return r
@@ -930,6 +933,69 @@ def rocket_pick(plan, state, kis, busy, minfo):
         }
     print("급등주 시험 · 조건 맞는 종목 없음")
     return None
+
+
+def event_pick(plan, state, kis, busy, minfo):
+    """v144 이벤트 테마 실험 (존박 12/29: 미국 쿠바 공습 → 방산주): plan.event_theme 날짜에만, 9:05~until.
+    추격 금지 규칙은 그대로 — 오늘 +3~15%, 시가 위, 오늘 고점에서 0.5~3% 눌림, 20일 평균 거래대금 50억 이상.
+    +7%에 가까운 종목 1개씩, 하루 최대 max_buys번, 한도의 budget_ratio. 시장 필터(20일선)는 이 실험에만 면제."""
+    ev = plan.get("event_theme") or {}
+    n = bot.now()
+    if ev.get("date") != n.date().isoformat() or not ("09:05" <= n.strftime("%H:%M") <= ev.get("until", "10:30")):
+        return None
+    es = state.get("event") or {}
+    if es.get("day") != n.date().isoformat():
+        es = {"day": n.date().isoformat(), "n": 0, "codes": [], "seen": {}}
+    if es["n"] >= int(ev.get("max_buys", 2)):
+        return None
+    cands = []
+    for code, name in (ev.get("codes") or {}).items():
+        if code in busy or code in es["codes"]:
+            continue
+        try:
+            closes = daily(kis, code)
+        except Exception as e:
+            print("이벤트 종목 조회 실패", name, e)
+            continue
+        td = TODAY.get(code) or {}
+        if len(closes) < 2 or not td.get("high") or not td.get("open"):
+            continue
+        now = closes[0]
+        day = round((now / closes[1] - 1) * 100, 2)
+        pb = round((td["high"] - now) / td["high"] * 100, 2)
+        es["seen"][name] = day
+        ok = (float(ev.get("min_day", 3)) <= day <= float(ev.get("max_day", 15)) and now >= td["open"]
+              and 0.5 <= pb <= 3 and avg_value(code) >= 50e8)
+        if ok:
+            cands.append({"code": code, "name": name, "close": now, "day": day, "pb": pb})
+        time.sleep(0.12)
+    state["event"] = es
+    bot.save(bot.STATE, state)
+    if not cands:
+        print("이벤트 테마 · 조건 맞는 종목 없음", es["seen"])
+        return None
+    c = min(cands, key=lambda c: abs(c["day"] - 7))
+    cap = float(plan.get("max_total_krw", 2000000))
+    budget = int(cap * float(ev.get("budget_ratio", 0.25)) // 10000 * 10000)
+    es["n"] += 1
+    es["codes"].append(c["code"])
+    state["event"] = es
+    bot.save(bot.STATE, state)
+    bot.log(f"이벤트 테마 실험 · {ev.get('name')} · {c['name']} 오늘 {c['day']:+.1f}%, 고점 대비 -{c['pb']}% → {bot.won(budget)}")
+    return {
+        "created": n.isoformat(timespec="minutes"),
+        "note": f"이벤트 테마 실험 · {ev.get('name')}",
+        "regime": "theme", "regime_info": minfo,
+        "stocks": [{"code": c["code"], "name": c["name"], "budget_krw": budget,
+                    "max_buy_price": bot.round_up_tick(c["close"] * 1.01), "style": "attack",
+                    "why": f"이벤트 테마({ev.get('name')}) · 오늘 {c['day']:+.1f}%, 고점에서 {c['pb']}% 눌림",
+                    "reasons": [f"{ev.get('name')} 소식으로 관련주가 움직이는 날. 상한가 추격 대신 +15% 안쪽에서 숨 고를 때 삽니다.",
+                                "매도는 테마 규칙: 관련주 흐름이 꺾이면 정리, 손절 -4%, 15:10에 +3% 미만이면 당일 정리."],
+                    "features": {"tier": "mom", "day": c["day"], "theme": ev.get("theme", "이벤트"), "event": ev.get("name"),
+                                 "pullback": c["pb"], "peers": [k for k in (ev.get("codes") or {}) if k != c["code"]][:8],
+                                 "value_avg20_eok": round(avg_value(c["code"]) / 1e8), "market": minfo,
+                                 "signal_price": c["close"], "picked_at": n.isoformat(timespec="minutes")}}],
+    }
 
 
 def theme_early(plan, kis, universe, busy, minfo, why):
