@@ -158,7 +158,8 @@ def main():
                 f"준비 종목: {', '.join(p_['name'] for p_ in picks[:5]) or '-'}\n"
                 f"보유: {', '.join(held) or '없음'}\n"
                 f"(괄호는 밤사이 미국 같은 업종 ETF 등락)")
-        bot.notify("아침 브리핑", body)
+        if bot.load(bot.PLAN, {}).get("morning_brief_push"):
+            bot.notify("아침 브리핑", body)
     except Exception as e:
         print("아침 브리핑 알림 실패", e)
     print(json.dumps({"업종": {k: v["score"] for k, v in data["sectors"].items()},

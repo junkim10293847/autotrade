@@ -386,7 +386,7 @@ def mom_score(code, closes):
                        "vr": round(vr, 1), "ma20": round(ma20)}}
 
 
-def size_mult(day=None, pb=None, dd=None, theme_avg=None, vr=None, loose=False, defensive=False):
+def size_mult(day=None, pb=None, dd=None, theme_avg=None, vr=None, loose=False, defensive=False, good_news=None, top_sector=False):
     """v141 (존박 12/27 '똑같이 나누지 말고 많이 오를 것 같으면 많이 사라'): 확신 점수로 한 종목에 넣을 돈을 정한다.
     근거(12/7~12/24 실제·그림자): 당일 +5~8%, 고점에서 0.5~1.5% 눌림, 60일 고점에서 8% 넘게 내려와 있음이 성적이 가장 좋았음.
     기본 몫(한도의 1/3) × 0.5~1.6배. 반환: (배수, 이유 목록)"""
@@ -396,9 +396,34 @@ def size_mult(day=None, pb=None, dd=None, theme_avg=None, vr=None, loose=False, 
     if dd is not None and dd <= -8: m += 0.25; why.append("60일 고점과 거리 있음")
     if theme_avg is not None and theme_avg >= 2: m += 0.2; why.append("테마 관련주 강함")
     if vr is not None and vr >= 3: m += 0.15; why.append("거래 속도 3배 이상")
+    if good_news: m += 0.2; why.append(f"오늘 호재 소식({good_news})")
+    if top_sector: m += 0.15; why.append("아침 브리핑 상위 업종")
     if loose: m -= 0.3; why.append("차선 후보")
     if defensive: m -= 0.2; why.append("역행 강세(시장 약함)")
     return max(0.5, min(1.6, round(m, 2))), why
+
+def today_good_news(items):
+    """v143: 오늘 날짜 뉴스·공시 제목에서 호재 단어(수주·공급계약·실적 개선 등) 찾기 → 단어 또는 None"""
+    from weekend import GOOD_WORDS
+    td = bot.now().strftime("%m/%d")
+    for x in items or []:
+        if x.get("date") == td:
+            for w in GOOD_WORDS:
+                if w in x.get("title", ""):
+                    return w
+    return None
+
+
+def top_sectors(n=3):
+    """v143: 오늘 아침 브리핑(premarket.json) 점수 상위 업종 이름"""
+    try:
+        d = json.load(open("premarket.json", encoding="utf-8"))
+        if d.get("date") != bot.now().date().isoformat():
+            return set()
+        return set(list((d.get("sectors") or {}).keys())[:n])
+    except Exception:
+        return set()
+
 
 def reasons(p):
     """앱에서 종목을 눌렀을 때 보여줄 추천 사유 (쉬운 말로)"""
@@ -783,7 +808,8 @@ def make(plan, state, kis):
             _td = TODAY.get(p["code"]) or {}
             _pb = round((_td["high"] - p["close"]) / _td["high"] * 100, 2) if _td.get("high") else None
             _m, _mw = size_mult(p.get("day"), _pb, p.get("dd"), (p.get("ctx") or {}).get("peer_avg") if p.get("theme") else None,
-                                p.get("vr"), bool(p.get("loose")), bool(p.get("defensive")))
+                                p.get("vr"), bool(p.get("loose")), bool(p.get("defensive")),
+                                today_good_news(p.get("news")), ((p.get("ctx") or {}).get("sector") in top_sectors()))
             _bud = int(min(cap / 3 * _m, cap * float(plan.get("max_single_ratio", 0.5))) // 10000 * 10000)
             p["size_mult"] = _m
             bot.log(f"비중 · {p['name']} 기본 몫의 {_m}배 ({', '.join(_mw) or '기본'}) → {bot.won(_bud)}")
@@ -966,7 +992,8 @@ def theme_early(plan, kis, universe, busy, minfo, why):
         cap = float(plan.get("max_total_krw", 2000000))
         budget = int((cap / 3) // 10000 * 10000)
         if plan.get("conviction_sizing"):
-            _m, _mw = size_mult(c["day"], c["pb"], None, c.get("theme_avg"), c.get("vr"))
+            _m, _mw = size_mult(c["day"], c["pb"], None, c.get("theme_avg"), c.get("vr"),
+                                top_sector=(c.get("theme") in top_sectors()))
             budget = int(min(cap / 3 * _m, cap * float(plan.get("max_single_ratio", 0.5))) // 10000 * 10000)
             bot.log(f"비중 · {c['name']} 기본 몫의 {_m}배 ({', '.join(_mw) or '기본'})")
         bot.log(f"테마 조기 진입 · {why} · {c['theme']} 테마(관련주 평균 {c['theme_avg']:+.1f}%) 2등주 {c['name']} "

@@ -763,6 +763,11 @@ def run(plan, state, kis):
                     pass  # 테마가 살아 있으면(관련주 평균 플러스) 3거래일까지는 횡보로 정리하지 않는다
                 else:
                     cut = f"횡보 정리 {tdays}거래일 {h['rate']:+.1f}%"
+        _w = (state.get("why") or {}).get(code) or {}
+        if not cut and plan.get("early_cut_at") is not None and h["rate"] <= float(plan["early_cut_at"]) \
+                and _w.get("peer") is not None and _w["peer"] <= float(plan.get("early_cut_peer", -1)):
+            # v143: 산 값 -2% 아래 + 같은 업종 관련주도 -1% 아래로 함께 밀리면 업종째 약해지는 중 → -4% 손절까지 기다리지 않고 정리
+            cut = f"관련주와 함께 약세 조기 정리 {h['rate']:+.1f}% (관련주 평균 {_w['peer']:+.1f}%)"
         eod_target = is_theme or (plan.get("eod_close_all") and code != ((plan.get("inverse") or {}).get("code") or "114800"))
         if not cut and eod_target and plan.get("theme_eod_close") and now().strftime("%H:%M") >= "15:10" \
                 and h["rate"] < float(plan.get("theme_eod_keep", 3)):
@@ -1308,7 +1313,7 @@ def holding_watch(kis, plan, state, held):
             why[code] = w
         for lv in (8, 5, 3, -2, -3.5):
             hit = h["rate"] >= lv if lv > 0 else h["rate"] <= lv
-            if hit and lv not in sent:
+            if hit and lv not in sent and plan.get("holding_alerts_push"):  # v143: 알림은 끄고(존박), 정보는 매매 판단에 씀
                 sent.append(lv)
                 bits = [f"산 값 대비 {h['rate']:+.1f}%"]
                 if w.get("peer") is not None:
