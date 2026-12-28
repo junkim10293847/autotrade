@@ -678,6 +678,10 @@ def run(plan, state, kis):
     # 모든 계좌 보유 종목을 감시한다. 과거 매수일이 저장되지 않은 종목은 14일 조건만 적용하지 않는다.
     #  - 익절: 증권사에 +익절가 지정가 매도 주문을 미리 걸어 둔다 (닿는 순간 체결)
     #  - 손절·기간 정리: 봇이 확인할 때 걸어 둔 익절 주문을 취소하고 시장가로 판다
+    try:
+        holding_watch(kis, plan, state, held)
+    except Exception as e:
+        log(f"보유 종목 알림 건너뜀: {e}")
     for code, h in held.items():
         rule = rules_by_code.get(code) or {}  # 공격 슬롯 종목은 따로 정한 손절·익절 폭
         feats = ((state.get("entry") or {}).get(code) or {}).get("features") or {}
@@ -1266,6 +1270,56 @@ def risk_news(kis, code, today_only=False, n=20):
     return None
 
 
+def latest_news(kis, code, n=5):
+    """종목 뉴스·공시 제목 중 오늘 것 가장 최근 1건 (없으면 None)"""
+    try:
+        r = kis.get_read(f"{kis.base}/uapi/domestic-stock/v1/quotations/news-title", timeout=15,
+                         headers=kis._h("FHKST01011800"),
+                         params={"FID_NEWS_OFER_ENTP_CODE": "", "FID_COND_MRKT_CLS_CODE": "", "FID_INPUT_ISCD": code,
+                                 "FID_TITL_CNTT": "", "FID_INPUT_DATE_1": "", "FID_INPUT_HOUR_1": "",
+                                 "FID_RANK_SORT_CLS_CODE": "", "FID_INPUT_SRNO": ""})
+        rows = (r.json().get("output") or [])[:n]
+    except Exception:
+        return None
+    today = now().strftime("%Y%m%d")
+    for x in rows:
+        if str(x.get("data_dt", "")) == today:
+            return (x.get("hts_pbnt_titl_cntt") or "").strip()[:60] or None
+    return None
+
+
+def holding_watch(kis, plan, state, held):
+    """v142 (쓰론 같은 '보유 종목 비서' 기능): 보유 종목이 크게 움직이면 휴대폰 알림, 오늘 소식·관련주 흐름을 화면용 메모로.
+    알림 기준(산 값 대비): +3%·+5%·+8% / -2%·-3.5% — 기준마다 하루 한 번"""
+    if not plan.get("holding_alerts", True) or not held:
+        return
+    today = now().date().isoformat()
+    ma = state.get("move_alert") or {}
+    if ma.get("date") != today:
+        ma = {"date": today, "sent": {}}
+    why = state.get("why") or {}
+    for code, h in held.items():
+        sent = ma["sent"].setdefault(code, [])
+        w = why.get(code) or {}
+        if w.get("date") != today or now().minute % 15 == 0:  # 소식·관련주는 15분마다 새로
+            pa = peer_avg_now(kis, state, code)
+            w = {"date": today, "news": latest_news(kis, code), "peer": round(pa, 1) if pa is not None else None,
+                 "at": now().strftime("%H:%M")}
+            why[code] = w
+        for lv in (8, 5, 3, -2, -3.5):
+            hit = h["rate"] >= lv if lv > 0 else h["rate"] <= lv
+            if hit and lv not in sent:
+                sent.append(lv)
+                bits = [f"산 값 대비 {h['rate']:+.1f}%"]
+                if w.get("peer") is not None:
+                    bits.append(f"관련주 평균 {w['peer']:+.1f}%")
+                if w.get("news"):
+                    bits.append(f"오늘 소식: {w['news']}")
+                notify(f"{h['name']} {'오름' if lv > 0 else '내림'} {lv:+g}%", " · ".join(bits))
+                break
+    state["move_alert"], state["why"] = ma, {c: v for c, v in why.items() if c in held}
+
+
 def peer_avg_now(kis, state, code):
     """산 종목의 관련주(살 때 기록) 오늘 평균 등락률. 관련주가 2개 미만이거나 못 구하면 None"""
     feats = ((state.get("entry") or {}).get(code) or {}).get("features") or {}
@@ -1633,7 +1687,7 @@ def write_status(plan, state, held, kis):
         pos.append({"code": code, "name": h["name"], "qty": h["qty"], "avg": h["avg"], "now": h["now"],
                     "rate": h["rate"], "days": days, "cost": round(buy_amount), "value": round(eval_amount),
                     "pnl": round(eval_amount - buy_amount), "tracked": bool(d),
-                    "buy_date": str(d)[:10] if d else None})
+                    "buy_date": str(d)[:10] if d else None, "why": (state.get("why") or {}).get(code)})
         cost += buy_amount
         value += eval_amount
     trades = state.get("trades", [])

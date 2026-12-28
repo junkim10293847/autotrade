@@ -12,6 +12,7 @@
   '실험D:장전 준비' 로 그림자 기록한다 (하루 3건)
 """
 import json
+import os
 import time
 from datetime import timedelta
 
@@ -148,6 +149,18 @@ def main():
             "picks": picks,
             "note": "장 시작 전 준비 목록 · 그림자 기록 전용(실제 주문 없음) · 9:05~9:40에 오르기 시작하면 '실험D:장전 준비'로 기록"}
     bot.save(FILE, data)
+    # v142: 아침 브리핑 알림 (쓰론의 '매일 아침 브리핑' 같은 기능) — 밤사이 소식으로 오늘 볼 업종·종목 + 보유 종목
+    try:
+        st = json.load(open(bot.STATUS, encoding="utf-8")) if os.path.exists(bot.STATUS) else {}
+        held = [f"{p_['name']} {p_['rate']:+.1f}%" for p_ in (st.get("positions") or [])]
+        secs = [f"{k}({'+' if (v.get('us') or 0) >= 0 else ''}{v.get('us') if v.get('us') is not None else '-'}%)" for k, v in list(data["sectors"].items())[:3]]
+        body = (f"오늘 볼 업종: {', '.join(secs) or '-'}\n"
+                f"준비 종목: {', '.join(p_['name'] for p_ in picks[:5]) or '-'}\n"
+                f"보유: {', '.join(held) or '없음'}\n"
+                f"(괄호는 밤사이 미국 같은 업종 ETF 등락)")
+        bot.notify("아침 브리핑", body)
+    except Exception as e:
+        print("아침 브리핑 알림 실패", e)
     print(json.dumps({"업종": {k: v["score"] for k, v in data["sectors"].items()},
                       "종목": [(p["name"], p["sector"], p["score"]) for p in picks]}, ensure_ascii=False))
 
