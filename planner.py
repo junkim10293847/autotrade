@@ -935,6 +935,71 @@ def rocket_pick(plan, state, kis, busy, minfo):
     return None
 
 
+INDEX_ETF = {"kospi": ("069500", "KODEX 200", "122630", "KODEX 레버리지"),
+             "kosdaq": ("229200", "KODEX 코스닥150", "233740", "KODEX 코스닥150레버리지")}
+
+
+def index_plan(plan, state, kis, minfo):
+    """v145 (존박 12/29 '지수가 강하게 올랐는데 지수에 못 탔다'): 고를 종목이 없을 때 오르는 지수를 ETF로 탄다.
+    코스피·코스닥 중 오늘 더 강한 쪽, 오늘 +min_idx% 이상·시가 위·장중 고점에서 1% 안쪽(밀리는 중 아님)일 때만.
+    하루 1번, from~until. 레버리지(2배) 선택 가능. 파는 법: 손절 -1.5%, +1% 찍으면 +0.2% 지킴, +2%부터 추적, 15:10 당일 정리."""
+    cfg = plan.get("index_follow") or {}
+    if not cfg.get("enabled"):
+        return None
+    n = bot.now()
+    if not (cfg.get("from", "09:30") <= n.strftime("%H:%M") <= cfg.get("until", "13:00")):
+        return None
+    if (state.get("index_follow") or {}).get("day") == n.date().isoformat():
+        return None
+    best = None
+    for key, (code, name, lcode, lname) in INDEX_ETF.items():
+        try:
+            c = daily(kis, code)
+        except Exception as e:
+            print("지수 ETF 조회 실패", name, e)
+            continue
+        td = TODAY.get(code) or {}
+        if len(c) < 2 or not td.get("open") or not td.get("high"):
+            continue
+        day = (c[0] / c[1] - 1) * 100
+        off_high = (td["high"] - c[0]) / td["high"] * 100
+        info = {"key": key, "day": round(day, 2), "off_high": round(off_high, 2)}
+        if day >= float(cfg.get("min_idx", 0.7)) and c[0] >= td["open"] and off_high <= 1.0:
+            if not best or day > best["day"]:
+                best = {**info, "code": code, "name": name, "lcode": lcode, "lname": lname}
+        print("지수 따라가기 확인", name, info)
+        time.sleep(0.12)
+    if not best:
+        return None
+    lev = bool(cfg.get("leverage"))
+    code, name = (best["lcode"], best["lname"]) if lev else (best["code"], best["name"])
+    try:
+        px = daily(kis, code)[0]
+    except Exception:
+        return None
+    cap = float(plan.get("max_total_krw", 2000000))
+    budget = int(cap * float(cfg.get("ratio", 0.4)) // 10000 * 10000)
+    state["index_follow"] = {"day": n.date().isoformat(), "code": code}
+    bot.save(bot.STATE, state)
+    rules = {"stop_loss_pct": -1.5, "half_at": None, "lock_at": 1, "lock_floor": 0.2, "take_profit_pct": 2,
+             "trail_pct": 0.8, "tp_mode": "trail", **(cfg.get("rules") or {})}
+    bot.log(f"지수 따라가기 · 고를 종목이 없어 오르는 {'코스닥' if best['key'] == 'kosdaq' else '코스피'}({best['day']:+.1f}%)를 "
+            f"{name}로 → {bot.won(budget)}")
+    return {
+        "created": n.isoformat(timespec="minutes"),
+        "note": f"지수 따라가기 · {name}",
+        "regime": "index", "regime_info": minfo,
+        "stocks": [{"code": code, "name": name, "budget_krw": budget, "max_buy_price": bot.round_up_tick(px * 1.005),
+                    "style": "attack", "rules": rules,
+                    "why": f"지수 따라가기 · 오늘 {best['day']:+.1f}%, 고점에서 {best['off_high']}% 안쪽",
+                    "reasons": ["개별 종목 조건에 맞는 게 없지만 지수는 오르는 중이라, 지수 ETF로 시장 상승을 탑니다.",
+                                ("2배 레버리지 ETF라 지수의 약 2배로 움직입니다. " if lev else "") +
+                                "손절 -1.5%, +1%를 찍으면 +0.2%를 지키고, 15:10에 +3% 미만이면 당일 정리합니다."],
+                    "features": {"tier": "index", "index": best["key"], "day": best["day"], "leverage": lev,
+                                 "market": minfo, "signal_price": px, "picked_at": n.isoformat(timespec="minutes")}}],
+    }
+
+
 def event_pick(plan, state, kis, busy, minfo):
     """v144 이벤트 테마 실험 (존박 12/29: 미국 쿠바 공습 → 방산주): plan.event_theme 날짜에만, 9:05~until.
     추격 금지 규칙은 그대로 — 오늘 +3~15%, 시가 위, 오늘 고점에서 0.5~3% 눌림, 20일 평균 거래대금 50억 이상.
@@ -1212,6 +1277,11 @@ def main():
         bot.write_api_health(False, f"매수 계획 생성 실패 · {detail}", mode)
         bot.notify("계획 작성 실패", detail[:350] + " · 앱의 최근 기록 확인")
         return
+    if not prop and plan.get("selection") == "momentum":
+        try:
+            prop = index_plan(plan, state, kis, (plan.get("regime_info") or {}))
+        except Exception as e:
+            print("지수 따라가기 실패", e)
     if not prop:
         if plan.get("selection") == "momentum":
             bot.log("지금은 조건에 맞는 움직이는 종목이 없어 현금으로 쉼 · 30분 뒤 다시 확인")
