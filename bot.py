@@ -773,6 +773,15 @@ def run(plan, state, kis):
                 and h["rate"] < float(plan.get("theme_eod_keep", 3)):
             # v134 (존박 결정 12/27): 테마주·급등주는 +3% 미만이면 그날 정리 — 밤사이 갭하락 손절이 2주 손실의 대부분이었음
             cut = f"당일 정리 {h['rate']:+.1f}% (+{float(plan.get('theme_eod_keep', 3)):.0f}% 미만은 하룻밤 넘기지 않음)"
+        _core = plan.get("core_index") or {}
+        if _core.get("enabled") and code == _core.get("code", "069500"):
+            # v146 기본 몫(지수 ETF): 종목 규칙(당일 정리·횡보·이익 지키기)은 적용하지 않는다
+            cut = None
+            _ct = state.get("core_trend") or {}
+            if h["rate"] <= float(_core.get("stop_pct", -6)):
+                cut = f"기본(지수) 손절 {h['rate']:+.1f}%"
+            elif now().strftime("%H:%M") >= "15:10" and _ct.get("date") == now().date().isoformat() and not _ct.get("on", True):
+                cut = f"기본(지수) 추세 꺾임 정리 {h['rate']:+.1f}% (코스피 20일선 대비 {_ct.get('vs20')}%)"
         if cut and cut.startswith("손절") and str(plan.get("stop_hold_until", "")) >= now().date().isoformat():
             # 급락장 손절 보류: 앱에서 정한 날까지 손절 매도를 하지 않고 지켜본다 (익절은 그대로)
             held_log = state.setdefault("stop_hold_logged", {})

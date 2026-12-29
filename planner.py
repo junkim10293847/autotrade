@@ -520,6 +520,12 @@ def make(plan, state, kis):
             and plan.get("regime", "auto") == "auto":
         mode = "up"  # 반등장: 조정장이어도 20일선 위 + 5일 +3% 이상이면 주도주 방식으로 고른다
         print("반등장 인식 · 주도주 방식", minfo)
+    try:
+        r0 = core_index_plan(plan, state, kis, minfo, busy)
+        if r0:
+            return r0
+    except Exception as e:
+        print("기본 몫(지수) 확인 실패", e)
     if plan.get("selection") == "momentum":
         n = bot.now()
         # v117 자동 보완: 지수가 오늘 -2% 이하로 급락한 날은 인버스 말고는 새로 사지 않는다
@@ -937,6 +943,49 @@ def rocket_pick(plan, state, kis, busy, minfo):
 
 INDEX_ETF = {"kospi": ("069500", "KODEX 200", "122630", "KODEX 레버리지"),
              "kosdaq": ("229200", "KODEX 코스닥150", "233740", "KODEX 코스닥150레버리지")}
+
+
+def core_index_plan(plan, state, kis, minfo, busy):
+    """v146 (존박 12/29 '1/3로 해봐'): 기본 몫 — 한도의 1/3을 코스피 지수 ETF(KODEX 200)로 늘 깔아 둔다.
+    지수가 20일선 위이고 오늘 -2% 급락이 아닐 때만. 추세가 꺾이면(20일선 아래 마감) 봇이 15:10에 판다.
+    상태는 state['core_trend']에 매일 적어 두고, 보유 중이면 새로 사지 않는다."""
+    cfg = plan.get("core_index") or {}
+    if not cfg.get("enabled"):
+        return None
+    code, name = cfg.get("code", "069500"), cfg.get("name", "KODEX 200")
+    n = bot.now()
+    try:
+        c = daily(kis, code)
+    except Exception as e:
+        print("기본(지수) 조회 실패", e)
+        return None
+    if len(c) < 21:
+        return None
+    ma20 = sum(c[:20]) / 20
+    day = (c[0] / c[1] - 1) * 100
+    on = c[0] >= ma20 and day > float(plan.get("crash_idx_pct", -2.0))
+    state["core_trend"] = {"date": n.date().isoformat(), "on": on, "vs20": round((c[0] / ma20 - 1) * 100, 2),
+                           "day": round(day, 2), "at": n.strftime("%H:%M")}
+    bot.save(bot.STATE, state)
+    if code in busy or code in (state.get("buys") or {}) or not on:
+        return None
+    if n.strftime("%H:%M") < cfg.get("from", "10:05") or n.strftime("%H:%M") > cfg.get("until", "14:30"):
+        return None
+    cap = float(plan.get("max_total_krw", 2000000))
+    budget = int(cap * float(cfg.get("ratio", 1 / 3)) // 10000 * 10000)
+    bot.log(f"기본 몫(지수) · 코스피가 20일선 위({state['core_trend']['vs20']:+.1f}%) → {name} {bot.won(budget)} 깔아 둠")
+    return {
+        "created": n.isoformat(timespec="minutes"),
+        "note": f"기본 몫 · {name}",
+        "regime": "core", "regime_info": minfo,
+        "stocks": [{"code": code, "name": name, "budget_krw": budget, "max_buy_price": bot.round_up_tick(c[0] * 1.005),
+                    "style": "core", "rules": {"stop_loss_pct": float(cfg.get("stop_pct", -6)), "half_at": None,
+                                               "take_profit_pct": 100, "tp_mode": "off"},
+                    "why": "기본 몫 · 지수를 늘 깔아 두고 그 위에 종목 매매로 더 번다",
+                    "reasons": ["한도의 1/3은 코스피 지수 ETF로 들고 있어 오르는 장에서 최소한 지수만큼은 따라갑니다.",
+                                "코스피가 20일선 아래로 마감하거나 -6%가 되면 팝니다. 나머지 2/3로 종목 매매를 합니다."],
+                    "features": {"tier": "core", "market": minfo, "signal_price": c[0], "picked_at": n.isoformat(timespec="minutes")}}],
+    }
 
 
 def index_plan(plan, state, kis, minfo):
