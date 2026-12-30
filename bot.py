@@ -90,12 +90,18 @@ def save(path, data):
         json.dump(data, f, ensure_ascii=False, indent=2)
 
 
+# v147: 늦게 여는 날 (새해 첫 거래일 10시 개장) · 휴장일
+LATE_OPEN = {"2027-01-04": 10 * 60}
+CLOSED_DAYS = {"2026-12-31", "2027-01-01"}
+
+
 def market_open(t=None):
     t = t or now()
-    if t.weekday() >= 5:
+    if t.weekday() >= 5 or t.date().isoformat() in CLOSED_DAYS:
         return False
     m = t.hour * 60 + t.minute
-    return 9 * 60 <= m <= 15 * 60 + 15  # 장 시작 ~ 마감 15분 전 (9시 첫 실행에 미리 주문을 건다)
+    start = LATE_OPEN.get(t.date().isoformat(), 9 * 60)
+    return start <= m <= 15 * 60 + 15  # 장 시작 ~ 마감 15분 전 (9시 첫 실행에 미리 주문을 건다)
 
 
 def tick(price):
@@ -585,13 +591,16 @@ def run(plan, state, kis):
     # 청산 시각이 지났으면 다른 일은 하지 않고 전량 매도만
     if exit_due(plan) and now().date().isoformat() > str(plan["exit_by"]) and not held:
         # 청산이 끝난 다음 날부터는 청산일을 자동 해제 (평소 운용으로 복귀)
-        log(f"청산일({plan['exit_by']}) 정리 완료 · 기간 종료 → 자동 운용 끔 (다시 시작하려면 앱에서 켜기)")
-        notify("운용 기간 종료", "모두 매도 완료 · 자동 운용을 껐습니다 · 2영업일 뒤 출금 가능")
         plan.pop("exit_by", None)
         plan.pop("exit_time", None)
-        plan["auto_confirm"] = False
         plan["stocks"] = []
         plan["proposal"] = None
+        if plan.get("exit_keep_auto", True):  # v147: 청산 뒤에도 모의는 계속 (월말 청산 = 기록 정리용)
+            log("청산일 정리 완료 · 청산일 해제 → 평소 운용으로 계속")
+        else:
+            log("청산일 정리 완료 · 기간 종료 → 자동 운용 끔 (다시 시작하려면 앱에서 켜기)")
+            notify("운용 기간 종료", "모두 매도 완료 · 자동 운용을 껐습니다 · 2영업일 뒤 출금 가능")
+            plan["auto_confirm"] = False
         save(PLAN, plan)
     if exit_due(plan):
         liquidate(plan, state, kis)
